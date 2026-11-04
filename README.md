@@ -1,15 +1,18 @@
 # Agentic Council — Multi-Agent Federal Policy Deliberation Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://agentic-council.onrender.com)
 [![Watch Full Demo Video](https://img.shields.io/badge/YouTube-Watch%20Demo%20Video-red?style=for-the-badge&logo=youtube)](https://youtu.be/eq6kSK9gmZo)
 
 Agentic Council is an asynchronous simulation platform built with Python (FastAPI, AsyncIO, Uvicorn) that models multi-agent federal council deliberations on national public policy proposals. The system orchestrates autonomous state delegates with distinct economic profiles, regional interests, and political alignments across structured debate rounds, producing real-time streamed arguments, interactive visual maps, and quantitative economic verdicts.
 
+> 🌐 **Live Demo**: [https://agentic-council.onrender.com](https://agentic-council.onrender.com)  
 > 📺 **Full Video Walkthrough**: [Watch the complete 7-minute deliberation simulation on YouTube (https://youtu.be/eq6kSK9gmZo)](https://youtu.be/eq6kSK9gmZo)
 
 ---
 
 ## Overview & Deliberation Walkthrough
 
+> 🌐 **Live Application**: [https://agentic-council.onrender.com](https://agentic-council.onrender.com)  
 > 🎬 **Watch the full run**: [YouTube Full Video Demo](https://youtu.be/eq6kSK9gmZo)
 
 Agentic Council simulates a multi-agent deliberation process across structured sequential rounds:
@@ -146,7 +149,7 @@ Alternatively, run directly via Uvicorn:
 uvicorn app.main:app --host 0.0.0.0 --port 3000
 ```
 
-Once running, navigate to [http://localhost:3000](http://localhost:3000) in your web browser.
+Once running, navigate to [http://localhost:3000](http://localhost:3000) in your web browser (or try the deployed version directly at [https://agentic-council.onrender.com](https://agentic-council.onrender.com)).
 
 ---
 
