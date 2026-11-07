@@ -1,3 +1,4 @@
+import asyncio
 import time
 from typing import Dict, Any, Optional
 from app.simulation.state import SimulationState
@@ -16,7 +17,13 @@ class SessionBundle:
         self.state = state
         self.barrier = barrier
         self.orchestrator = orchestrator
+        self.current_task: Optional[asyncio.Task] = None
         self.last_used_at = time.time()
+
+    def cancel_task(self):
+        if self.current_task and not self.current_task.done():
+            self.current_task.cancel()
+            self.current_task = None
 
 
 class SessionRegistry:
@@ -69,6 +76,7 @@ class SessionRegistry:
             )
             if oldest_key:
                 old = self._sessions.pop(oldest_key)
+                old.cancel_task()
                 old.sse_manager.close_all("Session expired")
 
         new_bundle = self._create_bundle()
@@ -77,6 +85,7 @@ class SessionRegistry:
 
     def close_all(self):
         for bundle in self._sessions.values():
+            bundle.cancel_task()
             bundle.sse_manager.close_all()
         self._sessions.clear()
         self._default = self._create_bundle()

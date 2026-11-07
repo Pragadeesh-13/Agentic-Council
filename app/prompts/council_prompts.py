@@ -41,7 +41,7 @@ def build_impact_prompt(agent: Dict[str, Any], story: Dict[str, Any]) -> Tuple[L
         {
             "role": "user",
             "content": (
-                f"Policy: ${title}\n${desc}\n\n"
+                f"Policy: {title}\n{desc}\n\n"
                 f"How does this policy specifically impact {state}'s economy?"
             ),
         },

@@ -40,6 +40,10 @@ class SimulationState:
         with self._lock:
             return self._council_running
 
+    def set_running(self, val: bool = True):
+        with self._lock:
+            self._council_running = bool(val)
+
     def set_latest_story(self, story: Optional[Dict[str, Any]]):
         with self._lock:
             self._latest_story = story

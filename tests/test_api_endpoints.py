@@ -106,7 +106,8 @@ def test_auth_required_redirect():
         assert res_login.status_code == 200
 
         # Authenticated request with cookie should serve index.html
-        res_auth = fresh_client.get("/", cookies={"__session": "token_alice"}, follow_redirects=False)
+        fresh_client.cookies.set("__session", "token_alice")
+        res_auth = fresh_client.get("/", follow_redirects=False)
         assert res_auth.status_code == 200
         assert "AGENTIC COUNCIL" in res_auth.text
     finally:

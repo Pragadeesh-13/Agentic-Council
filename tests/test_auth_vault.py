@@ -64,3 +64,36 @@ async def test_key_vault_guest_and_user_storage():
     assert await vault.get(None) is None
     # User key remains
     assert await vault.get(user) is not None
+
+
+@pytest.mark.asyncio
+async def test_key_vault_put_null_handling():
+    vault = KeyVault()
+    # Test record containing JSON nulls (None)
+    res = await vault.put(None, {"provider": "mock", "model": None, "apiKey": None, "baseUrl": None})
+    assert res["persisted"] is False
+    rec = await vault.get(None)
+    assert rec["model"] == ""
+    assert rec["apiKey"] == ""
+    assert rec["baseUrl"] == ""
+    assert rec["provider"] == "mock"
+
+
+def test_session_guard_trailing_slash_public_paths():
+    from app.auth.session import SessionGuard
+    guard = SessionGuard()
+    # Public endpoints must not require auth with or without trailing slash
+    assert guard.is_protected_path("/api/health") is False
+    assert guard.is_protected_path("/api/health/") is False
+    assert guard.is_protected_path("/health") is False
+    assert guard.is_protected_path("/health/") is False
+    assert guard.is_protected_path("/api/auth/login") is False
+    assert guard.is_protected_path("/api/auth/login/") is False
+    assert guard.is_protected_path("/api/auth/signup") is False
+    assert guard.is_protected_path("/api/auth/signup/") is False
+
+    # Protected endpoints must require auth with or without trailing slash
+    assert guard.is_protected_path("/api/config") is True
+    assert guard.is_protected_path("/api/config/") is True
+    assert guard.is_protected_path("/api/models") is True
+    assert guard.is_protected_path("/api/models/") is True

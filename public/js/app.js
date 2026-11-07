@@ -2411,7 +2411,7 @@ const connectLiveStream = () => {
   stream.addEventListener("policy_summarizing", (event) => {
     try {
       const data = JSON.parse(event.data || "{}");
-      showSummarizingState(data.policy);
+      showSummarizingState(data.policy || data.query);
     } catch (_) {
       showSummarizingState();
     }

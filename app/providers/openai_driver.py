@@ -35,9 +35,9 @@ CURATED_MODELS: Dict[str, List[str]] = {
 
 
 def normalize_base_url(url: str) -> str:
-    cleaned = (url or "").rstrip("/")
+    cleaned = (url or "").strip().rstrip("/")
     if cleaned.lower().endswith("/v1"):
-        cleaned = cleaned[:-3].rstrip("/")
+        cleaned = cleaned[:-3].strip().rstrip("/")
     return cleaned
 
 
@@ -85,9 +85,10 @@ class OpenAiDriver(BaseLlmDriver):
         **options: Any,
     ):
         super().__init__(provider=provider, **options)
-        self.model = model
-        self.api_key = api_key
-        self.base_url = base_url or self._default_base_url()
+        self.model = options.get("model") or model
+        self.api_key = api_key or options.get("apiKey") or options.get("api_key") or ""
+        raw_base = base_url or options.get("baseUrl") or options.get("base_url") or self._default_base_url()
+        self.base_url = normalize_base_url(raw_base)
         self.think = think
         self.public_url = public_url
         self.timeout_sec = timeout_ms / 1000.0
@@ -154,9 +155,9 @@ class OpenAiDriver(BaseLlmDriver):
         max_tokens: int = 4096,
         **options: Any,
     ) -> str:
-        base = normalize_base_url(options.get("baseUrl") or self.base_url)
+        base = normalize_base_url(options.get("baseUrl") or options.get("base_url") or self.base_url)
         endpoint = f"{base}/v1/chat/completions"
-        headers = self._build_headers(options.get("apiKey"))
+        headers = self._build_headers(options.get("apiKey") or options.get("api_key"))
 
         async def _make_call(include_think: bool, use_max_completion: bool) -> str:
             opts = dict(options)
@@ -198,9 +199,9 @@ class OpenAiDriver(BaseLlmDriver):
         on_reasoning_delta: Optional[Callable[[str], None]] = None,
         **options: Any,
     ) -> str:
-        base = normalize_base_url(options.get("baseUrl") or self.base_url)
+        base = normalize_base_url(options.get("baseUrl") or options.get("base_url") or self.base_url)
         endpoint = f"{base}/v1/chat/completions"
-        headers = self._build_headers(options.get("apiKey"))
+        headers = self._build_headers(options.get("apiKey") or options.get("api_key"))
 
         async def _stream_call(include_think: bool, use_max_completion: bool) -> str:
             opts = dict(options)

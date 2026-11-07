@@ -28,13 +28,15 @@ def provider_base_url(provider_name: str) -> Optional[str]:
 
 
 def create_driver(provider_name: str, **options) -> BaseLlmDriver:
-    norm = (provider_name or "openrouter").strip().lower()
+    norm = (provider_name or "").strip().lower()
     driver_cls = PROVIDER_REGISTRY.get(norm)
     if not driver_cls:
         raise ValueError(
             f"Unsupported provider '{provider_name}'. Supported: {', '.join(PROVIDER_REGISTRY.keys())}"
         )
-    return driver_cls(provider=norm, **options)
+    opts = dict(options)
+    opts.pop("provider", None)
+    return driver_cls(provider=norm, **opts)
 
 
 __all__ = [

@@ -12,7 +12,7 @@ from app.personas.roster_builder import build_agent_roster
 from app.personas.state_profiles import DEFAULT_COUNCIL_STATES
 from app.simulation.keyword_analyzer import classify_impact_by_keywords
 from app.simulation.state import SimulationState
-from app.simulation.round_barrier import RoundBarrier
+from app.simulation.round_barrier import RoundBarrier, normalize_round_number
 from app.http.sse_manager import SseManager
 from app.providers.base_driver import BaseLlmDriver
 import app.prompts as prompts
@@ -47,6 +47,9 @@ class CouncilOrchestrator:
     def is_council_running(self) -> bool:
         return self.state.is_running()
 
+    def set_running(self, val: bool = True):
+        self.state.set_running(val)
+
     def get_latest_story(self) -> Optional[Dict[str, Any]]:
         return self.state.get_story()
 
@@ -54,6 +57,12 @@ class CouncilOrchestrator:
         self.state.set_story(story)
 
     def mark_round_begun(self, round_num: Any) -> Dict[str, Any]:
+        if not self.barrier:
+            round_id = normalize_round_number(round_num)
+            if round_id is None:
+                return {"ok": False, "round": None}
+            self.sse.notify_status(f"Round {round_id} started.")
+            return {"ok": True, "round": round_id}
         res = self.barrier.mark_round_begun(round_num)
         if res.get("ok"):
             self.sse.notify_status(f"Round {res.get('round')} started.")
@@ -103,6 +112,9 @@ class CouncilOrchestrator:
         try:
             await self._run_pipeline(story)
             return True
+        except asyncio.CancelledError:
+            logger.info("Council deliberation task was cancelled.")
+            raise
         except Exception as e:
             logger.error(f"Council deliberation encountered an error: {e}", exc_info=True)
             self.sse.broadcast("error", {"message": "Council deliberation encountered an error. Check settings and retry."})
@@ -242,7 +254,7 @@ class CouncilOrchestrator:
                 "message": "Moderator is identifying the most attacked state for Right of Reply...",
             },
         )
-        reply_state_name = await self._select_reply_state(story, transcript, rebuttal_states)
+        reply_state_name = await self._select_reply_state(story, transcript, rebuttal_states, selected_states or all_states)
         reply_agent = next((a for a in all_agents if a["state"] == reply_state_name), None)
 
         if reply_agent:
@@ -340,8 +352,14 @@ class CouncilOrchestrator:
             res = await self._complete(messages, max_tokens)
             parsed = parse_json(res)
             if parsed and isinstance(parsed.get("selected"), list):
-                valid = [s for s in parsed["selected"] if s in all_states]
+                # Deduplicate while preserving order and validating against all_states
+                valid = list(dict.fromkeys(s for s in parsed["selected"] if s in all_states))
                 if len(valid) >= 2:
+                    for s in all_states:
+                        if len(valid) >= panel_size:
+                            break
+                        if s not in valid:
+                            valid.append(s)
                     selected = valid[:panel_size]
                     benched = [s for s in all_states if s not in selected]
                     return selected, benched
@@ -360,8 +378,14 @@ class CouncilOrchestrator:
             res = await self._complete(messages, max_tokens)
             parsed = parse_json(res)
             if parsed and isinstance(parsed.get("rebuttal_panel"), list):
-                valid = [s for s in parsed["rebuttal_panel"] if s in panel_states]
+                # Deduplicate while preserving order and validating against panel_states
+                valid = list(dict.fromkeys(s for s in parsed["rebuttal_panel"] if s in panel_states))
                 if len(valid) >= 2:
+                    for s in panel_states:
+                        if len(valid) >= rebuttal_size:
+                            break
+                        if s not in valid:
+                            valid.append(s)
                     return valid[:rebuttal_size]
             raise ValueError("Malformed rebuttal panel JSON")
         except Exception as e:
@@ -370,7 +394,13 @@ class CouncilOrchestrator:
             random.shuffle(shuffled)
             return shuffled[:rebuttal_size]
 
-    async def _select_reply_state(self, story: Dict[str, Any], transcript: List[Dict[str, Any]], rebuttal_states: List[str]) -> str:
+    async def _select_reply_state(
+        self,
+        story: Dict[str, Any],
+        transcript: List[Dict[str, Any]],
+        rebuttal_states: List[str],
+        fallback_states: Optional[List[str]] = None,
+    ) -> str:
         messages, max_tokens = prompts.build_reply_selection_prompt(story, transcript, rebuttal_states)
         try:
             res = await self._complete(messages, max_tokens)
@@ -379,8 +409,13 @@ class CouncilOrchestrator:
                 return parsed["reply_state"]
             raise ValueError("Malformed reply state JSON")
         except Exception as e:
-            logger.warning(f"Reply selection LLM failed; using first rebuttal state: {e}")
-            return rebuttal_states[0] if rebuttal_states else "Tamil Nadu"
+            logger.warning(f"Reply selection LLM failed; falling back to first available state: {e}")
+            if rebuttal_states:
+                return rebuttal_states[0]
+            if fallback_states:
+                return fallback_states[0]
+            council_states = getattr(self.config, "council_states", None) or DEFAULT_COUNCIL_STATES
+            return council_states[0] if council_states else "Tamil Nadu"
 
     async def _emit_round_summary(self, story: Dict[str, Any], round_num: int, round_label: str, round_transcript: List[Dict[str, Any]]):
         if not round_transcript:

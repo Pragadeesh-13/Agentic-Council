@@ -5,11 +5,14 @@ from app.providers.base_driver import BaseLlmDriver
 
 
 class MockDriver(BaseLlmDriver):
-    def __init__(self, **options: Any):
-        super().__init__(provider="mock", **options)
+    def __init__(self, provider: str = "mock", model: str = "mock-model", **options: Any):
+        opts = dict(options)
+        opts.pop("provider", None)
+        super().__init__(provider=provider or "mock", **opts)
+        self.model = model
 
     def _determine_response(self, messages: List[Dict[str, str]]) -> str:
-        prompt_text = " ".join(m.get("content", "") for m in messages).lower()
+        prompt_text = " ".join(str(m.get("content") or "") for m in messages).lower()
 
         if "output only a 2-3 word title" in prompt_text or "title:" in prompt_text:
             return "Clean Energy Mandate"

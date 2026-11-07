@@ -42,7 +42,7 @@ orchestrator = CouncilOrchestrator(
 
 session_registry = SessionRegistry(config=settings, driver=driver)
 key_vault = KeyVault(encryption_secret=settings.key_encryption_secret)
-guard = SessionGuard(mode=settings.auth_mode)
+guard = SessionGuard()
 
 
 @asynccontextmanager
@@ -118,7 +118,9 @@ async def resolve_session_config(request: Request) -> Dict[str, Any]:
 # ── Health Endpoints ──────────────────────────────────────────────────────────
 
 @app.get("/health")
+@app.get("/health/")
 @app.get("/api/health")
+@app.get("/api/health/")
 async def health_check():
     return {
         "ok": True,
@@ -149,7 +151,7 @@ async def stream_events(request: Request):
 
     latest = session.orchestrator.get_latest_story()
     if latest:
-        await q.put(f"event: topic\ndata: {{\"title\": \"{latest.get('title', '')}\"}}\n\n")
+        await q.put(f"event: topic\ndata: {{\"title\": \"{latest.get('title') or ''}\"}}\n\n")
         import json
         await q.put(f"event: feed\ndata: {json.dumps(latest)}\n\n")
 
@@ -205,13 +207,19 @@ async def manual_trigger(request: Request, title: str = "Manual council trigger"
     session.sse_manager.broadcast("topic", {"title": story["title"]})
     session.sse_manager.broadcast("feed", story)
 
-    asyncio.create_task(session.orchestrator.run_council(story, driver=sess_cfg["driver"]))
+    task = asyncio.create_task(session.orchestrator.run_council(story, driver=sess_cfg["driver"]))
+    session.current_task = task
     return {"ok": True, "story": story}
 
 
 @app.post("/api/round/begin")
 async def begin_round(request: Request):
-    body = await request.json()
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Invalid JSON body"})
+    if not isinstance(body, dict):
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Request body must be a JSON object"})
     round_num = body.get("round")
     session = get_active_session(request)
     result = session.orchestrator.mark_round_begun(round_num)
@@ -221,13 +229,32 @@ async def begin_round(request: Request):
 
 
 @app.post("/api/next")
+@app.post("/api/run")
 async def next_policy(request: Request, query: str = ""):
     session = get_active_session(request)
     sess_cfg = await resolve_session_config(request)
 
+    active_sess = session if session.orchestrator.is_council_running() else (session_registry.default_session if session_registry.default_session.orchestrator.is_council_running() else None)
+    if active_sess:
+        # If the previous council was waiting at a barrier for user input, cancel active task, reset and allow the new simulation to proceed
+        if active_sess.orchestrator.barrier and active_sess.orchestrator.barrier.round_begin_waiters:
+            if hasattr(active_sess, "current_task") and active_sess.current_task and not active_sess.current_task.done():
+                active_sess.current_task.cancel()
+                try:
+                    await active_sess.current_task
+                except (asyncio.CancelledError, Exception):
+                    pass
+            active_sess.orchestrator.barrier.reset()
+            active_sess.orchestrator.state.release()
+            await asyncio.sleep(0.05)
+        else:
+            return JSONResponse(status_code=409, content={"ok": False, "running": True, "error": "A council run is already in progress. Let it finish before starting another."})
+
     body = {}
     try:
-        body = await request.json()
+        data = await request.json()
+        if isinstance(data, dict):
+            body = data
     except Exception:
         pass
 
@@ -240,9 +267,13 @@ async def next_policy(request: Request, query: str = ""):
     provider = str(body.get("provider") if body.get("provider") is not None else sess_cfg.get("provider", "")).strip().lower()
     api_key = str(body.get("apiKey") if body.get("apiKey") is not None else sess_cfg.get("apiKey", "")).strip()
     model = str(body.get("model") if body.get("model") is not None else sess_cfg.get("model", "")).strip()
-    base_url = str(body.get("baseUrl") if body.get("baseUrl") is not None else sess_cfg.get("baseUrl", "")).strip()
-    if not base_url:
+    body_base_url = body.get("baseUrl") if isinstance(body, dict) else None
+    if body_base_url is not None and str(body_base_url).strip():
+        base_url = str(body_base_url).strip()
+    elif provider != sess_cfg.get("provider", ""):
         base_url = provider_base_url(provider) or ""
+    else:
+        base_url = sess_cfg.get("baseUrl") or provider_base_url(provider) or ""
 
     if not provider:
         return JSONResponse(status_code=400, content={"ok": False, "error": "Provider has not been selected."})
@@ -270,22 +301,17 @@ async def next_policy(request: Request, query: str = ""):
         stream_idle_timeout_ms=settings.llm_stream_idle_timeout_ms,
     )
 
-    if session.orchestrator.is_council_running():
-        # If the previous council was waiting at a barrier for user input, reset and allow the new simulation to proceed
-        if session.orchestrator.barrier and session.orchestrator.barrier.round_begin_waiters:
-            session.orchestrator.barrier.reset()
-            session.orchestrator.state.release()
-            await asyncio.sleep(0.05)
-        else:
-            return JSONResponse(status_code=409, content={"ok": False, "running": True, "error": "A council run is already in progress. Let it finish before starting another."})
-
     async def _run_flow():
-        session.sse_manager.broadcast("policy_summarizing", {"query": policy_query})
-        story = await session.orchestrator.summarise_policy(policy_query, driver=run_driver)
-        if story:
-            await session.orchestrator.run_council(story, driver=run_driver)
+        try:
+            session.sse_manager.broadcast("policy_summarizing", {"query": policy_query, "policy": policy_query})
+            story = await session.orchestrator.summarise_policy(policy_query, driver=run_driver)
+            if story:
+                await session.orchestrator.run_council(story, driver=run_driver)
+        except asyncio.CancelledError:
+            pass
 
-    asyncio.create_task(_run_flow())
+    task = asyncio.create_task(_run_flow())
+    session.current_task = task
     return {"ok": True, "started": True}
 
 
@@ -317,7 +343,10 @@ async def post_config(request: Request):
     if session.orchestrator.is_council_running():
         return JSONResponse(status_code=409, content={"ok": False, "running": True, "error": "A council run is already in progress."})
 
-    body = await request.json()
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Invalid JSON body"})
     if not isinstance(body, dict):
         return JSONResponse(status_code=400, content={"ok": False, "error": "Request body must be a JSON object"})
 
@@ -331,9 +360,13 @@ async def post_config(request: Request):
 
     model = str(body.get("model") if body.get("model") is not None else sess_cfg["model"]).strip()
     api_key = str(body.get("apiKey") if body.get("apiKey") is not None else sess_cfg["apiKey"]).strip()
-    base_url = str(body.get("baseUrl") if body.get("baseUrl") is not None else sess_cfg.get("baseUrl", "")).strip()
-    if not base_url:
+    body_base_url = body.get("baseUrl")
+    if body_base_url is not None and str(body_base_url).strip():
+        base_url = str(body_base_url).strip()
+    elif provider != sess_cfg["provider"]:
         base_url = provider_base_url(provider) or ""
+    else:
+        base_url = sess_cfg.get("baseUrl") or provider_base_url(provider) or ""
 
     user = getattr(request.state, "session_user", None)
     saved = await key_vault.put(user, {"provider": provider, "model": model, "apiKey": api_key, "baseUrl": base_url})
@@ -360,7 +393,13 @@ async def get_models(request: Request, provider: Optional[str] = None):
         return JSONResponse(status_code=400, content={"ok": False, "error": f"Unsupported provider '{target_provider}'."})
 
     api_key = request.headers.get("x-api-key") or sess_cfg["apiKey"] or ""
-    custom_base_url = request.query_params.get("baseUrl") or sess_cfg.get("baseUrl") or provider_base_url(target_provider) or ""
+    query_base_url = request.query_params.get("baseUrl")
+    if query_base_url and query_base_url.strip():
+        custom_base_url = query_base_url.strip()
+    elif target_provider != sess_cfg["provider"]:
+        custom_base_url = provider_base_url(target_provider) or ""
+    else:
+        custom_base_url = sess_cfg.get("baseUrl") or provider_base_url(target_provider) or ""
     temp_driver = create_driver(target_provider, api_key=api_key, base_url=custom_base_url)
     res = await temp_driver.fetch_models(api_key=api_key, base_url=custom_base_url)
     return res
@@ -381,13 +420,19 @@ async def get_firebase_config():
 
 
 @app.post("/api/auth/signup")
+@app.post("/api/auth/signup/")
 async def signup(request: Request):
-    body = await request.json()
-    full_name = str(body.get("fullName", "")).strip()
-    email = str(body.get("email", "")).strip()
-    username = str(body.get("username", "")).strip()
-    password = str(body.get("password", ""))
-    confirm_password = str(body.get("confirmPassword", ""))
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Invalid JSON body"})
+    if not isinstance(body, dict):
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Request body must be a JSON object"})
+    full_name = str(body.get("fullName") or "").strip()
+    email = str(body.get("email") or "").strip()
+    username = str(body.get("username") or "").strip()
+    password = str(body.get("password") or "")
+    confirm_password = str(body.get("confirmPassword") or "")
 
     if not all([full_name, email, username, password, confirm_password]):
         return JSONResponse(status_code=400, content={"ok": False, "error": "All fields are required"})
@@ -400,10 +445,16 @@ async def signup(request: Request):
 
 
 @app.post("/api/auth/login")
+@app.post("/api/auth/login/")
 async def login(request: Request):
-    body = await request.json()
-    username = str(body.get("username", "")).strip()
-    password = str(body.get("password", ""))
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Invalid JSON body"})
+    if not isinstance(body, dict):
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Request body must be a JSON object"})
+    username = str(body.get("username") or "").strip()
+    password = str(body.get("password") or "")
 
     if not username or not password:
         return JSONResponse(status_code=400, content={"ok": False, "error": "Username and password are required"})
@@ -417,15 +468,20 @@ async def login(request: Request):
     }
     session_token = f"token_{username}"
     guard.register_session(session_token, user)
-    response = JSONResponse(status_code=200, content={"ok": True, "user": user})
+    response = JSONResponse(status_code=200, content={"ok": True, "user": user, "idToken": session_token})
     response.set_cookie(key="__session", value=session_token, path="/", max_age=43200, samesite="lax")
     return response
 
 
 @app.post("/api/auth/google")
 async def google_auth(request: Request):
-    body = await request.json()
-    id_token = body.get("idToken")
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Invalid JSON body"})
+    if not isinstance(body, dict):
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Request body must be a JSON object"})
+    id_token = str(body.get("idToken") or "").strip()
     if not id_token:
         return JSONResponse(status_code=400, content={"ok": False, "error": "idToken is required"})
 

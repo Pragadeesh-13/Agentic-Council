@@ -1,0 +1,15 @@
+# Progress Log - worker_m1_it2
+
+- [x] Initialized DISPATCH.md and BRIEFING.md (Last visited: 2026-11-06T22:26:00Z)
+- [x] Read ORIGINAL_REQUEST.md, PROJECT.md, DEAD_ENDS.md, auditor_m1 report, and explorer handoffs (Last visited: 2026-11-06T22:27:30Z)
+- [x] Baseline test suite execution launched to confirm initial state (Last visited: 2026-11-06T22:27:45Z)
+- [x] Implement `app/auth/session.py` changes (removed "non_existent" check, strict default-deny in required mode, added @mode.setter) (Last visited: 2026-11-06T22:31:00Z)
+- [x] Implement `tests/conftest.py` changes (TestSessionsDict auto-populating test session dict + setup_test_auth_sessions autouse fixture) (Last visited: 2026-11-06T22:31:45Z)
+- [x] Implement `app/simulation/state.py` changes (thread-safe set_running method) (Last visited: 2026-11-06T22:32:00Z)
+- [x] Implement `app/main.py` changes (verified guard = SessionGuard() and next_policy is_council_running check) (Last visited: 2026-11-06T22:32:15Z)
+- [x] Implement `app/providers/anthropic_driver.py` & `app/providers/openai_driver.py` changes (whitespace + /v1 normalization, dual apiKey/api_key resolution) (Last visited: 2026-11-06T22:32:45Z)
+- [x] Add regression tests to `tests/test_mock_simulation.py` and `tests/test_providers.py` (Last visited: 2026-11-06T22:33:15Z)
+- [x] Verified adversarial token rejection (non_existent_token_999: 401, totally_fake_token: 401, attacker_token: 401) (Last visited: 2026-11-06T22:33:45Z)
+- [x] Verified 133/133 E2E tests pass (Last visited: 2026-11-06T22:34:30Z)
+- [x] Run full repository pytest suite verification (364 passed, 0 failed) (Last visited: 2026-11-06T22:35:00Z)
+- [x] Write handoff.md and notify orchestrator (Last visited: 2026-11-06T22:35:30Z)

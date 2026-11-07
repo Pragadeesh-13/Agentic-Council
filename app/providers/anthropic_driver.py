@@ -23,7 +23,7 @@ def format_anthropic_payload(
 
     for m in messages or []:
         role = m.get("role")
-        content = m.get("content", "")
+        content = str(m.get("content") or "")
         if role == "system":
             system_prompt += ("\n\n" if system_prompt else "") + content
         else:
@@ -46,20 +46,31 @@ def format_anthropic_payload(
     return payload
 
 
+def normalize_anthropic_base_url(url: str) -> str:
+    cleaned = (url or "").strip().rstrip("/")
+    if cleaned.lower().endswith("/v1"):
+        cleaned = cleaned[:-3].strip().rstrip("/")
+    return cleaned or "https://api.anthropic.com"
+
+
 class AnthropicDriver(BaseLlmDriver):
     def __init__(
         self,
+        provider: str = "anthropic",
         model: str = "claude-3-5-sonnet-20241022",
         api_key: str = "",
-        base_url: str = "https://api.anthropic.com",
+        base_url: Optional[str] = None,
         timeout_ms: int = 60000,
         stream_idle_timeout_ms: int = 90000,
         **options: Any,
     ):
-        super().__init__(provider="anthropic", **options)
-        self.model = model
-        self.api_key = api_key
-        self.base_url = (base_url or "https://api.anthropic.com").rstrip("/")
+        opts = dict(options)
+        opts.pop("provider", None)
+        super().__init__(provider=provider or "anthropic", **opts)
+        self.model = options.get("model") or model
+        self.api_key = api_key or options.get("apiKey") or options.get("api_key") or ""
+        raw_base = base_url or options.get("baseUrl") or options.get("base_url") or "https://api.anthropic.com"
+        self.base_url = normalize_anthropic_base_url(raw_base)
         self.timeout_sec = timeout_ms / 1000.0
         self.stream_idle_timeout_sec = stream_idle_timeout_ms / 1000.0
 
@@ -77,8 +88,10 @@ class AnthropicDriver(BaseLlmDriver):
         max_tokens: int = 4096,
         **options: Any,
     ) -> str:
-        endpoint = f"{self.base_url}/v1/messages"
-        headers = self._build_headers(options.get("apiKey"))
+        raw_base = options.get("baseUrl") or options.get("base_url") or self.base_url
+        base = normalize_anthropic_base_url(raw_base)
+        endpoint = f"{base}/v1/messages"
+        headers = self._build_headers(options.get("apiKey") or options.get("api_key"))
         payload = format_anthropic_payload(
             messages,
             max_tokens=max_tokens,
@@ -91,7 +104,12 @@ class AnthropicDriver(BaseLlmDriver):
             data = res.json()
             blocks = data.get("content", [])
             if blocks and isinstance(blocks, list):
-                return blocks[0].get("text", "").strip()
+                texts = [
+                    b.get("text", "")
+                    for b in blocks
+                    if isinstance(b, dict) and b.get("text")
+                ]
+                return "".join(texts).strip()
             return ""
 
     async def stream(
@@ -102,8 +120,10 @@ class AnthropicDriver(BaseLlmDriver):
         on_reasoning_delta: Optional[Callable[[str], None]] = None,
         **options: Any,
     ) -> str:
-        endpoint = f"{self.base_url}/v1/messages"
-        headers = self._build_headers(options.get("apiKey"))
+        raw_base = options.get("baseUrl") or options.get("base_url") or self.base_url
+        base = normalize_anthropic_base_url(raw_base)
+        endpoint = f"{base}/v1/messages"
+        headers = self._build_headers(options.get("apiKey") or options.get("api_key"))
         payload = format_anthropic_payload(
             messages,
             max_tokens=max_tokens,
@@ -127,11 +147,16 @@ class AnthropicDriver(BaseLlmDriver):
                         event_type = parsed.get("type")
                         if event_type == "content_block_delta":
                             delta = parsed.get("delta", {})
-                            if delta.get("type") == "text_delta":
+                            d_type = delta.get("type")
+                            if d_type == "text_delta":
                                 chunk = delta.get("text", "")
                                 full_text += chunk
                                 if on_delta:
                                     on_delta(chunk)
+                            elif d_type == "thinking_delta":
+                                chunk = delta.get("thinking", "")
+                                if on_reasoning_delta and chunk:
+                                    on_reasoning_delta(chunk)
                     except Exception:
                         continue
         return full_text

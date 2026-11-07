@@ -79,3 +79,29 @@ async def test_full_council_simulation_pipeline():
     assert "impacts" in end_event
     assert isinstance(end_event["impacts"]["positive"], list)
     assert isinstance(end_event["impacts"]["negative"], list)
+
+
+def test_simulation_state_set_running():
+    state = SimulationState()
+    assert state.is_running() is False
+    assert state.council_running is False
+
+    # Explicit True
+    state.set_running(True)
+    assert state.is_running() is True
+    assert state.council_running is True
+
+    # Explicit False
+    state.set_running(False)
+    assert state.is_running() is False
+    assert state.council_running is False
+
+    # Default True
+    state.set_running()
+    assert state.is_running() is True
+    assert state.council_running is True
+
+    # Reset clears running state
+    state.reset()
+    assert state.is_running() is False
+

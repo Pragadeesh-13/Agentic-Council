@@ -42,11 +42,12 @@ class KeyVault:
         }
 
     async def put(self, session_user: Optional[Dict[str, Any]], record: Dict[str, Any]) -> Dict[str, Any]:
+        rec = record or {}
         slot_key = self._resolve_key(session_user)
-        provider = (record.get("provider") or "openrouter").strip().lower()
-        model = record.get("model", "").strip()
-        api_key = record.get("apiKey", "").strip()
-        base_url = str(record.get("baseUrl") or "").strip()
+        provider = str(rec.get("provider") or "openrouter").strip().lower()
+        model = str(rec.get("model") or "").strip()
+        api_key = str(rec.get("apiKey") or "").strip()
+        base_url = str(rec.get("baseUrl") or "").strip()
 
         data = {
             "provider": provider,

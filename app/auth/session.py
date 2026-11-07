@@ -53,10 +53,15 @@ class SessionGuard:
         from app.config import settings
         return getattr(settings, "auth_mode", "required").lower()
 
+    @mode.setter
+    def mode(self, val: Optional[str]):
+        self._mode = val.lower() if val else None
+
     def is_protected_path(self, path: str) -> bool:
-        if path in PUBLIC_API_PATHS:
+        norm = (path or "").rstrip("/")
+        if norm in PUBLIC_API_PATHS:
             return False
-        return path.startswith("/api/")
+        return norm.startswith("/api/") or norm == "/api"
 
     async def authenticate(self, req: Request) -> Dict[str, Any]:
         token = extract_id_token(req)
@@ -68,6 +73,9 @@ class SessionGuard:
 
         if token in self._sessions:
             return {"ok": True, "status": 200, "user": self._sessions[token]}
+
+        if self.mode == "required":
+            return {"ok": False, "user": None, "status": 401, "error": "Invalid authentication token"}
 
         # Basic token projection for guest/offline sessions
         return {
