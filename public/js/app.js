@@ -3271,7 +3271,13 @@ const connectLiveStream = () => {
 
   stream.addEventListener("status", (event) => {
     const data = JSON.parse(event.data);
-    if (data.message && !data.message.toLowerCase().includes("model:") && !data.message.toLowerCase().includes("provider:")) {
+    const msgLower = (data.message || "").toLowerCase();
+    if (
+      data.message &&
+      !msgLower.includes("model:") &&
+      !msgLower.includes("provider:") &&
+      !msgLower.includes("connected to council stream")
+    ) {
       safeAddNote(data.message);
     }
     if (data.model) {
