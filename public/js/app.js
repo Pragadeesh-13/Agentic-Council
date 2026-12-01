@@ -2078,8 +2078,11 @@ const showSummarizingState = (policyText, runId = null) => {
   card.dataset.rawQuery = (policyText || "").trim();
 
   card.innerHTML = `
-    <h3 class="summarizing-pulse">Summarizing policy...</h3>
-    <p>Analyzing policy intent...</p>
+    <h3 class="summarizing-pulse" style="display:flex; align-items:center; gap:8px;">
+      <span class="badge-spinner" aria-hidden="true"></span>
+      <span>Summarizing...</span>
+    </h3>
+    <p>Generating policy summary...</p>
   `;
   card.classList.add("active", "processing");
   card.id = "active-feed-card";

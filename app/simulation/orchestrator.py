@@ -502,8 +502,11 @@ class CouncilOrchestrator:
         except Exception as e:
             logger.error(f"Policy text summary failed: {e}")
 
-        cleaned_text = (text or "").strip()
-        return f"The policy is about {cleaned_text}. It establishes key development and regulatory frameworks across participating state jurisdictions."
+        plain = re.sub(r"[#*_>`~\[\]]+", "", text or "")
+        plain = re.sub(r"\s+", " ", plain).strip()
+        if len(plain) > 160:
+            plain = plain[:157].rsplit(" ", 1)[0] + "..."
+        return f"The policy is about {plain}." if plain else "Policy summary unavailable."
 
     async def _wait_for_round(self, round_num: int):
         if not self.barrier:
