@@ -1457,8 +1457,8 @@ const clearSimulationProcessingUI = () => {
   updateRoundTabMarkers();
   clearDebateLoading(null, "Simulation stopped.");
   clearSystemLoadingIndicators();
-  if (systemList) {
-    systemList.querySelectorAll(".system-note.loading, .agent-speech.loading").forEach((el) => {
+  if (systemNotesContainer) {
+    systemNotesContainer.querySelectorAll(".system-note.loading, .agent-speech.loading").forEach((el) => {
       el.classList.remove("loading");
     });
   }
