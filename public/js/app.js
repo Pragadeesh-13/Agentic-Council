@@ -16,7 +16,7 @@ const authHeaders = () => {
 const map = L.map("india-map", {
   zoomControl: false,
   attributionControl: false,
-  zoomSnap: 0.25,
+  zoomSnap: 0.1,
   zoomDelta: 0.25,
   inertia: false,
   preferCanvas: false,
@@ -295,6 +295,7 @@ const resizeObserver = new ResizeObserver(() => {
 });
 
 resizeObserver.observe(mapContainer);
+window.addEventListener("resize", () => requestAnimationFrame(fitMapBounds));
 
 const feedList = document.getElementById("feed-list");
 const feedBody = document.getElementById("feed-body");
