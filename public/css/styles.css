@@ -2604,28 +2604,86 @@ body {
 }
 
 @media (max-width: 980px) {
+  body {
+    align-items: flex-start;
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .frame {
+    width: 100%;
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
   .layout {
     grid-template-columns: 1fr;
     height: auto;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .layout.feed-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .layout.compact-mode {
+    grid-template-columns: 1fr;
+  }
+
+  .feed {
+    min-height: 440px;
+    overflow: visible;
+  }
+
+  .feed-body {
+    max-height: 340px;
+    overflow-y: auto;
   }
 
   .map {
-    min-height: 320px;
+    min-height: 340px;
+    height: 360px;
+  }
+
+  .deliberation {
+    min-height: 480px;
+    overflow: visible;
   }
 
   .topbar {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 0;
-    text-align: center;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 10px 14px;
+    text-align: left;
   }
 
-  .topbar__left,
-  .topbar__center,
+  .topbar__left {
+    display: none;
+  }
+
+  .topbar__center {
+    flex: 0 1 auto;
+    width: auto;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
   .topbar__right {
-    width: 100%;
-    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    justify-content: flex-end;
+    gap: 8px;
   }
 
   .topic-pill {
@@ -2634,6 +2692,8 @@ body {
 
   .compact-mode-btn {
     margin-left: 0;
+    padding: 6px 10px;
+    font-size: 10.5px;
   }
 }
 
@@ -2903,6 +2963,7 @@ body {
   flex-direction: column;
   gap: 8px;
   z-index: 9999;
+  text-align: left;
   animation: dropdown-fade-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: "Poppins", sans-serif;
   transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -2965,6 +3026,8 @@ body {
 .user-dropdown-info {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
   gap: 2px;
   min-width: 0;
   flex: 1;
@@ -2973,6 +3036,7 @@ body {
 .user-dropdown-kicker {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
   font-size: 9.5px;
   font-weight: 500;
@@ -2987,6 +3051,8 @@ body {
 }
 
 .user-dropdown-name {
+  width: 100%;
+  text-align: left;
   font-size: 13px;
   font-weight: 600;
   color: var(--dropdown-name-color);
