@@ -159,14 +159,39 @@
               </div>
 
               <div class="config-field" id="model-config-field">
-                <label for="model-select" class="config-label" id="model-field-label">
+                <label for="model-combobox-trigger" class="config-label" id="model-field-label">
                   <span>Model</span>
                 </label>
-                <!-- Dropdown for cloud providers -->
+                <!-- Searchable dropdown for cloud providers -->
                 <div class="config-select-wrapper" id="model-select-wrapper">
-                  <select class="config-select" id="model-select">
+                  <select class="config-select" id="model-select" hidden tabindex="-1" aria-hidden="true">
                     <option value="" disabled selected>Select Model</option>
                   </select>
+                  <div class="model-combobox" id="model-combobox">
+                    <button
+                      type="button"
+                      class="config-select model-combobox-trigger"
+                      id="model-combobox-trigger"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                    >
+                      <span class="model-combobox-label is-placeholder" id="model-combobox-label">Select Model</span>
+                    </button>
+                    <div class="model-combobox-panel" id="model-combobox-panel" hidden>
+                      <div class="model-combobox-search-wrap">
+                        <input
+                          type="text"
+                          class="config-input model-combobox-search"
+                          id="model-combobox-search"
+                          placeholder="Search models..."
+                          autocomplete="off"
+                          spellcheck="false"
+                          aria-label="Search models"
+                        />
+                      </div>
+                      <ul class="model-combobox-list" id="model-combobox-list" role="listbox"></ul>
+                    </div>
+                  </div>
                 </div>
                 <!-- Free-form text input for LM Studio -->
                 <div class="config-input-wrapper" id="model-input-wrapper" style="display: none;">

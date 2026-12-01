@@ -790,6 +790,107 @@ body {
   color: var(--select-option-text);
 }
 
+.model-combobox {
+  position: relative;
+  width: 100%;
+}
+
+.model-combobox-trigger {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+
+.model-combobox-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.model-combobox-label.is-placeholder {
+  opacity: 0.65;
+}
+
+.model-combobox-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 500;
+  background: var(--select-option-bg, #111827);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.model-combobox-panel[hidden] {
+  display: none;
+}
+
+.model-combobox-search-wrap {
+  padding: 6px;
+  border-bottom: 1px solid var(--input-border);
+}
+
+.model-combobox-search {
+  font-size: 11px;
+  padding: 5px 8px;
+}
+
+.model-combobox-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.model-combobox-option {
+  padding: 6px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  color: var(--select-option-text);
+  cursor: pointer;
+  word-break: break-word;
+  transition: background 0.12s ease;
+}
+
+.model-combobox-option:hover,
+.model-combobox-option.is-active {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="light"] .model-combobox-option:hover,
+[data-theme="light"] .model-combobox-option.is-active {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.model-combobox-option.is-selected {
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="light"] .model-combobox-option.is-selected {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+.model-combobox-empty {
+  padding: 10px 8px;
+  font-size: 11px;
+  color: var(--select-option-text);
+  opacity: 0.65;
+  text-align: center;
+}
+
 .config-input-wrapper.with-icon input {
   padding-right: 28px;
 }

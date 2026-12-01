@@ -2739,6 +2739,9 @@ function triggerInputError(element, message) {
 function clearInputError(element) {
   if (!element) return;
   element.classList.remove("has-error", "error-shake");
+  if (element.id === "model-select") {
+    document.getElementById("model-combobox-trigger")?.classList.remove("has-error", "error-shake");
+  }
 }
 
 if (fetchNextBtn) {
@@ -2763,10 +2766,11 @@ if (fetchNextBtn) {
 
     const modelInput = document.getElementById("model-input");
     const modelSelect = document.getElementById("model-select");
+    const modelComboboxTrigger = document.getElementById("model-combobox-trigger");
     const isLmStudio = provider === "lmstudio";
     const model = (isLmStudio ? modelInput?.value?.trim() : modelSelect?.value?.trim()) || "";
     if (!model) {
-      const modelEl = isLmStudio ? modelInput : modelSelect;
+      const modelEl = isLmStudio ? modelInput : (modelComboboxTrigger || modelSelect);
       triggerInputError(modelEl, "Model has not been selected.");
       return;
     }
@@ -2906,6 +2910,12 @@ const initProviderConfig = () => {
   const providerSelect = document.getElementById("provider-select");
   const modelSelect = document.getElementById("model-select");
   const modelSelectWrapper = document.getElementById("model-select-wrapper");
+  const modelCombobox = document.getElementById("model-combobox");
+  const modelComboboxTrigger = document.getElementById("model-combobox-trigger");
+  const modelComboboxLabel = document.getElementById("model-combobox-label");
+  const modelComboboxPanel = document.getElementById("model-combobox-panel");
+  const modelComboboxSearch = document.getElementById("model-combobox-search");
+  const modelComboboxList = document.getElementById("model-combobox-list");
   const modelInput = document.getElementById("model-input");
   const modelInputWrapper = document.getElementById("model-input-wrapper");
   const modelFieldLabel = document.getElementById("model-field-label");
@@ -2919,6 +2929,153 @@ const initProviderConfig = () => {
   if (!providerSelect || !modelSelect) return;
 
   const modelCache = {};
+  let activeComboboxIndex = -1;
+
+  const syncModelComboboxDisplay = () => {
+    if (!modelComboboxLabel) return;
+    const val = modelSelect?.value?.trim() || "";
+    if (val) {
+      modelComboboxLabel.textContent = val;
+      modelComboboxLabel.classList.remove("is-placeholder");
+    } else {
+      modelComboboxLabel.textContent = "Select Model";
+      modelComboboxLabel.classList.add("is-placeholder");
+    }
+  };
+
+  const closeModelCombobox = (restoreFocus = false) => {
+    if (!modelComboboxPanel || modelComboboxPanel.hidden) return;
+    modelComboboxPanel.hidden = true;
+    modelComboboxTrigger?.setAttribute("aria-expanded", "false");
+    activeComboboxIndex = -1;
+    if (restoreFocus) {
+      modelComboboxTrigger?.focus();
+    }
+  };
+
+  const selectModelFromCombobox = (val) => {
+    if (!val) return;
+    modelSelect.value = val;
+    syncModelComboboxDisplay();
+    clearInputError(modelSelect);
+    dismissTopWarning();
+    closeModelCombobox(true);
+    modelSelect.dispatchEvent(new Event("change"));
+  };
+
+  const setActiveComboboxOption = (idx) => {
+    if (!modelComboboxList) return;
+    const items = Array.from(modelComboboxList.querySelectorAll(".model-combobox-option"));
+    items.forEach((el) => el.classList.remove("is-active"));
+    if (items.length === 0) {
+      activeComboboxIndex = -1;
+      return;
+    }
+    const clamped = Math.max(0, Math.min(idx, items.length - 1));
+    activeComboboxIndex = clamped;
+    const target = items[clamped];
+    target.classList.add("is-active");
+    target.scrollIntoView({ block: "nearest" });
+  };
+
+  const renderModelComboboxList = (filterText = "") => {
+    if (!modelComboboxList) return;
+    modelComboboxList.innerHTML = "";
+    activeComboboxIndex = -1;
+
+    const terms = filterText.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const currentVal = modelSelect?.value || "";
+    const options = Array.from(modelSelect.options).filter((opt) => !opt.disabled && opt.value);
+
+    const matches = options.filter((opt) => {
+      if (terms.length === 0) return true;
+      const hay = (opt.textContent || opt.value).toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+
+    if (matches.length === 0) {
+      const emptyEl = document.createElement("li");
+      emptyEl.className = "model-combobox-empty";
+      emptyEl.textContent = options.length === 0 ? "Select a provider first" : "No matching models";
+      modelComboboxList.appendChild(emptyEl);
+      return;
+    }
+
+    matches.forEach((opt) => {
+      const li = document.createElement("li");
+      li.className = "model-combobox-option";
+      li.setAttribute("role", "option");
+      li.dataset.value = opt.value;
+      li.textContent = opt.textContent || opt.value;
+      if (opt.value === currentVal) {
+        li.classList.add("is-selected");
+        li.setAttribute("aria-selected", "true");
+      }
+      li.addEventListener("mousedown", (e) => {
+        // Prevent blur before selection on touch/mouse
+        e.preventDefault();
+        selectModelFromCombobox(opt.value);
+      });
+      modelComboboxList.appendChild(li);
+    });
+  };
+
+  const openModelCombobox = () => {
+    if (!modelComboboxPanel) return;
+    if (modelComboboxSearch) {
+      modelComboboxSearch.value = "";
+    }
+    renderModelComboboxList("");
+    modelComboboxPanel.hidden = false;
+    modelComboboxTrigger?.setAttribute("aria-expanded", "true");
+    const selectedEl = modelComboboxList?.querySelector(".model-combobox-option.is-selected");
+    if (selectedEl) {
+      selectedEl.scrollIntoView({ block: "nearest" });
+    }
+    requestAnimationFrame(() => {
+      modelComboboxSearch?.focus();
+    });
+  };
+
+  modelComboboxTrigger?.addEventListener("click", () => {
+    if (modelComboboxPanel?.hidden) {
+      openModelCombobox();
+    } else {
+      closeModelCombobox(false);
+    }
+  });
+
+  modelComboboxSearch?.addEventListener("input", () => {
+    renderModelComboboxList(modelComboboxSearch.value);
+  });
+
+  modelComboboxSearch?.addEventListener("keydown", (e) => {
+    const items = modelComboboxList
+      ? Array.from(modelComboboxList.querySelectorAll(".model-combobox-option"))
+      : [];
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveComboboxOption(activeComboboxIndex + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveComboboxOption(activeComboboxIndex <= 0 ? 0 : activeComboboxIndex - 1);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const target = items[activeComboboxIndex] || items[0];
+      if (target?.dataset.value) {
+        selectModelFromCombobox(target.dataset.value);
+      }
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeModelCombobox(true);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (modelCombobox && !modelCombobox.contains(e.target)) {
+      closeModelCombobox(false);
+    }
+  });
 
   const getActiveModel = () => {
     if (providerSelect?.value === "lmstudio") {
@@ -2948,19 +3105,21 @@ const initProviderConfig = () => {
         modelSelect.prepend(opt);
         modelSelect.selectedIndex = 0;
       }
+      syncModelComboboxDisplay();
     }
   };
 
   const updateModelMode = (providerKey) => {
     const isLmStudio = providerKey === "lmstudio";
     if (isLmStudio) {
+      closeModelCombobox(false);
       if (modelSelectWrapper) modelSelectWrapper.style.display = "none";
       if (modelInputWrapper) modelInputWrapper.style.display = "flex";
       if (modelFieldLabel) modelFieldLabel.setAttribute("for", "model-input");
     } else {
       if (modelSelectWrapper) modelSelectWrapper.style.display = "flex";
       if (modelInputWrapper) modelInputWrapper.style.display = "none";
-      if (modelFieldLabel) modelFieldLabel.setAttribute("for", "model-select");
+      if (modelFieldLabel) modelFieldLabel.setAttribute("for", "model-combobox-trigger");
     }
   };
 
@@ -3006,6 +3165,10 @@ const initProviderConfig = () => {
     }
     if (!targetModel) {
       modelSelect.value = "";
+    }
+    syncModelComboboxDisplay();
+    if (modelComboboxPanel && !modelComboboxPanel.hidden) {
+      renderModelComboboxList(modelComboboxSearch?.value || "");
     }
   };
 
@@ -3103,6 +3266,8 @@ const initProviderConfig = () => {
       if (modelSelect) {
         modelSelect.innerHTML = '<option value="" disabled selected>Select Model</option>';
         clearInputError(modelSelect);
+        syncModelComboboxDisplay();
+        closeModelCombobox(false);
       }
       if (modelInput) {
         modelInput.value = "";
