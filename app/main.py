@@ -223,29 +223,37 @@ async def delete_history_item(request: Request, entry_id: str):
 @app.post("/api/stop")
 async def stop_simulation(request: Request):
     session = get_active_session(request)
-    had_task = bool(session.current_task and not session.current_task.done())
-    was_running = session.orchestrator.is_council_running() or had_task
+    candidates = [session]
+    if session_registry.default_session is not session:
+        candidates.append(session_registry.default_session)
 
-    if session.current_task and not session.current_task.done():
-        session.current_task.cancel()
-        try:
-            await session.current_task
-        except (asyncio.CancelledError, Exception):
-            pass
-        session.current_task = None
+    was_running = False
+    for sess in candidates:
+        had_task = bool(sess.current_task and not sess.current_task.done())
+        sess_running = sess.orchestrator.is_council_running() or had_task
+        if not sess_running:
+            continue
+        was_running = True
+        sess.orchestrator.cancel()
+        if sess.orchestrator.barrier:
+            sess.orchestrator.barrier.reset()
+        if sess.current_task and not sess.current_task.done():
+            sess.current_task.cancel()
+            try:
+                await asyncio.wait_for(sess.current_task, timeout=2.0)
+            except (asyncio.CancelledError, asyncio.TimeoutError, Exception):
+                pass
+            sess.current_task = None
 
-    if session.orchestrator.barrier:
-        session.orchestrator.barrier.reset()
-    session.orchestrator.state.release()
-    session.orchestrator.set_story(None)
+        sess.orchestrator.state.release()
+        sess.orchestrator.set_story(None)
 
-    for item in session.state.get_history():
-        if item.get("status") == "running":
-            session.state.update_history_entry(item["id"], status="stopped")
-            break
+        for item in sess.state.get_history():
+            if item.get("status") == "running":
+                sess.state.update_history_entry(item["id"], status="stopped")
+                break
 
-    if was_running:
-        session.sse_manager.broadcast("council_stopped", {"message": "Simulation stopped by user."})
+        sess.sse_manager.broadcast("council_stopped", {"message": "Simulation stopped by user."})
 
     return {"ok": True, "stopped": was_running}
 

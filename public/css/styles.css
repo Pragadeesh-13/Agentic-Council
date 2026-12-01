@@ -2658,6 +2658,40 @@ body {
     font-weight: 600;
   }
 
+  .mobile-nav-tab.has-activity-glow {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.9);
+    animation: mobile-tab-glow 1.5s ease-in-out infinite;
+  }
+
+  [data-theme="light"] .mobile-nav-tab.has-activity-glow {
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.85);
+    animation: mobile-tab-glow-light 1.5s ease-in-out infinite;
+  }
+
+  @keyframes mobile-tab-glow {
+    0%, 100% {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 10px rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    50% {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75), 0 0 18px rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.18);
+    }
+  }
+
+  @keyframes mobile-tab-glow-light {
+    0%, 100% {
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.25), 0 0 10px rgba(15, 23, 42, 0.15);
+      background: rgba(15, 23, 42, 0.06);
+    }
+    50% {
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.6), 0 0 18px rgba(15, 23, 42, 0.35);
+      background: rgba(15, 23, 42, 0.14);
+    }
+  }
+
   [data-theme="light"] .mobile-nav-tab.is-active {
     background: #0f172a;
     color: #ffffff;
@@ -2723,8 +2757,23 @@ body {
   }
 
   .deliberation {
-    min-height: calc(100dvh - 132px);
-    overflow: visible;
+    height: calc(100dvh - 132px);
+    max-height: calc(100dvh - 132px);
+    min-height: 0;
+    overflow: hidden;
+    padding-right: 0;
+  }
+
+  .deliberation .chat-pane-system {
+    flex: 0 0 44%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .deliberation .chat-pane-council {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .topbar {

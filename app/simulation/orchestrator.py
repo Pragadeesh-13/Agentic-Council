@@ -43,6 +43,10 @@ class CouncilOrchestrator:
         self.speech_delay = speech_delay
         self.verdict_delay = verdict_delay
         self._run_driver: Optional[BaseLlmDriver] = None
+        self._cancelled = False
+
+    def cancel(self):
+        self._cancelled = True
 
     def is_council_running(self) -> bool:
         return self.state.is_running()
@@ -108,6 +112,7 @@ class CouncilOrchestrator:
         if self.barrier:
             self.barrier.reset()
         self._run_driver = driver
+        self._cancelled = False
 
         try:
             await self._run_pipeline(story)
@@ -290,6 +295,8 @@ class CouncilOrchestrator:
         logger.info(f"Deliberation complete. Positive impacts: {impacts.get('positive')}, Negative: {impacts.get('negative')}")
 
     async def _agent_speak(self, agent: Dict[str, Any], messages: List[Dict[str, str]], max_tokens: int, round_num: int, label: str) -> str:
+        if self._cancelled:
+            raise asyncio.CancelledError()
         payload_base = {"agent": agent["name"], "state": agent["state"], "round": round_num, "label": label}
         use_stream = getattr(self.config, "llm_stream", True) is not False
         show_reasoning = getattr(self.config, "show_reasoning", False)

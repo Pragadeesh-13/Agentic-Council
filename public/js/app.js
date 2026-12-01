@@ -1438,6 +1438,13 @@ const clearSimulationProcessingUI = () => {
 
 const isMobileViewport = () => window.innerWidth <= 980;
 
+const setCouncilTabGlow = (active) => {
+  const councilTab = document.querySelector('#mobile-section-nav .mobile-nav-tab[data-mobile-tab="council"]');
+  if (!councilTab) return;
+  const isOnCouncil = layoutElement?.getAttribute("data-mobile-section") === "council";
+  councilTab.classList.toggle("has-activity-glow", Boolean(active) && !isOnCouncil);
+};
+
 const setMobileSection = (section) => {
   const valid = ["setup", "map", "council"].includes(section) ? section : "setup";
   if (layoutElement) {
@@ -1449,6 +1456,9 @@ const setMobileSection = (section) => {
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-pressed", String(active));
   });
+  if (valid === "council") {
+    setCouncilTabGlow(false);
+  }
   if (valid === "map") {
     requestAnimationFrame(() => {
       if (typeof map !== "undefined" && map && typeof map.invalidateSize === "function") {
@@ -2032,6 +2042,7 @@ const loadUserHistory = async () => {
 
 let isSummarizing = false;
 let currentRunHistoryId = null;
+let simulationStoppedByUser = false;
 
 const showSummarizingState = (policyText, runId = null) => {
   isSummarizing = true;
@@ -2066,9 +2077,6 @@ const showSummarizingState = (policyText, runId = null) => {
   card.dataset.rawQuery = (policyText || "").trim();
 
   card.innerHTML = `
-    <div class="feed-card__header">
-      <span class="badge badge-summarizing"><span class="badge-spinner" aria-hidden="true"></span> Processing...</span>
-    </div>
     <h3 class="summarizing-pulse">Summarizing policy...</h3>
     <p>Analyzing policy intent...</p>
   `;
@@ -3163,6 +3171,7 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("policy_summarizing", (event) => {
+    if (simulationStoppedByUser) return;
     try {
       const data = JSON.parse(event.data || "{}");
       showSummarizingState(data.policy || data.query, data.id || null);
@@ -3172,13 +3181,17 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("feed", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     setActiveFeed(data);
+    setCouncilTabGlow(true);
   });
 
   stream.addEventListener("council_start", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     setStopButtonVisible(true);
+    setCouncilTabGlow(true);
     currentExecution = createEmptyExecution();
     currentExecution.agents = data.agents || [];
     stateLayer.eachLayer((layer) => {
@@ -3196,6 +3209,7 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("system", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     if (data.message) {
       if (!data.loading) {
@@ -3218,7 +3232,9 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("round_start", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
+    setCouncilTabGlow(true);
     const roundId = normalizeRoundId(data.round);
     if (roundId === null) {
       return;
@@ -3339,6 +3355,7 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("agent", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     recordAgentMessageToExecution(data);
     upsertAgentMessage(data);
@@ -3346,23 +3363,28 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("agent_start", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     upsertAgentStreamMessage({ ...data, message: "", _eventType: "start" });
+    setCouncilTabGlow(true);
   });
 
   stream.addEventListener("agent_reasoning_delta", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     upsertAgentStreamMessage({ ...data, _eventType: "reasoning_delta" });
     clearDebateLoading(data);
   });
 
   stream.addEventListener("agent_delta", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     upsertAgentStreamMessage({ ...data, _eventType: "delta" });
     clearDebateLoading(data);
   });
 
   stream.addEventListener("agent_end", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     upsertAgentStreamMessage({ ...data, _eventType: "end" });
     clearDebateLoading(data);
@@ -3648,11 +3670,12 @@ if (fetchNextBtn) {
       return;
     }
 
+    simulationStoppedByUser = false;
     fetchLocked = true;
     setDebateLocked(true);
     showSummarizingState(query);
     if (isMobileViewport()) {
-      setMobileSection("council");
+      setCouncilTabGlow(true);
     }
     clearActiveState();
     stateLayer.eachLayer((layer) => {
@@ -4545,11 +4568,13 @@ const initTheme = () => {
 };
 
 const applyStoppedSimulationUI = () => {
+  simulationStoppedByUser = true;
   isSummarizing = false;
   fetchLocked = false;
   stopDebateRunningIndicator();
   setDebateLocked(false);
   setStopButtonVisible(false);
+  setCouncilTabGlow(false);
   clearSimulationProcessingUI();
   setPolicyInputLocked(true);
   if (fetchNextBtn) {
@@ -4594,6 +4619,8 @@ const startNewSimulation = async () => {
   if (fetchLocked || isSummarizing || (stopSimBtn && !stopSimBtn.hidden)) {
     await stopCurrentSimulation();
   }
+  simulationStoppedByUser = false;
+  setCouncilTabGlow(false);
   demoteActiveFeedCard();
   activeFeedCard = null;
   currentRunHistoryId = null;
