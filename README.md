@@ -65,19 +65,19 @@ Agentic Council simulates a multi-agent deliberation process across structured s
 ## System Architecture
 
 ```
-policy-sim-local/
+Agentic-Council/
 ├── app/
-│   ├── auth/           # AES-256-GCM encrypted credential vault and session management
+│   ├── auth/           # Credential vault, HMAC-signed cookies, and session guard
 │   ├── http/           # Server-Sent Events (SSE) broadcast engine and client registry
 │   ├── personas/       # State persona profiles, geopolitical interests, and alliances
 │   ├── prompts/        # Deliberation, cross-examination, and verdict prompt templates
-│   ├── providers/      # OpenRouter, OpenAI, Anthropic, Groq, and Mock provider drivers
+│   ├── providers/      # OpenRouter, OpenAI, Anthropic, Groq, LM Studio/Ollama, and Mock drivers
 │   ├── simulation/     # Orchestrator, round barriers, keyword analysis, and state machines
 │   ├── utils/          # Thought buffer parsing, content sanitization, and JSON extraction
 │   ├── config.py       # Pydantic settings schema and environment parsing
 │   └── main.py         # FastAPI application exposing REST and SSE streaming endpoints
-├── public/             # Single-page web interface, stylesheet themes, and GeoJSON maps
-├── tests/              # Pytest unit, integration, and regression tests
+├── public/             # Responsive web UI (desktop + mobile), auth pages, themes, and India GeoJSON map
+├── tests/              # Pytest unit, integration, adversarial, and regression tests
 ├── run.py              # Application launch entry point
 ├── requirements.txt    # Project runtime dependencies
 └── .env.example        # Environment variable configuration template
@@ -87,12 +87,13 @@ policy-sim-local/
 
 ## Key Features
 
-- **Asynchronous Deliberation Pipeline**: Built on Python `asyncio` with barrier synchronization (`RoundBarrier`) ensuring turn progression across concurrent agents.
-- **Multi-Provider LLM Integration**: Pluggable provider architecture supporting OpenRouter, OpenAI, Anthropic, Groq, local inference engines (such as LM Studio and Ollama via OpenAI-compatible APIs), and deterministic mock drivers.
-- **Real-Time Streaming**: Server-Sent Events (SSE) engine broadcasting live agent thoughts, argument tokens, and consensus updates directly to the client interface.
-- **Secure Key Management**: Client-provided API credentials are protected via AES-256-GCM encryption with per-session isolation (`KeyVault`).
-- **Flexible Authentication**: Configurable authentication supporting standard credentials, optional guest modes, and Firebase / Google OAuth integration.
-- **Theme-Aware Interface**: Modern user interface featuring light and dark color schemes, responsive deliberation tracking, and dynamic typing interfaces.
+- **Asynchronous Deliberation Pipeline**: Built on Python `asyncio` with barrier synchronization (`RoundBarrier`) and per-run cancellation tokens ensuring deterministic turn progression and clean `/api/stop` teardown across concurrent agents.
+- **Multi-Provider LLM Integration**: Pluggable provider architecture supporting OpenRouter, OpenAI, Anthropic, Groq, local inference engines (LM Studio and Ollama via OpenAI-compatible APIs or Cloudflare tunnels), and deterministic mock drivers.
+- **Real-Time Streaming**: Server-Sent Events (SSE) engine broadcasting live agent thoughts, argument tokens, and consensus updates directly to the client interface, with automatic non-streaming fallback if a stream returns empty.
+- **Simulation Replay & Lifecycle Controls**: Supports instant simulation stop, fresh **New Sim** reset, and up to 100 saved policy runs per user (synced across local storage and Firestore) with full stage-by-stage restoration.
+- **Secure Key Management**: Client-provided API credentials are protected via per-session isolation (`KeyVault`) and HMAC-SHA256 signed cookies.
+- **Flexible Authentication**: Configurable authentication supporting standard credentials, `optional` / `open` guest modes, and Firebase / Google OAuth integration.
+- **Responsive Theme-Aware Interface**: Light and dark themes, desktop viewport-responsive scaling, and a 3-tab mobile layout (`Model & Policy`, `Map`, `Session & Council`) with viewport-locked internal scrolling.
 
 ---
 
@@ -137,11 +138,11 @@ Configure the relevant environment variables:
 | Variable | Description | Default |
 |---|---|---|
 | `PORT` | HTTP server port | `3000` |
-| `LLM_PROVIDER` | LLM service provider (`openrouter`, `openai`, `anthropic`, `groq`, `mock`) | `openrouter` |
+| `LLM_PROVIDER` | LLM service provider (`openrouter`, `openai`, `anthropic`, `groq`, `lmstudio`, `mock`) | `openrouter` |
 | `LLM_MODEL` | Model identifier string | `openai/gpt-6.1-sol-pro` |
 | `LLM_API_KEY` | Server-level default API key for the selected provider | `""` |
 | `SHOW_REASONING` | Toggle live streaming of agent reasoning and thought buffers | `true` |
-| `AUTH_MODE` | Authentication requirement level (`optional`, `required`, `disabled`) | `required` |
+| `AUTH_MODE` | Authentication requirement level (`required`, `optional`, `open`) | `required` |
 | `PUBLIC_URL` | Base public URL for the server instance | `http://localhost:3000` |
 | `PANEL_SIZE` | Number of state delegates selected for detailed debate rounds | `5` |
 | `REBUTTAL_SIZE` | Number of state delegates selected for direct rebuttal rounds | `3` |
@@ -149,7 +150,7 @@ Configure the relevant environment variables:
 
 Password sign-in requires an account created through the signup page. Passwords are stored as salted scrypt hashes. Google sign-in validates Firebase tokens on the server and uses the verified account profile. Application sessions expire after seven days and are revoked on logout.
 
-Keep `AUTH_DB_PATH` on persistent storage to retain accounts and sessions across server restarts. Provider credentials and simulation history are held in memory; provider keys are encrypted in the vault and must be entered again after a restart. Anonymous browsers in optional or disabled authentication mode receive separate guest sessions.
+Keep `AUTH_DB_PATH` on persistent storage to retain accounts and sessions across server restarts. Provider credentials and simulation history are held in memory; provider keys are stored per session in the vault and must be entered again after a restart. Anonymous browsers in `optional` or `open` authentication mode receive separate guest sessions.
 
 ### Running the Application
 
@@ -169,7 +170,7 @@ Once running, navigate to [http://localhost:3000](http://localhost:3000) in your
 
 ## Testing
 
-Execute the test suite using `pytest`:
+Execute the test suite using `pytest` (625 automated tests):
 ```bash
 python -m pytest tests/ -v
 ```
