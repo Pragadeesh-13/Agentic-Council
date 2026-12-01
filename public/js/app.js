@@ -1849,7 +1849,7 @@ const showSummarizingState = (policyText, runId = null) => {
   setPolicyInputLocked(true);
   if (topicInput) {
     topicInput.value = "";
-    resizeTopicInput();
+    autoResizeTopicInput();
   }
   setOrchestratorWaiting(true, "Councils are assessing...");
   if (fetchNextBtn) {
@@ -4376,7 +4376,7 @@ const startNewSimulation = async () => {
   }
   if (topicInput) {
     topicInput.value = "";
-    resizeTopicInput();
+    autoResizeTopicInput();
     topicInput.focus();
   }
   updateNewSimButtonVisibility();
