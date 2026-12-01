@@ -1,7 +1,56 @@
+import base64
+import hashlib
+import hmac
+import json
+import time
 from typing import Dict, Any, Optional
 from fastapi import Request
 
 SESSION_COOKIE = "__session"
+SIGNED_SESSION_COOKIE = "__session_sig"
+SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7  # 7 days
+
+
+def _b64url_encode(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+
+def _b64url_decode(text: str) -> bytes:
+    pad = "=" * (-len(text) % 4)
+    return base64.urlsafe_b64decode(text + pad)
+
+
+def sign_session_payload(user: Dict[str, Any], token: str, secret: str, max_age: int = SESSION_MAX_AGE_SECONDS) -> str:
+    payload = {
+        "user": user,
+        "token": token,
+        "exp": int(time.time()) + max_age,
+    }
+    raw = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    b64 = _b64url_encode(raw)
+    sig = hmac.new(secret.encode("utf-8"), b64.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"{b64}.{sig}"
+
+
+def verify_session_payload(signed_value: Optional[str], secret: str) -> Optional[Dict[str, Any]]:
+    if not signed_value or "." not in signed_value or not secret:
+        return None
+    try:
+        b64, sig = signed_value.rsplit(".", 1)
+        expected = hmac.new(secret.encode("utf-8"), b64.encode("ascii"), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(sig, expected):
+            return None
+        payload = json.loads(_b64url_decode(b64).decode("utf-8"))
+        if not isinstance(payload, dict):
+            return None
+        if int(payload.get("exp", 0)) < int(time.time()):
+            return None
+        user = payload.get("user")
+        if not isinstance(user, dict):
+            return None
+        return payload
+    except Exception:
+        return None
 
 PUBLIC_API_PATHS = {
     "/api/auth/firebase-config",
@@ -73,6 +122,15 @@ class SessionGuard:
 
         if token in self._sessions:
             return {"ok": True, "status": 200, "user": self._sessions[token]}
+
+        # Re-hydrate session from signed persistent cookie if server restarted
+        signed_cookie = req.cookies.get(SIGNED_SESSION_COOKIE)
+        if signed_cookie:
+            from app.config import settings
+            verified = verify_session_payload(signed_cookie, settings.key_encryption_secret)
+            if verified and verified.get("token") == token and isinstance(verified.get("user"), dict):
+                self._sessions[token] = verified["user"]
+                return {"ok": True, "status": 200, "user": verified["user"]}
 
         if self.mode == "required":
             return {"ok": False, "user": None, "status": 401, "error": "Invalid authentication token"}

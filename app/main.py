@@ -500,6 +500,20 @@ async def signup(request: Request):
     return JSONResponse(status_code=201, content={"ok": True, "message": "Account created successfully"})
 
 
+def _attach_session_cookies(response: Response, token: str, user: Dict[str, Any]):
+    from app.auth.session import SESSION_COOKIE, SIGNED_SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, sign_session_payload
+    response.set_cookie(key=SESSION_COOKIE, value=token, path="/", max_age=SESSION_MAX_AGE_SECONDS, samesite="lax")
+    signed = sign_session_payload(user, token, settings.key_encryption_secret, max_age=SESSION_MAX_AGE_SECONDS)
+    response.set_cookie(
+        key=SIGNED_SESSION_COOKIE,
+        value=signed,
+        path="/",
+        max_age=SESSION_MAX_AGE_SECONDS,
+        httponly=True,
+        samesite="lax",
+    )
+
+
 @app.post("/api/auth/login")
 @app.post("/api/auth/login/")
 async def login(request: Request):
@@ -525,7 +539,7 @@ async def login(request: Request):
     session_token = f"token_{username}"
     guard.register_session(session_token, user)
     response = JSONResponse(status_code=200, content={"ok": True, "user": user, "idToken": session_token})
-    response.set_cookie(key="__session", value=session_token, path="/", max_age=43200, samesite="lax")
+    _attach_session_cookies(response, session_token, user)
     return response
 
 
@@ -557,7 +571,7 @@ async def google_auth(request: Request):
     }
     guard.register_session(id_token, user)
     response = JSONResponse(status_code=200, content={"ok": True, "user": user, "idToken": id_token})
-    response.set_cookie(key="__session", value=id_token, path="/", max_age=43200, samesite="lax")
+    _attach_session_cookies(response, id_token, user)
     return response
 
 
@@ -613,12 +627,13 @@ if os.path.isdir(PUBLIC_DIR):
 
     @app.get("/logout")
     async def logout(request: Request):
-        from app.auth.session import extract_id_token
+        from app.auth.session import extract_id_token, SESSION_COOKIE, SIGNED_SESSION_COOKIE
         token = extract_id_token(request)
         if token:
             guard.revoke_session(token)
         response = RedirectResponse(url="/login.html", status_code=302)
-        response.delete_cookie(key="__session", path="/")
+        response.delete_cookie(key=SESSION_COOKIE, path="/")
+        response.delete_cookie(key=SIGNED_SESSION_COOKIE, path="/")
         return response
 
     app.mount("/", StaticFiles(directory=PUBLIC_DIR, html=True), name="public")

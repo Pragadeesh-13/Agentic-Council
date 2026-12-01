@@ -3732,9 +3732,72 @@ const initProviderConfig = () => {
   providerSelect.value = "";
   applyProvider("", true);
 
+  const trySilentFirebaseReauth = async () => {
+    try {
+      if (!window.firebase || typeof window.firebase.auth !== "function") return false;
+      if (!window.firebase.apps || !window.firebase.apps.length) {
+        const cfgRes = await fetch("/api/auth/firebase-config");
+        if (!cfgRes.ok) return false;
+        const cfg = await cfgRes.json();
+        if (!cfg || !cfg.apiKey || !cfg.projectId) return false;
+        window.firebase.initializeApp(cfg);
+      }
+      const auth = window.firebase.auth();
+      const fbUser =
+        auth.currentUser ||
+        (await new Promise((resolve) => {
+          let done = false;
+          const timer = setTimeout(() => {
+            if (!done) {
+              done = true;
+              resolve(null);
+            }
+          }, 1500);
+          const unsub = auth.onAuthStateChanged((u) => {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              if (typeof unsub === "function") unsub();
+              resolve(u || null);
+            }
+          });
+        }));
+      if (!fbUser) return false;
+      const idToken = await fbUser.getIdToken();
+      if (!idToken) return false;
+      const res = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          idToken,
+          uid: fbUser.uid,
+          email: fbUser.email || "",
+          displayName: fbUser.displayName || "",
+          photoURL: fbUser.photoURL || "",
+        }),
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (data?.idToken) {
+        localStorage.setItem("agenticCouncilIdToken", data.idToken);
+      }
+      if (data?.user) {
+        localStorage.setItem("agenticCouncilUser", JSON.stringify(data.user));
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  };
+
   fetch("/api/config", { headers: authHeaders() })
-    .then((r) => {
+    .then(async (r) => {
       if (r.status === 401) {
+        const restored = await trySilentFirebaseReauth();
+        if (restored) {
+          const retry = await fetch("/api/config", { headers: authHeaders() });
+          if (retry.ok) return retry.json();
+        }
         window.location.href = "login.html";
         return null;
       }
