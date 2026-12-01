@@ -2211,6 +2211,11 @@ const setActiveFeed = (story) => {
   card.id = "active-feed-card";
   activeFeedCard = card;
   const isActiveRun = Boolean(fetchLocked || isSummarizing || story?.running);
+  if (isActiveRun) {
+    setStopButtonVisible(true);
+    setDebateLocked(true);
+    setPolicyInputLocked(true);
+  }
   if (fetchNextBtn) {
     fetchNextBtn.classList.remove("is-loading");
     if (isActiveRun) {
@@ -3747,7 +3752,7 @@ if (fetchNextBtn) {
     const apiKeyInput = document.getElementById("api-key-input");
     const apiKey = apiKeyInput?.value?.trim() || "";
     const baseUrlInput = document.getElementById("base-url-input");
-    const baseUrl = baseUrlInput?.value?.trim() || "";
+    const baseUrl = (baseUrlInput?.value || "").replace(/\s+/g, "");
     const hasSavedKey = serverHasApiKeyForProvider === provider;
 
     if (requiresKey && !apiKey && !hasSavedKey) {
@@ -4175,7 +4180,7 @@ const initProviderConfig = () => {
       const provider = providerSelect.value;
       const model = getActiveModel();
       const apiKey = apiKeyInput?.value?.trim() || "";
-      const baseUrl = provider === "lmstudio" ? (baseUrlInput?.value?.trim() || "") : "";
+      const baseUrl = provider === "lmstudio" ? ((baseUrlInput?.value || "").replace(/\s+/g, "")) : "";
       const configBody = {
         provider,
         model,

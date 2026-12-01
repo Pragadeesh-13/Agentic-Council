@@ -35,7 +35,7 @@ CURATED_MODELS: Dict[str, List[str]] = {
 
 
 def normalize_base_url(url: str) -> str:
-    cleaned = (url or "").strip().rstrip("/")
+    cleaned = re.sub(r"\s+", "", url or "").rstrip("/")
     if cleaned.lower().endswith("/v1"):
         cleaned = cleaned[:-3].strip().rstrip("/")
     return cleaned
