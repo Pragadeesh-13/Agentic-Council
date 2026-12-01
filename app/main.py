@@ -189,6 +189,41 @@ async def get_policy(request: Request):
     return {"story": story or None}
 
 
+@app.get("/api/history")
+async def get_history(request: Request):
+    session = get_active_session(request)
+    return {"ok": True, "history": session.state.get_history()}
+
+
+@app.post("/api/stop")
+async def stop_simulation(request: Request):
+    session = get_active_session(request)
+    had_task = bool(session.current_task and not session.current_task.done())
+    was_running = session.orchestrator.is_council_running() or had_task
+
+    if session.current_task and not session.current_task.done():
+        session.current_task.cancel()
+        try:
+            await session.current_task
+        except (asyncio.CancelledError, Exception):
+            pass
+        session.current_task = None
+
+    if session.orchestrator.barrier:
+        session.orchestrator.barrier.reset()
+    session.orchestrator.state.release()
+
+    for item in session.state.get_history():
+        if item.get("status") == "running":
+            session.state.update_history_entry(item["id"], status="stopped")
+            break
+
+    if was_running:
+        session.sse_manager.broadcast("council_stopped", {"message": "Simulation stopped by user."})
+
+    return {"ok": True, "stopped": was_running}
+
+
 @app.get("/api/trigger")
 async def manual_trigger(request: Request, title: str = "Manual council trigger"):
     session = get_active_session(request)
@@ -301,13 +336,34 @@ async def next_policy(request: Request, query: str = ""):
         stream_idle_timeout_ms=settings.llm_stream_idle_timeout_ms,
     )
 
+    run_id = f"sim_{int(time.time() * 1000)}"
+    session.state.add_history_entry({
+        "id": run_id,
+        "title": policy_query[:80],
+        "summary": policy_query,
+        "query": policy_query,
+        "source": "Policy Submission",
+        "publishedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "status": "running",
+    })
+
     async def _run_flow():
         try:
-            session.sse_manager.broadcast("policy_summarizing", {"query": policy_query, "policy": policy_query})
+            session.sse_manager.broadcast("policy_summarizing", {"id": run_id, "query": policy_query, "policy": policy_query})
             story = await session.orchestrator.summarise_policy(policy_query, driver=run_driver)
             if story:
+                story["id"] = run_id
+                session.state.update_history_entry(
+                    run_id,
+                    title=story.get("title") or policy_query[:80],
+                    summary=story.get("summary") or story.get("title") or policy_query,
+                    source=story.get("source") or "Policy Submission",
+                    publishedAt=story.get("publishedAt") or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                )
                 await session.orchestrator.run_council(story, driver=run_driver)
+                session.state.update_history_entry(run_id, status="completed")
         except asyncio.CancelledError:
+            session.state.update_history_entry(run_id, status="stopped")
             pass
 
     task = asyncio.create_task(_run_flow())

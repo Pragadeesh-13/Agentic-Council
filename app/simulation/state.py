@@ -8,6 +8,7 @@ class SimulationState:
         self._council_running: bool = False
         self._latest_story: Optional[Dict[str, Any]] = None
         self._history: List[Dict[str, Any]] = []
+        self._message_history: List[Dict[str, Any]] = []
 
     @property
     def council_running(self) -> bool:
@@ -59,6 +60,32 @@ class SimulationState:
 
     def get_story(self) -> Optional[Dict[str, Any]]:
         return self.get_latest_story()
+
+    def add_history_entry(self, entry: Dict[str, Any]) -> Dict[str, Any]:
+        if not isinstance(entry, dict):
+            return {}
+        with self._lock:
+            entry_id = str(entry.get("id") or "")
+            if entry_id:
+                self._message_history = [e for e in self._message_history if e.get("id") != entry_id]
+            self._message_history.insert(0, dict(entry))
+            if len(self._message_history) > 100:
+                self._message_history = self._message_history[:100]
+            return dict(entry)
+
+    def update_history_entry(self, entry_id: str, **updates: Any) -> Optional[Dict[str, Any]]:
+        if not entry_id:
+            return None
+        with self._lock:
+            for item in self._message_history:
+                if item.get("id") == entry_id:
+                    item.update({k: v for k, v in updates.items() if v is not None})
+                    return dict(item)
+            return None
+
+    def get_history(self) -> List[Dict[str, Any]]:
+        with self._lock:
+            return [dict(item) for item in self._message_history]
 
     def reset(self):
         with self._lock:

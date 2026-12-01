@@ -555,6 +555,103 @@ body {
   flex-shrink: 0;
 }
 
+.feed-header-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.new-sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.new-sim-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--btn-border-hover);
+  background: var(--btn-bg-hover);
+  box-shadow: var(--btn-shadow-hover);
+}
+
+.new-sim-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.feed-run-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feed-run-row .feed-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.feed-stop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.feed-stop-btn[hidden] {
+  display: none;
+}
+
+.feed-stop-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: rgba(239, 68, 68, 0.75);
+  transform: translateY(-1px);
+}
+
+.feed-stop-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-theme="light"] .feed-stop-btn {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+[data-theme="light"] .feed-stop-btn:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.16);
+}
+
+.layout.feed-collapsed .new-sim-btn,
+.layout.feed-collapsed .feed-run-row {
+  display: none;
+}
+
 .feed-collapse-btn {
   align-self: flex-end;
   position: static;
@@ -1226,6 +1323,7 @@ body {
 }
 
 .feed-card {
+  flex-shrink: 0;
   background: var(--panel-muted);
   border-radius: 14px;
   padding: 14px 16px 16px;
@@ -1235,6 +1333,7 @@ body {
 }
 
 [data-theme="light"] .feed-card {
+  flex-shrink: 0;
   box-shadow: none !important;
 }
 

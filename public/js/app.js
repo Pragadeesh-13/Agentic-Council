@@ -631,6 +631,7 @@ const initFeedCollapseToggle = () => {
   if (!feedList || !layoutElement || feedList.querySelector(".feed-collapse-btn")) {
     return;
   }
+  const headerBar = document.getElementById("feed-header-bar");
   const actions = document.getElementById("feed-actions");
   const toggleBtn = document.createElement("button");
   toggleBtn.type = "button";
@@ -646,7 +647,9 @@ const initFeedCollapseToggle = () => {
     const collapsed = layoutElement.classList.contains("feed-collapsed");
     setFeedCollapsed(!collapsed);
   });
-  if (actions) {
+  if (headerBar) {
+    headerBar.appendChild(toggleBtn);
+  } else if (actions) {
     actions.prepend(toggleBtn);
   } else {
     feedList.appendChild(toggleBtn);
@@ -1351,10 +1354,250 @@ const escapeHtml = (str) => {
   return div.innerHTML;
 };
 
-let isSummarizing = false;
+const stopSimBtn = document.getElementById("stop-sim-btn");
+const newSimBtn = document.getElementById("new-sim-btn");
 
-const showSummarizingState = (policyText) => {
+const setStopButtonVisible = (visible) => {
+  if (!stopSimBtn) return;
+  stopSimBtn.hidden = !visible;
+  stopSimBtn.disabled = !visible;
+};
+
+const getUserHistoryStorageKey = () => {
+  try {
+    const raw = localStorage.getItem("agenticCouncilUser");
+    if (raw) {
+      const user = JSON.parse(raw);
+      const uid = user?.id || user?.uid || user?.email || user?.username;
+      if (uid) return `agenticCouncilHistory_${String(uid)}`;
+    }
+  } catch (_) {}
+  return "agenticCouncilHistory_guest";
+};
+
+const loadLocalUserHistory = () => {
+  try {
+    const raw = localStorage.getItem(getUserHistoryStorageKey());
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+};
+
+const saveLocalUserHistory = (items) => {
+  try {
+    localStorage.setItem(getUserHistoryStorageKey(), JSON.stringify((items || []).slice(0, 100)));
+  } catch (_) {}
+};
+
+let firestoreDbPromise = null;
+
+const getFirestoreContext = async () => {
+  if (!window.firebase || typeof window.firebase.firestore !== "function") {
+    return null;
+  }
+  if (!firestoreDbPromise) {
+    firestoreDbPromise = (async () => {
+      try {
+        let app;
+        if (window.firebase.apps && window.firebase.apps.length) {
+          app = window.firebase.app();
+        } else {
+          const res = await fetch("/api/auth/firebase-config");
+          if (!res.ok) return null;
+          const cfg = await res.json();
+          if (!cfg || !cfg.apiKey || !cfg.projectId) return null;
+          app = window.firebase.initializeApp(cfg);
+        }
+        const db = window.firebase.firestore(app);
+        const auth = typeof window.firebase.auth === "function" ? window.firebase.auth(app) : null;
+        if (auth && !auth.currentUser) {
+          await new Promise((resolve) => {
+            let done = false;
+            const timer = setTimeout(() => {
+              if (!done) {
+                done = true;
+                resolve();
+              }
+            }, 1500);
+            const unsub = auth.onAuthStateChanged(() => {
+              if (!done) {
+                done = true;
+                clearTimeout(timer);
+                if (typeof unsub === "function") unsub();
+                resolve();
+              }
+            });
+          });
+        }
+        return { db, auth };
+      } catch (_) {
+        return null;
+      }
+    })();
+  }
+  const ctx = await firestoreDbPromise;
+  if (!ctx || !ctx.db) return null;
+  const uid = ctx.auth?.currentUser?.uid || null;
+  if (!uid) return null;
+  return { db: ctx.db, uid };
+};
+
+const loadFirestoreHistory = async () => {
+  try {
+    const ctx = await getFirestoreContext();
+    if (!ctx) return [];
+    const snap = await ctx.db
+      .collection("users")
+      .doc(ctx.uid)
+      .collection("simulations")
+      .orderBy("publishedAt", "desc")
+      .limit(100)
+      .get();
+    const items = [];
+    snap.forEach((doc) => {
+      const data = doc.data();
+      if (data) items.push({ id: doc.id, ...data });
+    });
+    return items;
+  } catch (err) {
+    console.warn("[Firestore] Could not load history:", err?.message || err);
+    return [];
+  }
+};
+
+const saveFirestoreHistoryEntry = async (entry) => {
+  if (!entry || !entry.id) return;
+  try {
+    const ctx = await getFirestoreContext();
+    if (!ctx) return;
+    await ctx.db
+      .collection("users")
+      .doc(ctx.uid)
+      .collection("simulations")
+      .doc(String(entry.id))
+      .set(
+        {
+          id: String(entry.id),
+          title: entry.title || "",
+          summary: entry.summary || "",
+          query: entry.query || "",
+          source: entry.source || "Policy Submission",
+          publishedAt: entry.publishedAt || new Date().toISOString(),
+          status: entry.status || "running",
+        },
+        { merge: true }
+      );
+  } catch (err) {
+    console.warn("[Firestore] Could not save history entry:", err?.message || err);
+  }
+};
+
+const upsertLocalHistoryEntry = (entry) => {
+  if (!entry || !entry.id) return;
+  const current = loadLocalUserHistory().filter((item) => item && item.id !== entry.id);
+  current.unshift(entry);
+  saveLocalUserHistory(current);
+  saveFirestoreHistoryEntry(entry);
+};
+
+const demoteActiveFeedCard = () => {
+  const existing = document.getElementById("active-feed-card");
+  if (!existing) return;
+  existing.removeAttribute("id");
+  existing.classList.remove("active", "processing");
+  const badge = existing.querySelector(".badge-summarizing");
+  if (badge) {
+    const header = existing.querySelector(".feed-card__header");
+    if (header) header.innerHTML = "";
+  }
+};
+
+const buildHistoryCard = (item, isActive = false) => {
+  const card = document.createElement("div");
+  card.className = `feed-card${isActive ? " active" : ""}`;
+  if (isActive) {
+    card.id = "active-feed-card";
+  }
+  if (item?.id) {
+    card.dataset.historyId = item.id;
+  }
+  const statusBadge =
+    item?.status === "stopped"
+      ? '<span class="badge muted">Stopped</span>'
+      : "";
+  card.innerHTML = `
+    <div class="feed-card__header">${statusBadge}</div>
+    <h3>${escapeHtml(item?.summary || item?.title || item?.query || "Policy summary")}</h3>
+    <p>${escapeHtml(formatMeta(item?.source || "Policy Submission", item?.publishedAt || ""))}</p>
+  `;
+  return card;
+};
+
+const renderHistoryFeed = (items) => {
+  const container = getFeedContainer();
+  if (!container) return;
+  container.querySelectorAll(".feed-card").forEach((el) => el.remove());
+  activeFeedCard = null;
+  (items || []).forEach((item) => {
+    const card = buildHistoryCard(item, false);
+    container.appendChild(card);
+  });
+  updateFeedEmptyState();
+};
+
+const loadUserHistory = async () => {
+  const localItems = loadLocalUserHistory();
+  let serverItems = [];
+  let firestoreItems = [];
+
+  await Promise.all([
+    (async () => {
+      try {
+        const res = await fetch("/api/history", { headers: authHeaders() });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.history)) {
+            serverItems = data.history;
+          }
+        }
+      } catch (_) {}
+    })(),
+    (async () => {
+      firestoreItems = await loadFirestoreHistory();
+    })(),
+  ]);
+
+  // Merge Firestore + server + local history, ordered most recent to oldest
+  const seen = new Set();
+  const merged = [];
+  [...firestoreItems, ...serverItems, ...localItems].forEach((item) => {
+    if (!item) return;
+    const key = item.id || `${item.title || ""}|${item.publishedAt || ""}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    merged.push(item);
+  });
+  merged.sort((a, b) => {
+    const ta = Date.parse(a?.publishedAt || "") || 0;
+    const tb = Date.parse(b?.publishedAt || "") || 0;
+    return tb - ta;
+  });
+
+  if (merged.length > 0) {
+    saveLocalUserHistory(merged);
+  }
+  renderHistoryFeed(merged);
+};
+
+let isSummarizing = false;
+let currentRunHistoryId = null;
+
+const showSummarizingState = (policyText, runId = null) => {
   isSummarizing = true;
+  setStopButtonVisible(true);
   setOrchestratorWaiting(true, "Councils are assessing...");
   if (fetchNextBtn) {
     fetchNextBtn.disabled = true;
@@ -1363,13 +1606,23 @@ const showSummarizingState = (policyText) => {
   }
 
   let card = document.getElementById("active-feed-card");
-  if (!card) {
+  const isAlreadySummarizingSameRun =
+    card && card.classList.contains("processing") && (!runId || !card.dataset.historyId || card.dataset.historyId === runId);
+
+  if (!isAlreadySummarizingSameRun) {
+    demoteActiveFeedCard();
     card = document.createElement("div");
     card.className = "feed-card active processing";
     card.id = "active-feed-card";
     const container = getFeedContainer();
     container?.prepend(card);
   }
+
+  const resolvedId = runId || card.dataset.historyId || `sim_${Date.now()}`;
+  currentRunHistoryId = resolvedId;
+  card.dataset.historyId = resolvedId;
+  card.dataset.rawQuery = (policyText || "").trim();
+
   card.innerHTML = `
     <div class="feed-card__header">
       <span class="badge badge-summarizing"><span class="badge-spinner" aria-hidden="true"></span> Processing...</span>
@@ -1386,16 +1639,39 @@ const showSummarizingState = (policyText) => {
 const setActiveFeed = (story) => {
   isSummarizing = false;
   let card = document.getElementById("active-feed-card");
-  if (!card) {
-    const activeCard = createActiveFeedCard(story);
-    const container = getFeedContainer();
-    container?.prepend(activeCard);
-    card = activeCard;
+  const storyId = story?.id || currentRunHistoryId || `sim_${Date.now()}`;
+
+  // If there's an existing active card from a *different* completed simulation, demote it instead of overwriting
+  if (card && card.dataset.historyId && story?.id && card.dataset.historyId !== story.id && !card.classList.contains("processing")) {
+    demoteActiveFeedCard();
+    card = null;
   }
+
+  if (!card) {
+    const existingById = story?.id
+      ? getFeedContainer()?.querySelector(`.feed-card[data-history-id="${CSS.escape(story.id)}"]`)
+      : null;
+    if (existingById) {
+      demoteActiveFeedCard();
+      card = existingById;
+      card.id = "active-feed-card";
+      card.classList.add("active");
+    } else {
+      const activeCard = createActiveFeedCard(story);
+      const container = getFeedContainer();
+      container?.prepend(activeCard);
+      card = activeCard;
+    }
+  }
+
+  card.dataset.historyId = storyId;
+  currentRunHistoryId = storyId;
+
+  const summaryText = getStorySummary(story);
   const header = card.querySelector("h3");
   const meta = card.querySelector("p");
   if (header) {
-    header.textContent = getStorySummary(story);
+    header.textContent = summaryText;
     header.classList.remove("summarizing-pulse");
   }
   if (meta) {
@@ -1415,6 +1691,16 @@ const setActiveFeed = (story) => {
   updateFeedEmptyState();
 
   card.style.cursor = "default";
+
+  upsertLocalHistoryEntry({
+    id: storyId,
+    title: story?.title || summaryText,
+    summary: summaryText,
+    query: card.dataset.rawQuery || story?.description || summaryText,
+    source: story?.source || "Policy Submission",
+    publishedAt: story?.publishedAt || new Date().toISOString(),
+    status: "running",
+  });
 };
 
 let currentActiveStateName = null;
@@ -2411,7 +2697,7 @@ const connectLiveStream = () => {
   stream.addEventListener("policy_summarizing", (event) => {
     try {
       const data = JSON.parse(event.data || "{}");
-      showSummarizingState(data.policy || data.query);
+      showSummarizingState(data.policy || data.query, data.id || null);
     } catch (_) {
       showSummarizingState();
     }
@@ -2424,6 +2710,7 @@ const connectLiveStream = () => {
 
   stream.addEventListener("council_start", (event) => {
     const data = JSON.parse(event.data);
+    setStopButtonVisible(true);
     stateLayer.eachLayer((layer) => {
       layer.getElement()?.classList.remove("active");
       layer.setStyle(baseStateStyle);
@@ -2664,11 +2951,63 @@ const connectLiveStream = () => {
 
     stopDebateRunningIndicator();
     setDebateLocked(false);
+    setStopButtonVisible(false);
+    if (currentRunHistoryId) {
+      const items = loadLocalUserHistory();
+      const target = items.find((i) => i && i.id === currentRunHistoryId);
+      if (target) {
+        target.status = "completed";
+        saveLocalUserHistory(items);
+        saveFirestoreHistoryEntry(target);
+      }
+    }
     if (fetchNextBtn) {
       fetchNextBtn.disabled = false;
       fetchNextBtn.classList.remove("is-loading");
       fetchNextBtn.textContent = "Begin Simulation";
     }
+  });
+
+  stream.addEventListener("council_stopped", (event) => {
+    let msg = "Simulation stopped by user.";
+    try {
+      const data = JSON.parse(event.data || "{}");
+      if (data.message) msg = data.message;
+    } catch (_) {}
+    isSummarizing = false;
+    fetchLocked = false;
+    stopDebateRunningIndicator();
+    setDebateLocked(false);
+    setStopButtonVisible(false);
+    setOrchestratorWaiting(false);
+    if (fetchNextBtn) {
+      fetchNextBtn.disabled = false;
+      fetchNextBtn.classList.remove("is-loading");
+      fetchNextBtn.textContent = "Begin Simulation";
+    }
+    const card = document.getElementById("active-feed-card");
+    if (card) {
+      card.classList.remove("processing");
+      const headerContainer = card.querySelector(".feed-card__header");
+      if (headerContainer) {
+        headerContainer.innerHTML = '<span class="badge muted">Stopped</span>';
+      }
+      const h3 = card.querySelector("h3");
+      if (h3 && h3.classList.contains("summarizing-pulse")) {
+        h3.classList.remove("summarizing-pulse");
+        h3.textContent = card.dataset.rawQuery || "Stopped simulation";
+      }
+    }
+    if (currentRunHistoryId) {
+      const items = loadLocalUserHistory();
+      const target = items.find((i) => i && i.id === currentRunHistoryId);
+      if (target) {
+        target.status = "stopped";
+        saveLocalUserHistory(items);
+        saveFirestoreHistoryEntry(target);
+      }
+    }
+    safeAddNote(msg);
   });
 
   stream.addEventListener("status", (event) => {
@@ -2819,8 +3158,10 @@ if (fetchNextBtn) {
       }
     } catch (error) {
       isSummarizing = false;
+      fetchLocked = false;
       stopDebateRunningIndicator();
       setDebateLocked(false);
+      setStopButtonVisible(false);
       fetchNextBtn.disabled = false;
       fetchNextBtn.classList.remove("is-loading");
       fetchNextBtn.textContent = "Begin Simulation";
@@ -3606,11 +3947,70 @@ const initTheme = () => {
   applyTheme(savedTheme, false);
 };
 
+const stopCurrentSimulation = async () => {
+  if (stopSimBtn) stopSimBtn.disabled = true;
+  try {
+    await fetch("/api/stop", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+    });
+  } catch (err) {
+    console.warn("[Stop] Failed to stop simulation:", err?.message || err);
+  } finally {
+    isSummarizing = false;
+    fetchLocked = false;
+    stopDebateRunningIndicator();
+    setDebateLocked(false);
+    setStopButtonVisible(false);
+    setOrchestratorWaiting(false);
+    if (fetchNextBtn) {
+      fetchNextBtn.disabled = false;
+      fetchNextBtn.classList.remove("is-loading");
+      fetchNextBtn.textContent = "Begin Simulation";
+    }
+  }
+};
+
+const startNewSimulation = async () => {
+  if (fetchLocked || isSummarizing || (stopSimBtn && !stopSimBtn.hidden)) {
+    await stopCurrentSimulation();
+  }
+  demoteActiveFeedCard();
+  activeFeedCard = null;
+  currentRunHistoryId = null;
+
+  resetCouncil([]);
+  clearActiveState();
+  stateLayer.eachLayer((layer) => {
+    const el = layer.getElement();
+    if (el) {
+      el.classList.remove("active", "positive", "negative");
+    }
+    layer.setStyle(getBaseStateStyle());
+  });
+  stateImpact.clear();
+  setTopic("Waiting for simulation...");
+  if (topicInput) {
+    topicInput.value = "";
+    resizeTopicInput();
+    topicInput.focus();
+  }
+};
+
+stopSimBtn?.addEventListener("click", () => {
+  stopCurrentSimulation();
+});
+
+newSimBtn?.addEventListener("click", () => {
+  startNewSimulation();
+});
+
 ensureSystemNotesContainer();
 ensureAgentsContainer();
 initTheme();
 initProviderConfig();
 initUserProfileMenu();
+loadUserHistory();
 
 connectLiveStream();
 
