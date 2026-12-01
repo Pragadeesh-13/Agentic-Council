@@ -1399,6 +1399,46 @@ const clearSimulationProcessingUI = () => {
   }
 };
 
+const isMobileViewport = () => window.innerWidth <= 980;
+
+const setMobileSection = (section) => {
+  const valid = ["setup", "map", "council"].includes(section) ? section : "setup";
+  if (layoutElement) {
+    layoutElement.setAttribute("data-mobile-section", valid);
+  }
+  const tabs = document.querySelectorAll("#mobile-section-nav .mobile-nav-tab");
+  tabs.forEach((tab) => {
+    const active = tab.dataset.mobileTab === valid;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-pressed", String(active));
+  });
+  if (valid === "map") {
+    requestAnimationFrame(() => {
+      if (typeof map !== "undefined" && map && typeof map.invalidateSize === "function") {
+        map.invalidateSize();
+      }
+      fitMapBounds();
+    });
+    setTimeout(() => {
+      if (typeof map !== "undefined" && map && typeof map.invalidateSize === "function") {
+        map.invalidateSize();
+      }
+      fitMapBounds();
+    }, 120);
+  }
+};
+
+const initMobileSectionNav = () => {
+  const nav = document.getElementById("mobile-section-nav");
+  if (!nav) return;
+  nav.querySelectorAll(".mobile-nav-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      setMobileSection(tab.dataset.mobileTab || "setup");
+    });
+  });
+  setMobileSection(layoutElement?.getAttribute("data-mobile-section") || "setup");
+};
+
 const updateNewSimButtonVisibility = () => {
   if (!newSimBtn) return;
   const isRunning = Boolean(isSummarizing || fetchLocked || (stopSimBtn && !stopSimBtn.hidden));
@@ -1792,6 +1832,9 @@ const restoreHistoryExecution = (item) => {
     fetchNextBtn.textContent = item.status === "stopped" ? "Simulation Stopped" : "Simulation Complete";
   }
   updateNewSimButtonVisibility();
+  if (isMobileViewport()) {
+    setMobileSection("council");
+  }
 };
 
 const demoteActiveFeedCard = () => {
@@ -3449,6 +3492,9 @@ function dismissTopWarning() {
 
 function triggerInputError(element, message) {
   if (!element) return;
+  if (isMobileViewport()) {
+    setMobileSection("setup");
+  }
   const layoutEl = document.querySelector(".layout");
   if (layoutEl?.classList.contains("feed-collapsed")) {
     layoutEl.classList.remove("feed-collapsed");
@@ -3519,6 +3565,9 @@ if (fetchNextBtn) {
     fetchLocked = true;
     setDebateLocked(true);
     showSummarizingState(query);
+    if (isMobileViewport()) {
+      setMobileSection("council");
+    }
     clearActiveState();
     stateLayer.eachLayer((layer) => {
       const el = layer.getElement();
@@ -4467,6 +4516,9 @@ const startNewSimulation = async () => {
     topicInput.focus();
   }
   updateNewSimButtonVisibility();
+  if (isMobileViewport()) {
+    setMobileSection("setup");
+  }
 };
 
 stopSimBtn?.addEventListener("click", () => {
@@ -4480,6 +4532,7 @@ newSimBtn?.addEventListener("click", () => {
 ensureSystemNotesContainer();
 ensureAgentsContainer();
 initTheme();
+initMobileSectionNav();
 initProviderConfig();
 initUserProfileMenu();
 loadUserHistory();
