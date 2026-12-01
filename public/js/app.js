@@ -3497,8 +3497,8 @@ const PROVIDERS = {
     keyPlaceholder: "gsk_...",
   },
   lmstudio: {
-    name: "LM Studio",
-    badge: "Local (Port 1235)",
+    name: "Local Models",
+    badge: "Local (LM Studio / Ollama)",
     baseUrl: "http://localhost:1235/v1",
     defaultModel: "local-model",
     exampleModels: [],
