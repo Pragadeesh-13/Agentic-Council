@@ -1513,6 +1513,30 @@ const loadFirestoreHistory = async () => {
 
 const saveFirestoreHistoryEntry = async (entry) => {
   if (!entry || !entry.id) return;
+  const payload = {
+    id: String(entry.id),
+    title: entry.title || "",
+    summary: entry.summary || "",
+    query: entry.query || "",
+    source: entry.source || "Policy Submission",
+    publishedAt: entry.publishedAt || new Date().toISOString(),
+    status: entry.status || "running",
+  };
+  if (entry.execution) {
+    payload.execution = entry.execution;
+  }
+  if (Array.isArray(entry.roundsCompleted)) {
+    payload.roundsCompleted = entry.roundsCompleted;
+  }
+
+  try {
+    fetch("/api/history", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  } catch (_) {}
+
   try {
     const ctx = await getFirestoreContext();
     if (!ctx) return;
@@ -1521,20 +1545,91 @@ const saveFirestoreHistoryEntry = async (entry) => {
       .doc(ctx.uid)
       .collection("simulations")
       .doc(String(entry.id))
-      .set(
-        {
-          id: String(entry.id),
-          title: entry.title || "",
-          summary: entry.summary || "",
-          query: entry.query || "",
-          source: entry.source || "Policy Submission",
-          publishedAt: entry.publishedAt || new Date().toISOString(),
-          status: entry.status || "running",
-        },
-        { merge: true }
-      );
+      .set(payload, { merge: true });
   } catch (err) {
     console.warn("[Firestore] Could not save history entry:", err?.message || err);
+  }
+};
+
+const createEmptyExecution = () => ({
+  agents: [],
+  systemNotes: [],
+  agentMessages: [],
+  impacts: null,
+  roundsCompleted: [],
+});
+
+let currentExecution = createEmptyExecution();
+
+const saveExecutionSnapshot = (statusOverride = null) => {
+  if (!currentRunHistoryId) return;
+  const items = loadLocalUserHistory();
+  let target = items.find((i) => i && i.id === currentRunHistoryId);
+  if (!target) {
+    const card = document.getElementById("active-feed-card");
+    target = {
+      id: currentRunHistoryId,
+      title: card?.querySelector("h3")?.textContent || "Policy summary",
+      summary: card?.querySelector("h3")?.textContent || "Policy summary",
+      query: card?.dataset?.rawQuery || "",
+      source: "Policy Submission",
+      publishedAt: new Date().toISOString(),
+      status: statusOverride || "running",
+    };
+    items.unshift(target);
+  }
+  if (statusOverride) {
+    target.status = statusOverride;
+  }
+  target.roundsCompleted = Array.from(new Set(currentExecution.roundsCompleted || []));
+  target.execution = {
+    agents: currentExecution.agents || [],
+    systemNotes: currentExecution.systemNotes || [],
+    agentMessages: currentExecution.agentMessages || [],
+    impacts: currentExecution.impacts || null,
+    roundsCompleted: target.roundsCompleted,
+  };
+  saveLocalUserHistory(items);
+  saveFirestoreHistoryEntry(target);
+};
+
+const recordSystemNoteToExecution = (message, round = null, isRoundEnding = false) => {
+  if (!message) return;
+  currentExecution.systemNotes.push({
+    message: String(message),
+    round: round !== undefined ? round : null,
+    isRoundEnding: Boolean(isRoundEnding),
+  });
+  if (isRoundEnding && round !== null && round !== undefined) {
+    const r = normalizeRoundId(round);
+    if (r !== null && !currentExecution.roundsCompleted.includes(r)) {
+      currentExecution.roundsCompleted.push(r);
+    }
+  }
+};
+
+const recordAgentMessageToExecution = (payload) => {
+  if (!payload) return;
+  const agent = payload.agent || "Council";
+  const round = payload.round ?? null;
+  const label = payload.label || "";
+  const key = `${agent}:${round ?? ""}:${label}`;
+  const entry = {
+    agent,
+    state: payload.state || "",
+    round,
+    label,
+    message: payload.message || "",
+    reasoning: payload.reasoning || "",
+    impact: payload.impact || null,
+  };
+  const idx = currentExecution.agentMessages.findIndex(
+    (m) => `${m.agent}:${m.round ?? ""}:${m.label || ""}` === key
+  );
+  if (idx >= 0) {
+    currentExecution.agentMessages[idx] = entry;
+  } else {
+    currentExecution.agentMessages.push(entry);
   }
 };
 
@@ -1544,6 +1639,87 @@ const upsertLocalHistoryEntry = (entry) => {
   current.unshift(entry);
   saveLocalUserHistory(current);
   saveFirestoreHistoryEntry(entry);
+};
+
+const restoreHistoryExecution = (item) => {
+  if (!item) return;
+  if (isSummarizing || fetchLocked || (stopSimBtn && !stopSimBtn.hidden)) {
+    showTopWarning("Stop the current simulation before viewing another one.");
+    return;
+  }
+  demoteActiveFeedCard();
+  clearSimulationProcessingUI();
+
+  const container = getFeedContainer();
+  const cardEl = item.id
+    ? container?.querySelector(`.feed-card[data-history-id="${CSS.escape(item.id)}"]`)
+    : null;
+  if (cardEl) {
+    cardEl.classList.add("active");
+    cardEl.id = "active-feed-card";
+    activeFeedCard = cardEl;
+  }
+
+  currentRunHistoryId = item.id || null;
+  const exec = item.execution || null;
+  currentExecution = exec
+    ? {
+        agents: Array.isArray(exec.agents) ? [...exec.agents] : [],
+        systemNotes: Array.isArray(exec.systemNotes) ? [...exec.systemNotes] : [],
+        agentMessages: Array.isArray(exec.agentMessages) ? [...exec.agentMessages] : [],
+        impacts: exec.impacts || null,
+        roundsCompleted: Array.isArray(exec.roundsCompleted) ? [...exec.roundsCompleted] : [],
+      }
+    : createEmptyExecution();
+
+  resetCouncil(currentExecution.agents);
+  setTopic(item.title || item.summary || "Policy Simulation");
+
+  clearActiveState();
+  stateLayer.eachLayer((layer) => {
+    const el = layer.getElement();
+    if (el) {
+      el.classList.remove("active", "positive", "negative");
+    }
+    layer.setStyle(getBaseStateStyle());
+  });
+  stateImpact.clear();
+
+  if (exec) {
+    (exec.systemNotes || []).forEach((note) => {
+      if (note?.message) {
+        addSystemNote(note.message, { round: note.round, stream: false });
+      }
+    });
+    (exec.agentMessages || []).forEach((msg) => {
+      if (msg) {
+        upsertAgentMessage(msg);
+      }
+    });
+    if (exec.impacts) {
+      (exec.impacts.positive || []).forEach((s) => setStateImpact(s, "positive"));
+      (exec.impacts.negative || []).forEach((s) => setStateImpact(s, "negative"));
+    }
+    roundContainers.forEach((payload) => {
+      payload?.tab?.classList.remove("pending");
+    });
+    updateRoundTabMarkers();
+    const rounds = Array.from(roundContainers.keys()).sort((a, b) => a - b);
+    if (rounds.length > 0) {
+      setActiveRound(rounds[rounds.length - 1]);
+    }
+    setRoundBeginControl(null);
+  } else {
+    addSystemNote("Full execution details were not recorded for this earlier run.", { stream: false });
+  }
+
+  setPolicyInputLocked(true);
+  if (fetchNextBtn) {
+    fetchNextBtn.disabled = true;
+    fetchNextBtn.classList.remove("is-loading");
+    fetchNextBtn.textContent = item.status === "stopped" ? "Simulation Stopped" : "Simulation Complete";
+  }
+  updateNewSimButtonVisibility();
 };
 
 const demoteActiveFeedCard = () => {
@@ -1576,6 +1752,10 @@ const buildHistoryCard = (item, isActive = false) => {
     <h3>${escapeHtml(item?.summary || item?.title || item?.query || "Policy summary")}</h3>
     <p>${escapeHtml(formatMeta(item?.source || "Policy Submission", item?.publishedAt || ""))}</p>
   `;
+  card.addEventListener("click", () => {
+    if (card.classList.contains("processing")) return;
+    restoreHistoryExecution(item);
+  });
   return card;
 };
 
@@ -1592,27 +1772,50 @@ const renderHistoryFeed = (items) => {
   updateNewSimButtonVisibility();
 };
 
+const showFeedHistoryLoading = (show) => {
+  const container = getFeedContainer();
+  if (!container) return;
+  const existing = document.getElementById("feed-history-loading");
+  if (show) {
+    if (feedEmpty) feedEmpty.style.display = "none";
+    if (!existing) {
+      const loader = document.createElement("div");
+      loader.className = "feed-history-loading";
+      loader.id = "feed-history-loading";
+      loader.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span>Loading history...</span>';
+      container.prepend(loader);
+    }
+  } else if (existing) {
+    existing.remove();
+  }
+};
+
 const loadUserHistory = async () => {
   const localItems = loadLocalUserHistory();
   let serverItems = [];
   let firestoreItems = [];
 
-  await Promise.all([
-    (async () => {
-      try {
-        const res = await fetch("/api/history", { headers: authHeaders() });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data?.history)) {
-            serverItems = data.history;
+  showFeedHistoryLoading(true);
+  try {
+    await Promise.all([
+      (async () => {
+        try {
+          const res = await fetch("/api/history", { headers: authHeaders() });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data?.history)) {
+              serverItems = data.history;
+            }
           }
-        }
-      } catch (_) {}
-    })(),
-    (async () => {
-      firestoreItems = await loadFirestoreHistory();
-    })(),
-  ]);
+        } catch (_) {}
+      })(),
+      (async () => {
+        firestoreItems = await loadFirestoreHistory();
+      })(),
+    ]);
+  } finally {
+    showFeedHistoryLoading(false);
+  }
 
   // Merge Firestore + server + local history, ordered most recent to oldest
   const seen = new Set();
@@ -2761,6 +2964,8 @@ const connectLiveStream = () => {
   stream.addEventListener("council_start", (event) => {
     const data = JSON.parse(event.data);
     setStopButtonVisible(true);
+    currentExecution = createEmptyExecution();
+    currentExecution.agents = data.agents || [];
     stateLayer.eachLayer((layer) => {
       layer.getElement()?.classList.remove("active");
       layer.setStyle(baseStateStyle);
@@ -2778,6 +2983,9 @@ const connectLiveStream = () => {
   stream.addEventListener("system", (event) => {
     const data = JSON.parse(event.data);
     if (data.message) {
+      if (!data.loading) {
+        recordSystemNoteToExecution(data.message, data.round ?? null, false);
+      }
       safeAddNote(data.message, {
         round: data.round,
         loading: Boolean(data.loading),
@@ -2896,6 +3104,14 @@ const connectLiveStream = () => {
     if (roundId !== null) {
       setRoundOrchestratorState(roundId, { completed: true });
     }
+    if (data?.message) {
+      const label = data.label || (roundId !== null ? `Round ${roundId}` : "Round");
+      recordSystemNoteToExecution(`${label} Summary\n${data.message}`, roundId, true);
+      saveExecutionSnapshot();
+    } else if (roundId !== null && !currentExecution.roundsCompleted.includes(roundId)) {
+      currentExecution.roundsCompleted.push(roundId);
+      saveExecutionSnapshot();
+    }
     const isCompact = Boolean(layoutElement?.classList.contains("compact-mode"));
     if (!isCompact || !data?.message) {
       return;
@@ -2909,6 +3125,7 @@ const connectLiveStream = () => {
 
   stream.addEventListener("agent", (event) => {
     const data = JSON.parse(event.data);
+    recordAgentMessageToExecution(data);
     upsertAgentMessage(data);
     clearDebateLoading(data);
   });
@@ -2995,23 +3212,19 @@ const connectLiveStream = () => {
     stateImpact.clear();
 
     if (data.impacts) {
+      currentExecution.impacts = data.impacts;
       (data.impacts.positive || []).forEach((s) => setStateImpact(s, "positive"));
       (data.impacts.negative || []).forEach((s) => setStateImpact(s, "negative"));
+    }
+    if (data.summary) {
+      recordSystemNoteToExecution(data.summary, resultRoundId, true);
     }
 
     stopDebateRunningIndicator();
     setDebateLocked(false);
     setStopButtonVisible(false);
     setPolicyInputLocked(true);
-    if (currentRunHistoryId) {
-      const items = loadLocalUserHistory();
-      const target = items.find((i) => i && i.id === currentRunHistoryId);
-      if (target) {
-        target.status = "completed";
-        saveLocalUserHistory(items);
-        saveFirestoreHistoryEntry(target);
-      }
-    }
+    saveExecutionSnapshot("completed");
     if (fetchNextBtn) {
       fetchNextBtn.disabled = true;
       fetchNextBtn.classList.remove("is-loading");
@@ -3051,15 +3264,7 @@ const connectLiveStream = () => {
         h3.textContent = card.dataset.rawQuery || "Stopped simulation";
       }
     }
-    if (currentRunHistoryId) {
-      const items = loadLocalUserHistory();
-      const target = items.find((i) => i && i.id === currentRunHistoryId);
-      if (target) {
-        target.status = "stopped";
-        saveLocalUserHistory(items);
-        saveFirestoreHistoryEntry(target);
-      }
-    }
+    saveExecutionSnapshot("stopped");
     updateNewSimButtonVisibility();
     safeAddNote(msg);
   });

@@ -195,6 +195,24 @@ async def get_history(request: Request):
     return {"ok": True, "history": session.state.get_history()}
 
 
+@app.post("/api/history")
+async def upsert_history(request: Request):
+    session = get_active_session(request)
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse(status_code=400, content={"ok": False, "error": "Invalid JSON body"})
+    if not isinstance(body, dict) or not body.get("id"):
+        return JSONResponse(status_code=400, content={"ok": False, "error": "History entry id is required"})
+    entry_id = str(body["id"])
+    existing = next((item for item in session.state.get_history() if item.get("id") == entry_id), None)
+    if existing:
+        updated = session.state.update_history_entry(entry_id, **{k: v for k, v in body.items() if k != "id"})
+        return {"ok": True, "entry": updated}
+    created = session.state.add_history_entry(body)
+    return {"ok": True, "entry": created}
+
+
 @app.post("/api/stop")
 async def stop_simulation(request: Request):
     session = get_active_session(request)
