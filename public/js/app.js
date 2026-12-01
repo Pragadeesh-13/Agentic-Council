@@ -1386,6 +1386,8 @@ const setPolicyInputLocked = (locked) => {
 const clearSimulationProcessingUI = () => {
   analysisTimers.forEach((timerId) => clearTimeout(timerId));
   analysisTimers.clear();
+  pendingCouncilCardTimers.forEach((timerId) => clearTimeout(timerId));
+  pendingCouncilCardTimers = [];
   analysisPendingRounds.clear();
   systemRoundPending.clear();
   pendingRoundBeginControls.clear();
@@ -1399,10 +1401,36 @@ const clearSimulationProcessingUI = () => {
   roundContainers.forEach((payload) => {
     payload?.tab?.classList.remove("pending");
   });
+  councilRoundContainers.forEach((payload) => {
+    if (payload?.orchestrator) {
+      payload.orchestrator.classList.remove("waiting");
+      const entry = payload.orchestrator.querySelector(".agent-speech");
+      if (entry) {
+        entry.classList.remove("loading");
+        if (entry.querySelector(".thinking-dots")) {
+          entry.textContent = "Simulation stopped.";
+        }
+      }
+    }
+    if (payload?.list) {
+      payload.list.querySelectorAll(".council-booting").forEach((el) => el.remove());
+    }
+  });
+  if (agentsContainer) {
+    agentsContainer.querySelectorAll(".agent-speech.loading").forEach((el) => {
+      el.classList.remove("loading");
+    });
+    agentsContainer.querySelectorAll(".thinking-dots").forEach((el) => el.remove());
+    agentsContainer.querySelectorAll(".thinking-banner:not(.completed)").forEach((el) => {
+      el.classList.add("completed");
+      el.textContent = "Council member stopped.";
+    });
+  }
   updateRoundTabMarkers();
-  clearDebateLoading();
+  clearDebateLoading(null, "Simulation stopped.");
+  clearSystemLoadingIndicators();
   if (systemList) {
-    systemList.querySelectorAll(".system-note.loading").forEach((el) => {
+    systemList.querySelectorAll(".system-note.loading, .agent-speech.loading").forEach((el) => {
       el.classList.remove("loading");
     });
   }
@@ -1451,8 +1479,13 @@ const initMobileSectionNav = () => {
 const updateNewSimButtonVisibility = () => {
   if (!newSimBtn) return;
   const isRunning = Boolean(isSummarizing || fetchLocked || (stopSimBtn && !stopSimBtn.hidden));
+  const isStoppedOrComplete = Boolean(
+    fetchNextBtn &&
+      (fetchNextBtn.textContent === "Simulation Stopped" ||
+        fetchNextBtn.textContent === "Simulation Complete")
+  );
   const hasSimInView = Boolean(currentRunHistoryId || document.getElementById("active-feed-card"));
-  newSimBtn.hidden = isRunning || !hasSimInView;
+  newSimBtn.hidden = isRunning || (!hasSimInView && !isStoppedOrComplete);
 };
 
 const getUserHistoryStorageKey = () => {
@@ -3043,19 +3076,25 @@ const setOrchestratorWaiting = (isWaiting, message = "Councils are assessing..."
   } else {
     councilOrchestratorCardEl.classList.remove("waiting");
     entry.classList.remove("loading");
+    if (councilRoundContainers.size === 0 && (entry.querySelector(".thinking-dots") || !entry.textContent.trim())) {
+      entry.textContent = "Waiting for instructions from moderator.";
+      councilOrchestratorCardEl.classList.add("muted");
+    }
   }
   updateCouncilEmptyState();
 };
 
-const clearDebateLoading = (payload) => {
+const clearDebateLoading = (payload, fallbackText = "Simulation started.") => {
   if (!debateLoadingNote) {
     return;
   }
-  const message = payload?.message?.trim();
-  if (!message) {
-    return;
+  if (payload !== undefined && payload !== null) {
+    const message = payload?.message?.trim();
+    if (!message) {
+      return;
+    }
   }
-  setSystemNoteLoading(debateLoadingNote, false, "Simulation started.");
+  setSystemNoteLoading(debateLoadingNote, false, fallbackText);
   debateLoadingNote = null;
 };
 
@@ -4489,6 +4528,20 @@ const stopCurrentSimulation = async () => {
       fetchNextBtn.disabled = true;
       fetchNextBtn.classList.remove("is-loading");
       fetchNextBtn.textContent = "Simulation Stopped";
+    }
+    const card = document.getElementById("active-feed-card");
+    if (card && card.classList.contains("processing")) {
+      card.classList.remove("processing");
+      const headerContainer = card.querySelector(".feed-card__header");
+      if (headerContainer) {
+        headerContainer.innerHTML = '<span class="badge muted">Stopped</span>';
+      }
+      attachDeleteButtonToCard(card, card.dataset.historyId || currentRunHistoryId);
+      const h3 = card.querySelector("h3");
+      if (h3 && h3.classList.contains("summarizing-pulse")) {
+        h3.classList.remove("summarizing-pulse");
+        h3.textContent = card.dataset.rawQuery || "Stopped simulation";
+      }
     }
     updateNewSimButtonVisibility();
   }
