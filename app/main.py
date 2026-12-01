@@ -230,6 +230,7 @@ async def stop_simulation(request: Request):
     if session.orchestrator.barrier:
         session.orchestrator.barrier.reset()
     session.orchestrator.state.release()
+    session.orchestrator.set_story(None)
 
     for item in session.state.get_history():
         if item.get("status") == "running":
@@ -382,7 +383,12 @@ async def next_policy(request: Request, query: str = ""):
                 session.state.update_history_entry(run_id, status="completed")
         except asyncio.CancelledError:
             session.state.update_history_entry(run_id, status="stopped")
-            pass
+        except Exception as exc:
+            if session.orchestrator.barrier:
+                session.orchestrator.barrier.reset()
+            session.orchestrator.state.release()
+            session.state.update_history_entry(run_id, status="stopped")
+            session.sse_manager.broadcast("council_error", {"message": f"Simulation failed: {exc}"})
 
     task = asyncio.create_task(_run_flow())
     session.current_task = task

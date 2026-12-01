@@ -1762,6 +1762,7 @@ const buildHistoryCard = (item, isActive = false) => {
 const renderHistoryFeed = (items) => {
   const container = getFeedContainer();
   if (!container) return;
+  if (isSummarizing || fetchLocked) return;
   container.querySelectorAll(".feed-card").forEach((el) => el.remove());
   activeFeedCard = null;
   (items || []).forEach((item) => {
@@ -3266,6 +3267,43 @@ const connectLiveStream = () => {
     }
     saveExecutionSnapshot("stopped");
     updateNewSimButtonVisibility();
+    safeAddNote(msg);
+  });
+
+  stream.addEventListener("council_error", (event) => {
+    let msg = "Simulation failed.";
+    try {
+      const data = JSON.parse(event.data || "{}");
+      if (data.message) msg = data.message;
+    } catch (_) {}
+    isSummarizing = false;
+    fetchLocked = false;
+    stopDebateRunningIndicator();
+    setDebateLocked(false);
+    setStopButtonVisible(false);
+    clearSimulationProcessingUI();
+    setPolicyInputLocked(false);
+    if (fetchNextBtn) {
+      fetchNextBtn.disabled = false;
+      fetchNextBtn.classList.remove("is-loading");
+      fetchNextBtn.textContent = "Begin Simulation";
+    }
+    const card = document.getElementById("active-feed-card");
+    if (card) {
+      card.classList.remove("processing");
+      const headerContainer = card.querySelector(".feed-card__header");
+      if (headerContainer) {
+        headerContainer.innerHTML = '<span class="badge muted">Stopped</span>';
+      }
+      const h3 = card.querySelector("h3");
+      if (h3 && h3.classList.contains("summarizing-pulse")) {
+        h3.classList.remove("summarizing-pulse");
+        h3.textContent = card.dataset.rawQuery || "Failed simulation";
+      }
+    }
+    saveExecutionSnapshot("stopped");
+    updateNewSimButtonVisibility();
+    showTopWarning(msg);
     safeAddNote(msg);
   });
 
