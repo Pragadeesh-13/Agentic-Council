@@ -361,6 +361,13 @@ class CouncilOrchestrator:
                 tb.flush()
                 cleaned = sanitize_model_output(tb.public_buffer)
                 full_reasoning = tb.reasoning_buffer.strip()
+                if not cleaned:
+                    # Fallback to non-streaming completion if stream yielded empty content
+                    res = await d.complete(messages, max_tokens)
+                    self._raise_if_cancelled()
+                    cleaned = sanitize_model_output(res)
+                if not cleaned:
+                    cleaned = "No response received from model provider. Verify the model is loaded and reachable."
                 self.sse.broadcast("agent", {
                     **payload_base,
                     "message": cleaned,
