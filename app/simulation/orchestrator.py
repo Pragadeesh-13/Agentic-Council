@@ -153,7 +153,7 @@ class CouncilOrchestrator:
             raise
         except Exception as e:
             logger.error(f"Council deliberation encountered an error: {e}", exc_info=True)
-            self.sse.broadcast("error", {"message": "Council deliberation encountered an error. Check settings and retry."})
+            self.sse.broadcast("council_error", {"message": "Council deliberation encountered an error. Check settings and retry."})
             return False
         finally:
             _current_run_token_var.reset(ctx_tok)
@@ -508,8 +508,8 @@ class CouncilOrchestrator:
             res = await self._complete(messages, max_tokens)
             parsed = parse_json(res)
             if parsed and isinstance(parsed.get("positive"), list) and isinstance(parsed.get("negative"), list):
-                pos = [s for s in parsed["positive"] if s in all_states]
-                neg = [s for s in parsed["negative"] if s in all_states]
+                pos = list(dict.fromkeys(s for s in parsed["positive"] if s in all_states))
+                neg = list(dict.fromkeys(s for s in parsed["negative"] if s in all_states and s not in pos))
                 return {"positive": pos, "negative": neg}
             raise ValueError("Malformed impact JSON")
         except Exception as e:

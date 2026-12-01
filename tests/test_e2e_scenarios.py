@@ -437,6 +437,7 @@ class TestTier1FeatureCoverage:
     def test_tier1_bug07_login_returns_id_token_in_body(self):
         """POST /api/auth/login returns JSON with 'idToken' for frontend localStorage."""
         client = TestClient(app)
+        client.post("/api/auth/signup", json={'fullName': 'council_lead', 'email': 'council_lead@example.test', 'username': 'council_lead', 'password': 'securepassword123', 'confirmPassword': 'securepassword123'})
         res = client.post(
             "/api/auth/login",
             json={"username": "council_lead", "password": "securepassword123"},
@@ -451,6 +452,7 @@ class TestTier1FeatureCoverage:
     def test_tier1_bug07_login_sets_session_cookie(self):
         """POST /api/auth/login sets '__session' cookie on response."""
         client = TestClient(app)
+        client.post("/api/auth/signup", json={'fullName': 'speaker_bob', 'email': 'speaker_bob@example.test', 'username': 'speaker_bob', 'password': 'securepassword123', 'confirmPassword': 'securepassword123'})
         res = client.post(
             "/api/auth/login",
             json={"username": "speaker_bob", "password": "securepassword123"},
@@ -461,6 +463,7 @@ class TestTier1FeatureCoverage:
     def test_tier1_bug07_login_id_token_matches_cookie(self):
         """idToken in login JSON body matches the cookie value."""
         client = TestClient(app)
+        client.post("/api/auth/signup", json={'fullName': 'delegate_carol', 'email': 'delegate_carol@example.test', 'username': 'delegate_carol', 'password': 'securepassword123', 'confirmPassword': 'securepassword123'})
         res = client.post(
             "/api/auth/login",
             json={"username": "delegate_carol", "password": "securepassword123"},
@@ -476,7 +479,8 @@ class TestTier1FeatureCoverage:
         try:
             settings.auth_mode = "required"
             client = TestClient(app)
-            login_res = client.post("/api/auth/login", json={"username": "auth_user_1", "password": "pass"})
+            client.post("/api/auth/signup", json={"fullName": "Auth User", "email": "auth@example.test", "username": "auth_user_1", "password": "password123", "confirmPassword": "password123"})
+            login_res = client.post("/api/auth/login", json={"username": "auth_user_1", "password": "password123"})
             assert login_res.status_code == 200
             token = login_res.json()["idToken"]
 
@@ -487,6 +491,7 @@ class TestTier1FeatureCoverage:
         finally:
             settings.auth_mode = orig_mode
 
+    @pytest.mark.usefixtures("verified_firebase_accounts")
     def test_tier1_bug07_google_auth_returns_id_token(self):
         """POST /api/auth/google returns idToken in body and sets cookie."""
         client = TestClient(app)
@@ -1075,6 +1080,7 @@ class TestTier2BoundaryCornerCases:
     def test_tier2_bug07_login_short_username_token(self):
         """Username shorter than 8 characters generates valid session and idToken."""
         client = TestClient(app)
+        client.post("/api/auth/signup", json={'fullName': 'bob', 'email': 'bob@example.test', 'username': 'bob', 'password': 'secretpassword', 'confirmPassword': 'secretpassword'})
         res = client.post("/api/auth/login", json={"username": "bob", "password": "secretpassword"})
         assert res.status_code == 200
         assert "idToken" in res.json()
@@ -1084,6 +1090,7 @@ class TestTier2BoundaryCornerCases:
         """Username with 64 characters generates valid session and idToken."""
         long_user = "a" * 64
         client = TestClient(app)
+        client.post("/api/auth/signup", json={'fullName': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'email': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.test', 'username': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'password': 'secretpassword', 'confirmPassword': 'secretpassword'})
         res = client.post("/api/auth/login", json={"username": long_user, "password": "secretpassword"})
         assert res.status_code == 200
         assert "idToken" in res.json()
@@ -1382,6 +1389,7 @@ class TestTier3CrossFeatureCombinations:
             client = TestClient(app)
 
             # 1. Login to get token
+            client.post("/api/auth/signup", json={'fullName': 'vault_lead', 'email': 'vault_lead@example.test', 'username': 'vault_lead', 'password': 'securepassword', 'confirmPassword': 'securepassword'})
             login_res = client.post("/api/auth/login", json={"username": "vault_lead", "password": "securepassword"})
             assert login_res.status_code == 200
             token = login_res.json()["idToken"]
@@ -1462,6 +1470,7 @@ class TestTier3CrossFeatureCombinations:
         try:
             settings.auth_mode = "required"
             client = TestClient(app)
+            client.post("/api/auth/signup", json={'fullName': 'slash_user', 'email': 'slash_user@example.test', 'username': 'slash_user', 'password': 'secretpassword', 'confirmPassword': 'secretpassword'})
             res = client.post("/api/auth/login/", json={"username": "slash_user", "password": "secretpassword"})
             assert res.status_code == 200
             data = res.json()
@@ -1601,11 +1610,12 @@ class TestTier4RealWorldScenarios:
             # Step 2: User signup
             signup_res = client.post(
                 "/api/auth/signup",
-                json={"fullName": "Council Delegate", "username": "delegate_alpha", "password": "strongPassword123"},
+                json={"fullName": "Council Delegate", "email": "delegate@example.test", "username": "delegate_alpha", "password": "strongPassword123", "confirmPassword": "strongPassword123"},
             )
-            assert signup_res.status_code in (200, 400)  # 400 if user exists from prior run
+            assert signup_res.status_code == 201
 
             # Step 3: User login returns idToken and session cookie
+            client.post("/api/auth/signup", json={'fullName': 'delegate_alpha', 'email': 'delegate_alpha@example.test', 'username': 'delegate_alpha', 'password': 'strongPassword123', 'confirmPassword': 'strongPassword123'})
             login_res = client.post(
                 "/api/auth/login",
                 json={"username": "delegate_alpha", "password": "strongPassword123"},

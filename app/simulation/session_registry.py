@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import time
 from typing import Dict, Any, Optional
 from app.simulation.state import SimulationState
@@ -18,6 +19,7 @@ class SessionBundle:
         self.barrier = barrier
         self.orchestrator = orchestrator
         self.current_task: Optional[asyncio.Task] = None
+        self.control_lock = asyncio.Lock()
         self.last_used_at = time.time()
 
     def cancel_task(self):
@@ -42,7 +44,7 @@ class SessionRegistry:
         state = SimulationState()
         barrier = RoundBarrier()
         orchestrator = CouncilOrchestrator(
-            config=self.config,
+            config=copy.deepcopy(self.config),
             driver=self.driver,
             sse_manager=sse_manager,
             state=state,

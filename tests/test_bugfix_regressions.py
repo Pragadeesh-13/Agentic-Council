@@ -142,8 +142,9 @@ async def test_stream_initial_json_escaping_with_quotes_and_newlines():
         await key_vault.delete(None)
 
 
-def test_stop_endpoint_stops_default_and_user_sessions():
+def test_stop_endpoint_preserves_other_sessions():
     client = TestClient(app)
+    client.post("/api/auth/signup", json={'fullName': 'stop_tester', 'email': 'stop_tester@example.test', 'username': 'stop_tester', 'password': 'secret', 'confirmPassword': 'secret'})
     login_res = client.post("/api/auth/login", json={"username": "stop_tester", "password": "secret"})
     assert login_res.status_code == 200
     token = login_res.json()["idToken"]
@@ -156,8 +157,8 @@ def test_stop_endpoint_stops_default_and_user_sessions():
         res = client.post("/api/stop", headers=headers)
         assert res.status_code == 200
         assert res.json()["ok"] is True
-        assert res.json()["stopped"] is True
-        assert default_sess.orchestrator.is_council_running() is False
+        assert res.json()["stopped"] is False
+        assert default_sess.orchestrator.is_council_running() is True
     finally:
         default_sess.orchestrator.state.release()
         default_sess.orchestrator.reset_cancel()

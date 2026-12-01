@@ -3179,7 +3179,7 @@ const setSystemNoteLoading = (note, isLoading, message) => {
   entry.classList.toggle("loading", Boolean(isLoading));
   if (message) {
     if (isLoading) {
-      entry.innerHTML = `<span class="thinking-text">${message.replace(/\.{3,}$/, "")}</span><span class="thinking-dots"><span class="thinking-dot">.</span><span class="thinking-dot">.</span><span class="thinking-dot">.</span></span>`;
+      entry.innerHTML = `<span class="thinking-text">${escapeHtml(message.replace(/\.{3,}$/, ""))}</span><span class="thinking-dots"><span class="thinking-dot">.</span><span class="thinking-dot">.</span><span class="thinking-dot">.</span></span>`;
     } else {
       entry.textContent = message;
     }
@@ -3204,7 +3204,7 @@ const setOrchestratorWaiting = (isWaiting, message = "Councils are assessing..."
   if (isWaiting) {
     councilOrchestratorCardEl.classList.add("waiting");
     entry.classList.add("loading");
-    entry.innerHTML = `<span style="display:inline-flex; align-items:center;"><span class="thinking-text">${message.replace(/\.{3,}$/, "")}</span><span class="thinking-dots"><span class="thinking-dot">.</span><span class="thinking-dot">.</span><span class="thinking-dot">.</span></span></span>`;
+    entry.innerHTML = `<span style="display:inline-flex; align-items:center;"><span class="thinking-text">${escapeHtml(message.replace(/\.{3,}$/, ""))}</span><span class="thinking-dots"><span class="thinking-dot">.</span><span class="thinking-dot">.</span><span class="thinking-dot">.</span></span></span>`;
     councilOrchestratorCardEl.classList.remove("muted");
   } else {
     councilOrchestratorCardEl.classList.remove("waiting");

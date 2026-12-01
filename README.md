@@ -68,7 +68,7 @@ policy-sim-local/
 │   ├── config.py       # Pydantic settings schema and environment parsing
 │   └── main.py         # FastAPI application exposing REST and SSE streaming endpoints
 ├── public/             # Single-page web interface, stylesheet themes, and GeoJSON maps
-├── tests/              # Pytest automated test suite (48 unit and integration tests)
+├── tests/              # Pytest unit, integration, and regression tests
 ├── run.py              # Application launch entry point
 ├── requirements.txt    # Project runtime dependencies
 └── .env.example        # Environment variable configuration template
@@ -131,11 +131,16 @@ Configure the relevant environment variables:
 | `LLM_PROVIDER` | LLM service provider (`openrouter`, `openai`, `anthropic`, `groq`, `mock`) | `openrouter` |
 | `LLM_MODEL` | Model identifier string | `openai/gpt-6.1-sol-pro` |
 | `LLM_API_KEY` | Server-level default API key for the selected provider | `""` |
-| `SHOW_REASONING` | Toggle live streaming of agent reasoning and thought buffers | `false` |
-| `AUTH_MODE` | Authentication requirement level (`optional`, `required`, `disabled`) | `optional` |
+| `SHOW_REASONING` | Toggle live streaming of agent reasoning and thought buffers | `true` |
+| `AUTH_MODE` | Authentication requirement level (`optional`, `required`, `disabled`) | `required` |
 | `PUBLIC_URL` | Base public URL for the server instance | `http://localhost:3000` |
 | `PANEL_SIZE` | Number of state delegates selected for detailed debate rounds | `5` |
 | `REBUTTAL_SIZE` | Number of state delegates selected for direct rebuttal rounds | `3` |
+| `AUTH_DB_PATH` | SQLite file containing local accounts and revocable sessions | `data/auth.sqlite3` |
+
+Password sign-in requires an account created through the signup page. Passwords are stored as salted scrypt hashes. Google sign-in validates Firebase tokens on the server and uses the verified account profile. Application sessions expire after seven days and are revoked on logout.
+
+Keep `AUTH_DB_PATH` on persistent storage to retain accounts and sessions across server restarts. Provider credentials and simulation history are held in memory; provider keys are encrypted in the vault and must be entered again after a restart. Anonymous browsers in optional or disabled authentication mode receive separate guest sessions.
 
 ### Running the Application
 

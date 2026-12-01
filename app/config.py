@@ -1,4 +1,5 @@
 import os
+import secrets
 from typing import List
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -62,9 +63,10 @@ class Settings(BaseModel):
     )
     key_encryption_secret: str = Field(
         default_factory=lambda: os.getenv(
-            "KEY_ENCRYPTION_SECRET", "6c407159a54cc53fe814dda34fd67f8dc74dedb0830c0d99a5a539b73e524eb6"
+            "KEY_ENCRYPTION_SECRET", secrets.token_hex(32)
         )
     )
+    auth_db_path: str = Field(default_factory=lambda: os.getenv("AUTH_DB_PATH", "data/auth.sqlite3"))
     firebase_project_id: str = Field(default_factory=lambda: os.getenv("FIREBASE_PROJECT_ID", "llm-council-4da2d"))
     firebase_web_api_key: str = Field(
         default_factory=lambda: os.getenv("FIREBASE_WEB_API_KEY", "AIzaSyDIwGeB4nnmpb2Ufhh8AMNvw0OKFYi67gQ")

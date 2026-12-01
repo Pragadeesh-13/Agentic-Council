@@ -34,6 +34,7 @@ def client():
 def auth_client():
     c = TestClient(app)
     # Perform login to obtain valid session token and cookie
+    c.post("/api/auth/signup", json={'fullName': 'gate3_tester', 'email': 'gate3_tester@example.test', 'username': 'gate3_tester', 'password': 'password123', 'confirmPassword': 'password123'})
     login_res = c.post("/api/auth/login", json={"username": "gate3_tester", "password": "password123"})
     assert login_res.status_code == 200
     token = login_res.json()["idToken"]
@@ -118,11 +119,12 @@ class TestLoginNullAndMalformedAdversarial:
         and sets session cookie.
         """
         valid_payload = {"username": "gate3_adversarial_user", "password": "RobustPassword#2026"}
+        client.post("/api/auth/signup", json={'fullName': 'gate3_adversarial_user', 'email': 'gate3_adversarial_user@example.test', 'username': 'gate3_adversarial_user', 'password': 'RobustPassword#2026', 'confirmPassword': 'RobustPassword#2026'})
         res = client.post("/api/auth/login", json=valid_payload)
         assert res.status_code == 200
         data = res.json()
         assert data.get("ok") is True
-        assert data.get("idToken") == "token_gate3_adversarial_user"
+        assert len(data["idToken"]) >= 32
         assert data.get("user", {}).get("username") == "gate3_adversarial_user"
         assert "__session" in res.cookies
 
@@ -356,6 +358,7 @@ class TestGoogleAuthNullAndMalformedAdversarial:
         assert res.status_code == 400
         assert res.json().get("ok") is False
 
+    @pytest.mark.usefixtures("verified_firebase_accounts")
     def test_google_auth_valid_payload_with_null_optionals_succeeds(self, client):
         """
         idToken is valid, but optional fields (email, displayName, photoURL) are None.
@@ -371,7 +374,7 @@ class TestGoogleAuthNullAndMalformedAdversarial:
         assert res.status_code == 200
         data = res.json()
         assert data.get("ok") is True
-        assert data.get("idToken") == "google_token_with_null_optionals_test"
+        assert len(data["idToken"]) >= 32
         assert data.get("user", {}).get("email") == "user@gmail.com"
         assert data.get("user", {}).get("fullName") == "Google User"
 

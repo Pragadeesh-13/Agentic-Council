@@ -599,12 +599,11 @@ class TestTier5SessionGuardAdversarial:
         assert res3["status"] == 200
         assert res3["user"] is None
 
-        # 4. Mode 'optional' with unregistered token -> 200 with projected user
+        # 4. Unregistered tokens are rejected even in optional mode
         res4 = await guard_inst.authenticate(req_unregistered)
-        assert res4["ok"] is True
-        assert res4["status"] == 200
-        assert res4["user"] is not None
-        assert "user_" in res4["user"]["id"]
+        assert res4["ok"] is False
+        assert res4["status"] == 401
+        assert res4["user"] is None
 
         # 5. Mode 'open' without token -> 200 with user=None
         guard_inst.mode = "open"
@@ -875,14 +874,16 @@ class TestTier5ApiRoutingAndErrorBoundaries:
         assert "Username and password are required" in res_empty.json()["error"]
 
         # Success login
+        client.post("/api/auth/signup", json={'fullName': 'deliberator_99', 'email': 'deliberator_99@example.test', 'username': 'deliberator_99', 'password': 'password123', 'confirmPassword': 'password123'})
         res_ok = client.post("/api/auth/login", json={"username": "deliberator_99", "password": "password123"})
         assert res_ok.status_code == 200
         data = res_ok.json()
         assert data["ok"] is True
         assert data["user"]["username"] == "deliberator_99"
-        assert "token_deliberator_99" == data["idToken"]
+        assert len(data["idToken"]) >= 32
         assert "__session" in res_ok.cookies
 
+    @pytest.mark.usefixtures("verified_firebase_accounts")
     def test_auth_google_validation_adversarial(self, client):
         # Missing idToken
         res_missing = client.post("/api/auth/google", json={"email": "google@council.in"})
@@ -903,7 +904,7 @@ class TestTier5ApiRoutingAndErrorBoundaries:
         data = res_ok.json()
         assert data["ok"] is True
         assert data["user"]["fullName"] == "Cabinet Minister"
-        assert data["idToken"] == "google_token_tier5_test"
+        assert len(data["idToken"]) >= 32
 
     def test_static_redirects_and_logout(self, client):
         orig_mode = settings.auth_mode
@@ -918,6 +919,7 @@ class TestTier5ApiRoutingAndErrorBoundaries:
 
             # 2. Authenticated request to /login.html redirects to /
             auth_client = TestClient(app)
+            auth_client.post("/api/auth/signup", json={'fullName': 'auth_user_test', 'email': 'auth_user_test@example.test', 'username': 'auth_user_test', 'password': 'password123', 'confirmPassword': 'password123'})
             login_res = auth_client.post("/api/auth/login", json={"username": "auth_user_test", "password": "password123"})
             tok = login_res.json()["idToken"]
             auth_client.cookies.set("__session", tok)

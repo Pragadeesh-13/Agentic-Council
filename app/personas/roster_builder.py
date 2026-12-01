@@ -17,7 +17,7 @@ def build_agent_roster(
     suffix = opts.get("nameSuffix", "Council")
 
     roster = []
-    for state in state_list:
+    for state in dict.fromkeys(s.strip() for s in state_list if isinstance(s, str) and s.strip()):
         if profiles and isinstance(profiles, dict) and state in profiles:
             prof = profiles[state]
         else:

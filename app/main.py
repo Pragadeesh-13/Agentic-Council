@@ -1,5 +1,6 @@
 import asyncio
 import os
+import secrets
 import time
 from contextlib import asynccontextmanager
 from typing import Dict, Any, Optional
@@ -14,6 +15,9 @@ from app.providers import create_driver, provider_base_url, PROVIDER_REGISTRY
 from app.simulation import SimulationState, RoundBarrier, CouncilOrchestrator, SessionRegistry
 from app.http.sse_manager import SseManager
 from app.auth import KeyVault, SessionGuard, requires_key
+from app.auth.store import AuthStore
+from app.auth.firebase import verify_firebase_token
+import httpx
 
 START_TIME = time.time()
 
@@ -42,7 +46,8 @@ orchestrator = CouncilOrchestrator(
 
 session_registry = SessionRegistry(config=settings, driver=driver)
 key_vault = KeyVault(encryption_secret=settings.key_encryption_secret)
-guard = SessionGuard()
+auth_store = AuthStore(settings.auth_db_path)
+guard = SessionGuard(store=auth_store)
 
 
 @asynccontextmanager
@@ -71,14 +76,37 @@ app.add_middleware(
 @app.middleware("http")
 async def auth_session_middleware(request: Request, call_next):
     path = request.url.path
+    guest_token = None
+    if request.method == "OPTIONS":
+        return await call_next(request)
     if guard.is_protected_path(path):
         auth_res = await guard.authenticate(request)
         if not auth_res.get("ok"):
             return JSONResponse(status_code=auth_res.get("status", 401), content={"ok": False, "error": auth_res.get("error", "Unauthorized")})
         request.state.session_user = auth_res.get("user")
+        if request.state.session_user is None:
+            guest_token = secrets.token_urlsafe(32)
+            user = {"id": "guest_" + secrets.token_hex(16), "username": "guest", "fullName": "Guest"}
+            guard.register_session(guest_token, user)
+            request.state.session_user = user
     else:
         request.state.session_user = None
-    response = await call_next(request)
+        if path in {"/", "/index.html"} and guard.mode in {"open", "optional", "disabled"}:
+            auth_res = await guard.authenticate(request)
+            request.state.session_user = auth_res.get("user")
+            if auth_res.get("ok") and request.state.session_user is None:
+                guest_token = secrets.token_urlsafe(32)
+                user = {"id": "guest_" + secrets.token_hex(16), "username": "guest", "fullName": "Guest"}
+                guard.register_session(guest_token, user)
+                request.state.session_user = user
+    if (path.rstrip("/") in {"/api/run", "/api/next", "/api/stop", "/api/config"} and request.method != "GET") or path == "/api/trigger":
+        session = get_active_session(request)
+        async with session.control_lock:
+            response = await call_next(request)
+    else:
+        response = await call_next(request)
+    if guest_token:
+        _attach_session_cookies(response, guest_token, request.state.session_user)
     return response
 
 
@@ -91,8 +119,8 @@ async def resolve_session_config(request: Request) -> Dict[str, Any]:
     user = getattr(request.state, "session_user", None)
     stored = await key_vault.get(user)
     provider = (stored.get("provider") if stored else None) or settings.llm_provider
-    model = (stored.get("model") if stored else None) or settings.llm_model
-    api_key = (stored.get("apiKey") if stored else None) or settings.llm_api_key
+    model = stored.get("model", "") if stored else settings.llm_model
+    api_key = stored.get("apiKey", "") if stored else settings.llm_api_key
     base_url = (stored.get("baseUrl") if stored and stored.get("baseUrl") else None) or provider_base_url(provider) or ""
 
     session_driver = create_driver(
@@ -137,7 +165,7 @@ async def health_check():
 async def stream_events(request: Request):
     session = get_active_session(request)
     sess_cfg = await resolve_session_config(request)
-    q: asyncio.Queue = asyncio.Queue()
+    q: asyncio.Queue = asyncio.Queue(maxsize=256)
     session.sse_manager.add_client(q)
 
     # Initial connection status frame
@@ -166,6 +194,8 @@ async def stream_events(request: Request):
                     # Wait up to 15 seconds for a frame, else yield ping keepalive
                     frame = await asyncio.wait_for(q.get(), timeout=15.0)
                     yield frame
+                    if frame.startswith("event: server_shutdown\n"):
+                        break
                 except asyncio.TimeoutError:
                     yield ": ping\n\n"
         finally:
@@ -226,8 +256,6 @@ async def delete_history_item(request: Request, entry_id: str):
 async def stop_simulation(request: Request):
     session = get_active_session(request)
     candidates = [session]
-    if session_registry.default_session is not session:
-        candidates.append(session_registry.default_session)
 
     was_running = False
     for sess in candidates:
@@ -311,25 +339,9 @@ def _is_session_busy(sess) -> bool:
 @app.post("/api/run")
 async def next_policy(request: Request, query: str = ""):
     session = get_active_session(request)
+    if _is_session_busy(session) and not (session.orchestrator.barrier and session.orchestrator.barrier.round_begin_waiters):
+        return JSONResponse(status_code=409, content={"ok": False, "running": True, "error": "A council run is already in progress."})
     sess_cfg = await resolve_session_config(request)
-
-    active_sess = session if _is_session_busy(session) else (session_registry.default_session if _is_session_busy(session_registry.default_session) else None)
-    if active_sess:
-        # If the previous council was waiting at a barrier for user input, cancel active task, reset and allow the new simulation to proceed
-        if active_sess.orchestrator.barrier and active_sess.orchestrator.barrier.round_begin_waiters:
-            active_sess.orchestrator.cancel()
-            if hasattr(active_sess, "current_task") and active_sess.current_task and not active_sess.current_task.done():
-                active_sess.current_task.cancel()
-                try:
-                    await asyncio.wait_for(active_sess.current_task, timeout=2.0)
-                except (asyncio.CancelledError, asyncio.TimeoutError, Exception):
-                    pass
-                active_sess.current_task = None
-            active_sess.orchestrator.barrier.reset()
-            active_sess.orchestrator.state.release()
-            await asyncio.sleep(0.05)
-        else:
-            return JSONResponse(status_code=409, content={"ok": False, "running": True, "error": "A council run is already in progress. Let it finish before starting another."})
 
     body = {}
     try:
@@ -346,7 +358,7 @@ async def next_policy(request: Request, query: str = ""):
         return JSONResponse(status_code=400, content={"ok": False, "error": "Policy details have not been entered."})
 
     provider = str(body.get("provider") if body.get("provider") is not None else sess_cfg.get("provider", "")).strip().lower()
-    api_key = str(body.get("apiKey") if body.get("apiKey") is not None else sess_cfg.get("apiKey", "")).strip()
+    api_key = str(body.get("apiKey") if body.get("apiKey") is not None else (sess_cfg.get("apiKey", "") if provider == sess_cfg["provider"] else "")).strip()
     model = str(body.get("model") if body.get("model") is not None else sess_cfg.get("model", "")).strip()
     body_base_url = body.get("baseUrl") if isinstance(body, dict) else None
     if body_base_url is not None and str(body_base_url).strip():
@@ -355,6 +367,9 @@ async def next_policy(request: Request, query: str = ""):
         base_url = provider_base_url(provider) or ""
     else:
         base_url = sess_cfg.get("baseUrl") or provider_base_url(provider) or ""
+
+    if body.get("apiKey") is None and base_url.rstrip("/") != sess_cfg["baseUrl"].rstrip("/"):
+        api_key = ""
 
     if not provider:
         return JSONResponse(status_code=400, content={"ok": False, "error": "Provider has not been selected."})
@@ -367,6 +382,23 @@ async def next_policy(request: Request, query: str = ""):
 
     if requires_key({"provider": provider}) and not api_key:
         return JSONResponse(status_code=400, content={"ok": False, "error": "API key has not been entered."})
+
+    active_sess = session if _is_session_busy(session) else None
+    if active_sess:
+        # If the previous council was waiting at a barrier for user input, cancel active task, reset and allow the new simulation to proceed
+        if active_sess.orchestrator.barrier and active_sess.orchestrator.barrier.round_begin_waiters:
+            active_sess.orchestrator.cancel()
+            if hasattr(active_sess, "current_task") and active_sess.current_task and not active_sess.current_task.done():
+                active_sess.current_task.cancel()
+                try:
+                    await asyncio.wait_for(active_sess.current_task, timeout=2.0)
+                except (asyncio.CancelledError, asyncio.TimeoutError, Exception):
+                    pass
+                active_sess.current_task = None
+            active_sess.orchestrator.barrier.reset()
+            active_sess.orchestrator.state.release()
+        else:
+            return JSONResponse(status_code=409, content={"ok": False, "running": True, "error": "A council run is already in progress. Let it finish before starting another."})
 
     user = getattr(request.state, "session_user", None)
     await key_vault.put(user, {"provider": provider, "model": model, "apiKey": api_key, "baseUrl": base_url})
@@ -382,7 +414,7 @@ async def next_policy(request: Request, query: str = ""):
         stream_idle_timeout_ms=settings.llm_stream_idle_timeout_ms,
     )
 
-    run_id = f"sim_{int(time.time() * 1000)}"
+    run_id = "sim_" + secrets.token_hex(16)
     session.state.add_history_entry({
         "id": run_id,
         "title": policy_query[:80],
@@ -410,8 +442,11 @@ async def next_policy(request: Request, query: str = ""):
                     source=story.get("source") or "Policy Submission",
                     publishedAt=story.get("publishedAt") or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 )
-                await session.orchestrator.run_council(story, driver=run_driver)
-                session.state.update_history_entry(run_id, status="completed")
+                succeeded = await session.orchestrator.run_council(story, driver=run_driver)
+                session.state.update_history_entry(run_id, status="completed" if succeeded else "failed")
+            else:
+                session.state.update_history_entry(run_id, status="failed")
+                session.sse_manager.broadcast("council_error", {"message": "Policy summarization failed. Please retry."})
         except asyncio.CancelledError:
             session.state.update_history_entry(run_id, status="stopped")
         except Exception as exc:
@@ -421,8 +456,8 @@ async def next_policy(request: Request, query: str = ""):
             if session.orchestrator.barrier:
                 session.orchestrator.barrier.reset()
             session.orchestrator.state.release()
-            session.state.update_history_entry(run_id, status="stopped")
-            session.sse_manager.broadcast("council_error", {"message": f"Simulation failed: {exc}"})
+            session.state.update_history_entry(run_id, status="failed")
+            session.sse_manager.broadcast("council_error", {"message": "Simulation failed. Check settings and retry."})
 
     task = asyncio.create_task(_run_flow())
     session.current_task = task
@@ -446,15 +481,15 @@ async def get_config(request: Request):
         "maskedKey": vault_rec.get("maskedKey", ""),
         "persisted": bool(vault_rec.get("persisted", False)),
         "requiresKey": requires_key({"provider": sess_cfg["provider"]}),
-        "running": session.orchestrator.is_council_running(),
-        "showReasoning": getattr(settings, "show_reasoning", False),
+        "running": _is_session_busy(session),
+        "showReasoning": session.orchestrator.config.show_reasoning,
     }
 
 
 @app.post("/api/config")
 async def post_config(request: Request):
     session = get_active_session(request)
-    if session.orchestrator.is_council_running():
+    if _is_session_busy(session):
         return JSONResponse(status_code=409, content={"ok": False, "running": True, "error": "A council run is already in progress."})
 
     try:
@@ -464,8 +499,8 @@ async def post_config(request: Request):
     if not isinstance(body, dict):
         return JSONResponse(status_code=400, content={"ok": False, "error": "Request body must be a JSON object"})
 
-    if "showReasoning" in body:
-        settings.show_reasoning = bool(body["showReasoning"])
+    if "showReasoning" in body and not isinstance(body["showReasoning"], bool):
+        return JSONResponse(status_code=400, content={"ok": False, "error": "showReasoning must be a boolean"})
 
     sess_cfg = await resolve_session_config(request)
     provider = str(body.get("provider") or sess_cfg["provider"]).strip().lower()
@@ -473,7 +508,7 @@ async def post_config(request: Request):
         return JSONResponse(status_code=400, content={"ok": False, "error": f"Unsupported provider '{provider}'."})
 
     model = str(body.get("model") if body.get("model") is not None else sess_cfg["model"]).strip()
-    api_key = str(body.get("apiKey") if body.get("apiKey") is not None else sess_cfg["apiKey"]).strip()
+    api_key = str(body.get("apiKey") if body.get("apiKey") is not None else (sess_cfg["apiKey"] if provider == sess_cfg["provider"] else "")).strip()
     body_base_url = body.get("baseUrl")
     if body_base_url is not None and str(body_base_url).strip():
         base_url = str(body_base_url).strip()
@@ -482,8 +517,13 @@ async def post_config(request: Request):
     else:
         base_url = sess_cfg.get("baseUrl") or provider_base_url(provider) or ""
 
+    if body.get("apiKey") is None and base_url.rstrip("/") != sess_cfg["baseUrl"].rstrip("/"):
+        api_key = ""
+
     user = getattr(request.state, "session_user", None)
     saved = await key_vault.put(user, {"provider": provider, "model": model, "apiKey": api_key, "baseUrl": base_url})
+    if "showReasoning" in body:
+        session.orchestrator.config.show_reasoning = body["showReasoning"]
 
     session.sse_manager.broadcast("status", {"model": model, "provider": provider})
 
@@ -494,7 +534,7 @@ async def post_config(request: Request):
         "baseUrl": base_url,
         "hasApiKey": bool(api_key),
         "persisted": saved.get("persisted", False),
-        "showReasoning": getattr(settings, "show_reasoning", False),
+        "showReasoning": session.orchestrator.config.show_reasoning,
     }
 
 
@@ -508,12 +548,14 @@ async def get_models(request: Request, provider: Optional[str] = None):
 
     api_key = request.headers.get("x-api-key") or (sess_cfg["apiKey"] if target_provider == sess_cfg["provider"] else "") or ""
     query_base_url = request.query_params.get("baseUrl")
-    if target_provider == "lmstudio" and query_base_url and query_base_url.strip():
+    if query_base_url and query_base_url.strip():
         custom_base_url = query_base_url.strip()
     elif target_provider != sess_cfg["provider"]:
         custom_base_url = provider_base_url(target_provider) or ""
     else:
         custom_base_url = sess_cfg.get("baseUrl") or provider_base_url(target_provider) or ""
+    if not request.headers.get("x-api-key") and custom_base_url.rstrip("/") != sess_cfg["baseUrl"].rstrip("/"):
+        api_key = ""
     temp_driver = create_driver(target_provider, api_key=api_key, base_url=custom_base_url)
     res = await temp_driver.fetch_models(api_key=api_key, base_url=custom_base_url)
     return res
@@ -555,21 +597,18 @@ async def signup(request: Request):
     if password != confirm_password:
         return JSONResponse(status_code=400, content={"ok": False, "error": "Passwords do not match"})
 
+    try:
+        await asyncio.to_thread(auth_store.create_user, username, email, full_name, password)
+    except ValueError as exc:
+        return JSONResponse(status_code=409, content={"ok": False, "error": str(exc)})
     return JSONResponse(status_code=201, content={"ok": True, "message": "Account created successfully"})
 
 
 def _attach_session_cookies(response: Response, token: str, user: Dict[str, Any]):
-    from app.auth.session import SESSION_COOKIE, SIGNED_SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, sign_session_payload
-    response.set_cookie(key=SESSION_COOKIE, value=token, path="/", max_age=SESSION_MAX_AGE_SECONDS, samesite="lax")
-    signed = sign_session_payload(user, token, settings.key_encryption_secret, max_age=SESSION_MAX_AGE_SECONDS)
-    response.set_cookie(
-        key=SIGNED_SESSION_COOKIE,
-        value=signed,
-        path="/",
-        max_age=SESSION_MAX_AGE_SECONDS,
-        httponly=True,
-        samesite="lax",
-    )
+    from app.auth.session import SESSION_COOKIE, SIGNED_SESSION_COOKIE, SESSION_MAX_AGE_SECONDS
+    response.set_cookie(key=SESSION_COOKIE, value=token, path="/", max_age=SESSION_MAX_AGE_SECONDS,
+                        httponly=True, secure=settings.public_url.startswith("https://"), samesite="lax")
+    response.delete_cookie(key=SIGNED_SESSION_COOKIE, path="/")
 
 
 @app.post("/api/auth/login")
@@ -587,14 +626,10 @@ async def login(request: Request):
     if not username or not password:
         return JSONResponse(status_code=400, content={"ok": False, "error": "Username and password are required"})
 
-    # In guest/offline/optional mode, create a local session token
-    user = {
-        "id": f"user_{username}",
-        "username": username,
-        "fullName": username.capitalize(),
-        "email": f"{username}@council.local",
-    }
-    session_token = f"token_{username}"
+    user = await asyncio.to_thread(auth_store.authenticate, username, password)
+    if not user:
+        return JSONResponse(status_code=401, content={"ok": False, "error": "Invalid username or password"})
+    session_token = secrets.token_urlsafe(32)
     guard.register_session(session_token, user)
     response = JSONResponse(status_code=200, content={"ok": True, "user": user, "idToken": session_token})
     _attach_session_cookies(response, session_token, user)
@@ -613,23 +648,18 @@ async def google_auth(request: Request):
     if not id_token:
         return JSONResponse(status_code=400, content={"ok": False, "error": "idToken is required"})
 
-    email = str(body.get("email") or "user@gmail.com").strip()
-    full_name = str(body.get("displayName") or "Google User").strip()
-    uid = str(body.get("uid") or f"google_{int(time.time())}").strip()
-    username = email.split("@")[0] if "@" in email else uid
-
-    photo_url = str(body.get("photoURL") or body.get("photoUrl") or "").strip()
-
-    user = {
-        "id": uid,
-        "username": username,
-        "fullName": full_name,
-        "email": email,
-        "photoURL": photo_url,
-    }
-    guard.register_session(id_token, user)
-    response = JSONResponse(status_code=200, content={"ok": True, "user": user, "idToken": id_token})
-    _attach_session_cookies(response, id_token, user)
+    if not settings.firebase_web_api_key:
+        return JSONResponse(status_code=503, content={"ok": False, "error": "Google sign-in is not configured"})
+    try:
+        user = await verify_firebase_token(id_token, settings.firebase_web_api_key)
+    except ValueError:
+        return JSONResponse(status_code=401, content={"ok": False, "error": "Invalid Google authentication token"})
+    except httpx.HTTPError:
+        return JSONResponse(status_code=503, content={"ok": False, "error": "Google sign-in is temporarily unavailable"})
+    session_token = secrets.token_urlsafe(32)
+    guard.register_session(session_token, user)
+    response = JSONResponse(status_code=200, content={"ok": True, "user": user, "idToken": session_token})
+    _attach_session_cookies(response, session_token, user)
     return response
 
 

@@ -144,11 +144,11 @@ class TestGate3AuthAndSessionSecurity:
         assert res["status"] == 200
         assert res["user"] is None
 
-        # Switch to 'open' mode: unknown token -> guest projection
+        # Unknown tokens cannot claim an identity in any mode
         dummy_req.headers = {"authorization": "Bearer guest_token_abcdef"}
         res = loop.run_until_complete(test_guard.authenticate(dummy_req))
-        assert res["ok"] is True
-        assert res["user"]["id"] == "user_n_abcdef"
+        assert res["ok"] is False
+        assert res["status"] == 401
         loop.close()
 
     def test_auth_signup_validation_adversarial_edge_cases(self):
@@ -220,14 +220,16 @@ class TestGate3AuthAndSessionSecurity:
         assert res.status_code == 400
 
         # Valid login response contains both user, cookie, and idToken
+        client.post("/api/auth/signup", json={'fullName': 'charlie', 'email': 'charlie@example.test', 'username': 'charlie', 'password': 'password123', 'confirmPassword': 'password123'})
         res = client.post("/api/auth/login", json={"username": "charlie", "password": "password123"})
         assert res.status_code == 200
         data = res.json()
         assert data["ok"] is True
         assert data["user"]["username"] == "charlie"
-        assert data["idToken"] == "token_charlie"
+        assert len(data["idToken"]) >= 32
         assert "__session" in res.cookies
 
+    @pytest.mark.usefixtures("verified_firebase_accounts")
     def test_auth_google_edge_cases(self):
         client = TestClient(app)
 
@@ -247,13 +249,14 @@ class TestGate3AuthAndSessionSecurity:
         assert res.status_code == 200
         data = res.json()
         assert data["ok"] is True
-        assert data["idToken"] == "google_test_tok_7788"
+        assert len(data["idToken"]) >= 32
         assert data["user"]["email"] == "user@gmail.com"
         assert data["user"]["fullName"] == "Google User"
 
     def test_logout_endpoint_revocation(self):
         client = TestClient(app)
         # Login first
+        client.post("/api/auth/signup", json={'fullName': 'david', 'email': 'david@example.test', 'username': 'david', 'password': 'password123', 'confirmPassword': 'password123'})
         login_res = client.post("/api/auth/login", json={"username": "david", "password": "password123"})
         assert login_res.status_code == 200
         token = login_res.json()["idToken"]

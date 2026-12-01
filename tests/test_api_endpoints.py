@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 
@@ -58,6 +59,7 @@ def test_auth_signup_validation():
 
 
 def test_auth_login():
+    client.post("/api/auth/signup", json={'fullName': 'alice', 'email': 'alice@example.test', 'username': 'alice', 'password': 'secretpassword', 'confirmPassword': 'secretpassword'})
     res = client.post("/api/auth/login", json={"username": "alice", "password": "secretpassword"})
     assert res.status_code == 200
     data = res.json()
@@ -65,6 +67,7 @@ def test_auth_login():
     assert data["user"]["username"] == "alice"
 
 
+@pytest.mark.usefixtures("verified_firebase_accounts")
 def test_auth_google_with_photo():
     res = client.post(
         "/api/auth/google",
@@ -84,6 +87,8 @@ def test_auth_google_with_photo():
 
 
 def test_static_index_serving():
+    client.post("/api/auth/signup", json={"fullName": "Index User", "email": "index@example.test", "username": "index_user", "password": "password123", "confirmPassword": "password123"})
+    client.post("/api/auth/login", json={"username": "index_user", "password": "password123"})
     res = client.get("/")
     assert res.status_code == 200
     assert "AGENTIC COUNCIL" in res.text

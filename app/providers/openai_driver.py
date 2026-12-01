@@ -237,21 +237,25 @@ class OpenAiDriver(BaseLlmDriver):
                             break
                         try:
                             parsed = json.loads(data_part)
-                            delta = parsed.get("choices", [{}])[0].get("delta", {})
-
-                            # 1. Native reasoning tokens (LM Studio, DeepSeek R1, OpenAI o1/o3)
-                            r_chunk = delta.get("reasoning_content") or delta.get("reasoning") or ""
-                            if r_chunk:
-                                reasoning_text += r_chunk
-                                if on_reasoning_delta:
-                                    on_reasoning_delta(r_chunk)
-
-                            # 2. Content tokens (handled robustly by ThoughtBuffer)
-                            c_chunk = delta.get("content") or ""
-                            if c_chunk:
-                                tb.feed(c_chunk)
-                        except Exception:
+                        except json.JSONDecodeError:
                             continue
+                        if parsed.get("error"):
+                            raise RuntimeError("Model provider returned a streaming error")
+                        choices = parsed.get("choices") or []
+                        if not choices:
+                            continue
+                        delta = choices[0].get("delta") or {}
+
+                        # Native reasoning tokens and tagged content use separate channels.
+                        r_chunk = delta.get("reasoning_content") or delta.get("reasoning") or ""
+                        if r_chunk:
+                            reasoning_text += r_chunk
+                            if on_reasoning_delta:
+                                on_reasoning_delta(r_chunk)
+
+                        c_chunk = delta.get("content") or ""
+                        if c_chunk:
+                            tb.feed(c_chunk)
 
             tb.flush()
             full_text = tb.public_buffer

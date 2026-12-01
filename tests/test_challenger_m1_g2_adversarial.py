@@ -194,6 +194,7 @@ def test_public_endpoints_accessible_without_tokens():
             assert res.json().get("status") == "healthy"
 
         # 2. Login endpoint
+        client.post("/api/auth/signup", json={"fullName": "Alice", "email": "login@example.test", "username": "alice", "password": "password123", "confirmPassword": "password123"})
         for p in ["/api/auth/login", "/api/auth/login/"]:
             res = client.post(p, json={"username": "alice", "password": "password123"})
             assert res.status_code == 200, f"Public login {p} returned {res.status_code}"
@@ -207,8 +208,9 @@ def test_public_endpoints_accessible_without_tokens():
                 p,
                 json={
                     "fullName": "Alice Smith",
-                    "email": "alice@example.com",
-                    "username": "alicesmith",
+                    "email": f"alice{len(p)}@example.com",
+                    "username": "alicesmith" + str(len(p)),
+                    # Each endpoint spelling creates a separate account.
                     "password": "password123",
                     "confirmPassword": "password123",
                 },
@@ -242,6 +244,7 @@ def test_public_endpoints_adversarial_token_resilience():
             assert res.status_code == 200
             assert res.json().get("status") == "healthy"
 
+            client.post("/api/auth/signup", json={'fullName': 'alice', 'email': 'alice@example.test', 'username': 'alice', 'password': 'password123', 'confirmPassword': 'password123'})
             res_login = client.post(
                 "/api/auth/login",
                 json={"username": "alice", "password": "password123"},

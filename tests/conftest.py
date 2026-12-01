@@ -9,6 +9,36 @@ if root_dir not in sys.path:
 
 from app.main import guard
 
+
+@pytest.fixture(autouse=True)
+def isolated_auth_store(tmp_path, monkeypatch):
+    from app.auth.store import AuthStore
+    store = AuthStore(str(tmp_path / "auth.sqlite3"))
+    monkeypatch.setattr("app.main.auth_store", store)
+    monkeypatch.setattr(guard, "store", store)
+    monkeypatch.setattr(guard, "_expires", {})
+
+
+@pytest.fixture
+def verified_firebase_accounts(monkeypatch):
+    """Explicit trusted Firebase responses for the legacy Google success cases."""
+    accounts = {
+        "google_test_token_123": ("alice@gmail.com", "Alice Google", "https://lh3.googleusercontent.com/a/test-avatar"),
+        "google_credential_xyz": ("test@gmail.com", "Google User", ""),
+        "google_token_with_null_optionals_test": ("user@gmail.com", "Google User", ""),
+        "google_test_tok_7788": ("user@gmail.com", "Google User", ""),
+        "google_token_tier5_test": ("minister@india.gov.in", "Cabinet Minister", ""),
+    }
+
+    async def verify(token, api_key):
+        if token not in accounts:
+            raise ValueError("Invalid token")
+        email, name, photo = accounts[token]
+        return {"id": "firebase_" + token, "email": email, "fullName": name,
+                "username": email.split("@")[0], "photoURL": photo}
+
+    monkeypatch.setattr("app.main.verify_firebase_token", verify)
+
 KNOWN_NON_PREFIX_TEST_TOKENS = {
     "token_alice",
     "google_test_token_123",

@@ -83,15 +83,23 @@ def extract_id_token(req: Request) -> Optional[str]:
 
 
 class SessionGuard:
-    def __init__(self, mode: Optional[str] = None):
+    def __init__(self, mode: Optional[str] = None, store=None):
         self._mode = mode.lower() if mode else None
         self._sessions: Dict[str, Dict[str, Any]] = {}
+        self._expires: Dict[str, float] = {}
+        self.store = store
 
     def register_session(self, token: str, user: Dict[str, Any]):
         if token and user:
             self._sessions[token] = user
+            self._expires[token] = time.time() + SESSION_MAX_AGE_SECONDS
+            if self.store:
+                self.store.save_session(token, user, self._expires[token])
 
     def revoke_session(self, token: str):
+        if self.store:
+            self.store.revoke_session(token)
+        self._expires.pop(token, None)
         if token in self._sessions:
             del self._sessions[token]
 
@@ -116,33 +124,22 @@ class SessionGuard:
         token = extract_id_token(req)
 
         if not token:
-            if self.mode in ("open", "optional"):
+            if self.mode in ("open", "optional", "disabled"):
                 return {"ok": True, "user": None, "status": 200}
             return {"ok": False, "user": None, "status": 401, "error": "Authentication required"}
 
+        # A signed cookie alone cannot restore a revoked session.
+        if self.store:
+            stored = self.store.get_session(token)
+            if stored:
+                self._sessions[token], self._expires[token] = stored
+                return {"ok": True, "status": 200, "user": stored[0]}
+            if token in self._expires:
+                self.revoke_session(token)
+
         if token in self._sessions:
-            return {"ok": True, "status": 200, "user": self._sessions[token]}
+            if self._expires.get(token, float("inf")) > time.time():
+                return {"ok": True, "status": 200, "user": self._sessions[token]}
+            self.revoke_session(token)
 
-        # Re-hydrate session from signed persistent cookie if server restarted
-        signed_cookie = req.cookies.get(SIGNED_SESSION_COOKIE)
-        if signed_cookie:
-            from app.config import settings
-            verified = verify_session_payload(signed_cookie, settings.key_encryption_secret)
-            if verified and verified.get("token") == token and isinstance(verified.get("user"), dict):
-                self._sessions[token] = verified["user"]
-                return {"ok": True, "status": 200, "user": verified["user"]}
-
-        if self.mode == "required":
-            return {"ok": False, "user": None, "status": 401, "error": "Invalid authentication token"}
-
-        # Basic token projection for guest/offline sessions
-        return {
-            "ok": True,
-            "status": 200,
-            "user": {
-                "id": "user_" + token[-8:] if len(token) >= 8 else token,
-                "email": "user@example.com",
-                "fullName": "Council Member",
-                "username": "council_member",
-            },
-        }
+        return {"ok": False, "user": None, "status": 401, "error": "Invalid authentication token"}

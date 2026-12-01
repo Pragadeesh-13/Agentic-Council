@@ -51,7 +51,14 @@ class RoundBarrier:
             self.round_begin_waiters[round_id] = []
         self.round_begin_waiters[round_id].append(event)
 
-        await event.wait()
+        try:
+            await event.wait()
+        finally:
+            waiters = self.round_begin_waiters.get(round_id)
+            if waiters and event in waiters:
+                waiters.remove(event)
+                if not waiters:
+                    self.round_begin_waiters.pop(round_id, None)
 
     def mark_round_begun(self, round_id_raw: Any) -> Dict[str, Any]:
         round_id = normalize_round_number(round_id_raw)

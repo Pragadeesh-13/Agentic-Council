@@ -61,11 +61,12 @@ def test_regression_bug06_prompt_template_syntax():
 
 
 def test_regression_bug07_login_response_id_token():
+    client.post("/api/auth/signup", json={'fullName': 'bob', 'email': 'bob@example.test', 'username': 'bob', 'password': 'password123', 'confirmPassword': 'password123'})
     res = client.post("/api/auth/login", json={"username": "bob", "password": "password123"})
     assert res.status_code == 200
     data = res.json()
     assert data["ok"] is True
-    assert data["idToken"] == "token_bob"
+    assert len(data["idToken"]) >= 32
     assert data["user"]["username"] == "bob"
     assert "__session" in res.cookies
 

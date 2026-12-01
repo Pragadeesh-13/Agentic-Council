@@ -66,7 +66,9 @@ class SimulationState:
             return {}
         with self._lock:
             entry_id = str(entry.get("id") or "")
+            entry = dict(entry)
             if entry_id:
+                entry["id"] = entry_id
                 self._message_history = [e for e in self._message_history if e.get("id") != entry_id]
             self._message_history.insert(0, dict(entry))
             if len(self._message_history) > 100:

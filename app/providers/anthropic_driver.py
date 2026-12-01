@@ -144,21 +144,23 @@ class AnthropicDriver(BaseLlmDriver):
                     data_part = line_str[5:].strip()
                     try:
                         parsed = json.loads(data_part)
-                        event_type = parsed.get("type")
-                        if event_type == "content_block_delta":
-                            delta = parsed.get("delta", {})
-                            d_type = delta.get("type")
-                            if d_type == "text_delta":
-                                chunk = delta.get("text", "")
-                                full_text += chunk
-                                if on_delta:
-                                    on_delta(chunk)
-                            elif d_type == "thinking_delta":
-                                chunk = delta.get("thinking", "")
-                                if on_reasoning_delta and chunk:
-                                    on_reasoning_delta(chunk)
-                    except Exception:
+                    except json.JSONDecodeError:
                         continue
+                    event_type = parsed.get("type")
+                    if event_type == "error":
+                        raise RuntimeError("Model provider returned a streaming error")
+                    if event_type == "content_block_delta":
+                        delta = parsed.get("delta", {})
+                        d_type = delta.get("type")
+                        if d_type == "text_delta":
+                            chunk = delta.get("text", "")
+                            full_text += chunk
+                            if on_delta:
+                                on_delta(chunk)
+                        elif d_type == "thinking_delta":
+                            chunk = delta.get("thinking", "")
+                            if on_reasoning_delta and chunk:
+                                on_reasoning_delta(chunk)
         return full_text
 
     async def fetch_models(

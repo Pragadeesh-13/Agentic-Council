@@ -28,8 +28,12 @@ class SseManager:
         for q in list(self._clients):
             try:
                 q.put_nowait(frame)
-            except Exception:
-                pass
+            except asyncio.QueueFull:
+                # Disconnect slow consumers rather than retaining unbounded tokens.
+                self._clients.discard(q)
+                while not q.empty():
+                    q.get_nowait()
+                q.put_nowait('event: server_shutdown\ndata: {"message":"Slow stream consumer","reconnect":true}\n\n')
 
     def notify_status(self, message: str, min_interval_ms: int = STATUS_THROTTLE_MS) -> bool:
         now = time.time() * 1000.0
@@ -44,6 +48,8 @@ class SseManager:
         notice = f"event: server_shutdown\ndata: {json.dumps({'message': reason, 'reconnect': True})}\n\n"
         for q in list(self._clients):
             try:
+                if q.full():
+                    q.get_nowait()
                 q.put_nowait(notice)
             except Exception:
                 pass

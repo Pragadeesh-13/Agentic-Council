@@ -124,9 +124,7 @@ class ThoughtBuffer:
                             continue
                         else:
                             self.state = self.STATE_PUBLIC
-                            self._emit_public(self.pending_buffer)
-                            self.pending_buffer = ""
-                            break
+                            continue
                     else:
                         if len(lstripped) > 40:
                             self.state = self.STATE_PUBLIC
@@ -136,9 +134,7 @@ class ThoughtBuffer:
                         break
                 else:
                     self.state = self.STATE_PUBLIC
-                    self._emit_public(self.pending_buffer)
-                    self.pending_buffer = ""
-                    break
+                    continue
 
             elif self.state == self.STATE_IN_THOUGHT:
                 close_match = self.CLOSE_TAG_RE.search(self.pending_buffer)
@@ -185,18 +181,24 @@ class ThoughtBuffer:
                         break
 
                 self.state = self.STATE_PUBLIC
-                self._emit_public(self.pending_buffer.lstrip())
-                self.pending_buffer = ""
-                break
+                self.pending_buffer = self.pending_buffer.lstrip()
+                continue
 
             elif self.state == self.STATE_PUBLIC:
-                if "<" in self.pending_buffer and (
-                    "thought" in self.pending_buffer.lower() or "think" in self.pending_buffer.lower()
-                ):
-                    cleaned = re.sub(r"<\/?(?:thought|think)\b[^>]*>", "", self.pending_buffer, flags=re.IGNORECASE)
-                    self._emit_public(cleaned)
-                else:
-                    self._emit_public(self.pending_buffer)
+                opening = re.search(r"<(?:thought|think)\b[^>]*>", self.pending_buffer, re.IGNORECASE)
+                if opening:
+                    self._emit_public(self.pending_buffer[:opening.start()])
+                    self.pending_buffer = self.pending_buffer[opening.end():]
+                    self.state = self.STATE_IN_THOUGHT
+                    continue
+                last_lt = self.pending_buffer.rfind("<")
+                if last_lt >= 0:
+                    tail = self.pending_buffer[last_lt:].lower()
+                    if any(tag.startswith(tail) for tag in ("<thought", "<think")) or re.match(r"^<(?:thought|think)\b[^>]*$", tail):
+                        self._emit_public(self.pending_buffer[:last_lt])
+                        self.pending_buffer = self.pending_buffer[last_lt:]
+                        break
+                self._emit_public(re.sub(r"<\/(?:thought|think)>", "", self.pending_buffer, flags=re.IGNORECASE))
                 self.pending_buffer = ""
                 break
 
