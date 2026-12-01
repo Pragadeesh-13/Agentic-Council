@@ -1363,15 +1363,47 @@ const setStopButtonVisible = (visible) => {
   stopSimBtn.disabled = !visible;
 };
 
+const setPolicyInputLocked = (locked) => {
+  if (!topicInput) return;
+  topicInput.disabled = Boolean(locked);
+  topicInput.readOnly = Boolean(locked);
+  if (locked) {
+    topicInput.placeholder = "Click New Sim to enter a new policy";
+  } else {
+    topicInput.placeholder = "Type in details of a policy";
+  }
+};
+
+const clearSimulationProcessingUI = () => {
+  analysisTimers.forEach((timerId) => clearTimeout(timerId));
+  analysisTimers.clear();
+  analysisPendingRounds.clear();
+  systemRoundPending.clear();
+  pendingRoundBeginControls.clear();
+  deferredSystemNotesByRound.clear();
+  systemNoteQueue.length = 0;
+  systemNoteStreaming = false;
+  setOrchestratorWaiting(false);
+  if (systemRoundControlsContainer) {
+    systemRoundControlsContainer.innerHTML = "";
+  }
+  roundContainers.forEach((payload) => {
+    payload?.tab?.classList.remove("pending");
+  });
+  updateRoundTabMarkers();
+  clearDebateLoading();
+  if (systemList) {
+    systemList.querySelectorAll(".system-note.loading").forEach((el) => {
+      el.classList.remove("loading");
+    });
+  }
+};
+
 const updateNewSimButtonVisibility = () => {
   if (!newSimBtn) return;
-  const hasSimInView = Boolean(
-    isSummarizing ||
-    fetchLocked ||
-    currentRunHistoryId ||
-    document.getElementById("active-feed-card")
-  );
-  newSimBtn.hidden = !hasSimInView;
+  const isRunning = Boolean(isSummarizing || fetchLocked || (stopSimBtn && !stopSimBtn.hidden));
+  const hasSimInView = Boolean(currentRunHistoryId || document.getElementById("active-feed-card"));
+  newSimBtn.hidden = isRunning || !hasSimInView;
 };
 
 const getUserHistoryStorageKey = () => {
@@ -1610,6 +1642,11 @@ let currentRunHistoryId = null;
 const showSummarizingState = (policyText, runId = null) => {
   isSummarizing = true;
   setStopButtonVisible(true);
+  setPolicyInputLocked(true);
+  if (topicInput) {
+    topicInput.value = "";
+    resizeTopicInput();
+  }
   setOrchestratorWaiting(true, "Councils are assessing...");
   if (fetchNextBtn) {
     fetchNextBtn.disabled = true;
@@ -1618,8 +1655,7 @@ const showSummarizingState = (policyText, runId = null) => {
   }
 
   let card = document.getElementById("active-feed-card");
-  const isAlreadySummarizingSameRun =
-    card && card.classList.contains("processing") && (!runId || !card.dataset.historyId || card.dataset.historyId === runId);
+  const isAlreadySummarizingSameRun = Boolean(card && card.classList.contains("processing"));
 
   if (!isAlreadySummarizingSameRun) {
     demoteActiveFeedCard();
@@ -2966,6 +3002,7 @@ const connectLiveStream = () => {
     stopDebateRunningIndicator();
     setDebateLocked(false);
     setStopButtonVisible(false);
+    setPolicyInputLocked(true);
     if (currentRunHistoryId) {
       const items = loadLocalUserHistory();
       const target = items.find((i) => i && i.id === currentRunHistoryId);
@@ -2976,10 +3013,11 @@ const connectLiveStream = () => {
       }
     }
     if (fetchNextBtn) {
-      fetchNextBtn.disabled = false;
+      fetchNextBtn.disabled = true;
       fetchNextBtn.classList.remove("is-loading");
-      fetchNextBtn.textContent = "Begin Simulation";
+      fetchNextBtn.textContent = "Simulation Complete";
     }
+    updateNewSimButtonVisibility();
   });
 
   stream.addEventListener("council_stopped", (event) => {
@@ -2993,11 +3031,12 @@ const connectLiveStream = () => {
     stopDebateRunningIndicator();
     setDebateLocked(false);
     setStopButtonVisible(false);
-    setOrchestratorWaiting(false);
+    clearSimulationProcessingUI();
+    setPolicyInputLocked(true);
     if (fetchNextBtn) {
-      fetchNextBtn.disabled = false;
+      fetchNextBtn.disabled = true;
       fetchNextBtn.classList.remove("is-loading");
-      fetchNextBtn.textContent = "Begin Simulation";
+      fetchNextBtn.textContent = "Simulation Stopped";
     }
     const card = document.getElementById("active-feed-card");
     if (card) {
@@ -3021,6 +3060,7 @@ const connectLiveStream = () => {
         saveFirestoreHistoryEntry(target);
       }
     }
+    updateNewSimButtonVisibility();
     safeAddNote(msg);
   });
 
@@ -3176,6 +3216,8 @@ if (fetchNextBtn) {
       stopDebateRunningIndicator();
       setDebateLocked(false);
       setStopButtonVisible(false);
+      clearSimulationProcessingUI();
+      setPolicyInputLocked(false);
       fetchNextBtn.disabled = false;
       fetchNextBtn.classList.remove("is-loading");
       fetchNextBtn.textContent = "Begin Simulation";
@@ -3183,8 +3225,10 @@ if (fetchNextBtn) {
       if (card && card.querySelector(".badge-summarizing")) {
         card.remove();
         activeFeedCard = null;
+        currentRunHistoryId = null;
         updateFeedEmptyState();
       }
+      updateNewSimButtonVisibility();
       showTopWarning(error.message || "Failed to start simulation.");
     }
   });
@@ -4039,12 +4083,14 @@ const stopCurrentSimulation = async () => {
     stopDebateRunningIndicator();
     setDebateLocked(false);
     setStopButtonVisible(false);
-    setOrchestratorWaiting(false);
+    clearSimulationProcessingUI();
+    setPolicyInputLocked(true);
     if (fetchNextBtn) {
-      fetchNextBtn.disabled = false;
+      fetchNextBtn.disabled = true;
       fetchNextBtn.classList.remove("is-loading");
-      fetchNextBtn.textContent = "Begin Simulation";
+      fetchNextBtn.textContent = "Simulation Stopped";
     }
+    updateNewSimButtonVisibility();
   }
 };
 
@@ -4055,6 +4101,7 @@ const startNewSimulation = async () => {
   demoteActiveFeedCard();
   activeFeedCard = null;
   currentRunHistoryId = null;
+  clearSimulationProcessingUI();
 
   resetCouncil([]);
   clearActiveState();
@@ -4067,6 +4114,12 @@ const startNewSimulation = async () => {
   });
   stateImpact.clear();
   setTopic("Waiting for simulation...");
+  setPolicyInputLocked(false);
+  if (fetchNextBtn) {
+    fetchNextBtn.disabled = false;
+    fetchNextBtn.classList.remove("is-loading");
+    fetchNextBtn.textContent = "Begin Simulation";
+  }
   if (topicInput) {
     topicInput.value = "";
     resizeTopicInput();
