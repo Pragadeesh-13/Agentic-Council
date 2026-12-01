@@ -3590,7 +3590,7 @@ const initProviderConfig = () => {
       const provider = providerSelect.value;
       const model = getActiveModel();
       const apiKey = apiKeyInput?.value?.trim() || "";
-      const baseUrl = baseUrlInput?.value?.trim() || "";
+      const baseUrl = provider === "lmstudio" ? (baseUrlInput?.value?.trim() || "") : "";
       try {
         const res = await fetch("/api/config", {
           method: "POST",
@@ -3622,14 +3622,18 @@ const initProviderConfig = () => {
 
     try {
       const q = new URLSearchParams({ provider: providerKey });
-      const customUrl = baseUrlInput?.value?.trim() || "";
-      if (customUrl) q.append("baseUrl", customUrl);
+      if (providerKey === "lmstudio") {
+        const customUrl = baseUrlInput?.value?.trim() || "";
+        if (customUrl) q.append("baseUrl", customUrl);
+      }
 
       const headers = authHeaders();
       if (apiKey) headers["X-API-Key"] = apiKey;
 
       const res = await fetch(`/api/models?${q.toString()}`, { headers });
       const data = await res.json();
+
+      if (providerSelect.value !== providerKey) return;
 
       if (data.ok && Array.isArray(data.models) && data.models.length > 0) {
         modelCache[providerKey] = data.models;
@@ -3650,6 +3654,7 @@ const initProviderConfig = () => {
       }
     }
 
+    if (providerSelect.value !== providerKey) return;
     const fallbackList = modelCache[providerKey] || config.exampleModels || [];
     updateModelOptions(providerKey, fallbackList, currentModel || "");
   };

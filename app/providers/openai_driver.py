@@ -285,6 +285,21 @@ class OpenAiDriver(BaseLlmDriver):
                 if res.status_code == 200:
                     data = res.json()
                     models_list = [m.get("id") for m in data.get("data", []) if m.get("id")]
+                    if self.provider == "openai":
+                        chat_models = [
+                            mid for mid in models_list
+                            if mid.startswith(("gpt-", "o1", "o3", "o4", "chatgpt-"))
+                            and not any(x in mid for x in ("realtime", "audio", "transcribe", "tts", "image"))
+                        ]
+                        if chat_models:
+                            models_list = chat_models
+                    elif self.provider == "groq":
+                        text_models = [
+                            mid for mid in models_list
+                            if not any(x in mid.lower() for x in ("whisper", "tts"))
+                        ]
+                        if text_models:
+                            models_list = text_models
                     if models_list:
                         return {"ok": True, "models": models_list}
         except Exception as e:

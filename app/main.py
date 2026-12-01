@@ -448,9 +448,9 @@ async def get_models(request: Request, provider: Optional[str] = None):
     if target_provider not in PROVIDER_REGISTRY:
         return JSONResponse(status_code=400, content={"ok": False, "error": f"Unsupported provider '{target_provider}'."})
 
-    api_key = request.headers.get("x-api-key") or sess_cfg["apiKey"] or ""
+    api_key = request.headers.get("x-api-key") or (sess_cfg["apiKey"] if target_provider == sess_cfg["provider"] else "") or ""
     query_base_url = request.query_params.get("baseUrl")
-    if query_base_url and query_base_url.strip():
+    if target_provider == "lmstudio" and query_base_url and query_base_url.strip():
         custom_base_url = query_base_url.strip()
     elif target_provider != sess_cfg["provider"]:
         custom_base_url = provider_base_url(target_provider) or ""
