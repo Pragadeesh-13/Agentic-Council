@@ -1857,6 +1857,21 @@ const restoreHistoryExecution = (item) => {
     roundContainers.forEach((payload) => {
       payload?.tab?.classList.remove("pending");
     });
+    const completedSet = new Set(
+      (currentExecution.roundsCompleted || []).map((r) => normalizeRoundId(r)).filter((r) => r !== null)
+    );
+    councilRoundContainers.forEach((payload, rId) => {
+      if (completedSet.has(rId) || item.status !== "stopped") {
+        setRoundOrchestratorState(rId, { completed: true });
+      } else if (payload?.orchestrator) {
+        payload.orchestrator.classList.remove("waiting", "muted");
+        const entry = payload.orchestrator.querySelector(".agent-speech");
+        if (entry) {
+          entry.classList.remove("loading");
+          entry.textContent = "Simulation stopped.";
+        }
+      }
+    });
     updateRoundTabMarkers();
     const rounds = Array.from(roundContainers.keys()).sort((a, b) => a - b);
     if (rounds.length > 0) {
@@ -1976,16 +1991,33 @@ const loadUserHistory = async () => {
     showFeedHistoryLoading(false);
   }
 
-  // Merge Firestore + server + local history, ordered most recent to oldest
-  const seen = new Set();
-  const merged = [];
+  // Merge Firestore + server + local history, preserving execution snapshots across sources
+  const byKey = new Map();
   [...firestoreItems, ...serverItems, ...localItems].forEach((item) => {
     if (!item) return;
     const key = item.id || `${item.title || ""}|${item.publishedAt || ""}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-    merged.push(item);
+    const existing = byKey.get(key);
+    if (!existing) {
+      byKey.set(key, { ...item });
+    } else {
+      byKey.set(key, {
+        ...existing,
+        ...item,
+        execution: existing.execution || item.execution || null,
+        roundsCompleted:
+          Array.isArray(existing.roundsCompleted) && existing.roundsCompleted.length
+            ? existing.roundsCompleted
+            : item.roundsCompleted || [],
+        status:
+          existing.status === "stopped" || item.status === "stopped"
+            ? item.status === "completed"
+              ? "completed"
+              : existing.status || item.status
+            : existing.status || item.status,
+      });
+    }
   });
+  const merged = Array.from(byKey.values());
   merged.sort((a, b) => {
     const ta = Date.parse(a?.publishedAt || "") || 0;
     const tb = Date.parse(b?.publishedAt || "") || 0;
@@ -2038,7 +2070,7 @@ const showSummarizingState = (policyText, runId = null) => {
       <span class="badge badge-summarizing"><span class="badge-spinner" aria-hidden="true"></span> Processing...</span>
     </div>
     <h3 class="summarizing-pulse">Summarizing policy...</h3>
-    <p>${escapeHtml((policyText || "").trim() || "Analyzing policy intent...")}</p>
+    <p>Analyzing policy intent...</p>
   `;
   card.classList.add("active", "processing");
   card.id = "active-feed-card";
@@ -2100,6 +2132,11 @@ const setActiveFeed = (story) => {
   card.classList.add("active");
   card.id = "active-feed-card";
   activeFeedCard = card;
+  if (fetchNextBtn) {
+    fetchNextBtn.classList.remove("is-loading");
+    fetchNextBtn.disabled = true;
+    startDebateRunningIndicator();
+  }
   updateFeedEmptyState();
   updateNewSimButtonVisibility();
 
@@ -4507,8 +4544,40 @@ const initTheme = () => {
   applyTheme(savedTheme, false);
 };
 
+const applyStoppedSimulationUI = () => {
+  isSummarizing = false;
+  fetchLocked = false;
+  stopDebateRunningIndicator();
+  setDebateLocked(false);
+  setStopButtonVisible(false);
+  clearSimulationProcessingUI();
+  setPolicyInputLocked(true);
+  if (fetchNextBtn) {
+    fetchNextBtn.disabled = true;
+    fetchNextBtn.classList.remove("is-loading");
+    fetchNextBtn.textContent = "Simulation Stopped";
+  }
+  const card = document.getElementById("active-feed-card");
+  if (card) {
+    card.classList.remove("processing");
+    const headerContainer = card.querySelector(".feed-card__header");
+    if (headerContainer) {
+      headerContainer.innerHTML = '<span class="badge muted">Stopped</span>';
+    }
+    attachDeleteButtonToCard(card, card.dataset.historyId || currentRunHistoryId);
+    const h3 = card.querySelector("h3");
+    if (h3 && h3.classList.contains("summarizing-pulse")) {
+      h3.classList.remove("summarizing-pulse");
+      h3.textContent = card.dataset.rawQuery || "Stopped simulation";
+    }
+  }
+  saveExecutionSnapshot("stopped");
+  updateNewSimButtonVisibility();
+};
+
 const stopCurrentSimulation = async () => {
   if (stopSimBtn) stopSimBtn.disabled = true;
+  applyStoppedSimulationUI();
   try {
     await fetch("/api/stop", {
       method: "POST",
@@ -4517,33 +4586,7 @@ const stopCurrentSimulation = async () => {
   } catch (err) {
     console.warn("[Stop] Failed to stop simulation:", err?.message || err);
   } finally {
-    isSummarizing = false;
-    fetchLocked = false;
-    stopDebateRunningIndicator();
-    setDebateLocked(false);
-    setStopButtonVisible(false);
-    clearSimulationProcessingUI();
-    setPolicyInputLocked(true);
-    if (fetchNextBtn) {
-      fetchNextBtn.disabled = true;
-      fetchNextBtn.classList.remove("is-loading");
-      fetchNextBtn.textContent = "Simulation Stopped";
-    }
-    const card = document.getElementById("active-feed-card");
-    if (card && card.classList.contains("processing")) {
-      card.classList.remove("processing");
-      const headerContainer = card.querySelector(".feed-card__header");
-      if (headerContainer) {
-        headerContainer.innerHTML = '<span class="badge muted">Stopped</span>';
-      }
-      attachDeleteButtonToCard(card, card.dataset.historyId || currentRunHistoryId);
-      const h3 = card.querySelector("h3");
-      if (h3 && h3.classList.contains("summarizing-pulse")) {
-        h3.classList.remove("summarizing-pulse");
-        h3.textContent = card.dataset.rawQuery || "Stopped simulation";
-      }
-    }
-    updateNewSimButtonVisibility();
+    applyStoppedSimulationUI();
   }
 };
 
