@@ -1551,6 +1551,78 @@ const saveFirestoreHistoryEntry = async (entry) => {
   }
 };
 
+const deleteFirestoreHistoryEntry = async (entryId) => {
+  if (!entryId) return;
+  try {
+    const ctx = await getFirestoreContext();
+    if (!ctx) return;
+    await ctx.db
+      .collection("users")
+      .doc(ctx.uid)
+      .collection("simulations")
+      .doc(String(entryId))
+      .delete();
+  } catch (err) {
+    console.warn("[Firestore] Could not delete history entry:", err?.message || err);
+  }
+};
+
+const deleteHistoryItem = async (entryId, cardEl = null) => {
+  if (!entryId) return;
+  const remaining = loadLocalUserHistory().filter((item) => item && item.id !== entryId);
+  saveLocalUserHistory(remaining);
+
+  if (cardEl && cardEl.parentElement) {
+    cardEl.remove();
+  }
+  if (currentRunHistoryId === entryId) {
+    activeFeedCard = null;
+    currentRunHistoryId = null;
+    await startNewSimulation();
+  } else {
+    updateFeedEmptyState();
+    updateNewSimButtonVisibility();
+  }
+
+  deleteFirestoreHistoryEntry(entryId);
+  try {
+    await fetch(`/api/history/${encodeURIComponent(entryId)}`, {
+      method: "DELETE",
+      headers: authHeaders(),
+    });
+  } catch (_) {}
+};
+
+const attachDeleteButtonToCard = (card, entryId) => {
+  if (!card || !entryId) return;
+  let header = card.querySelector(".feed-card__header");
+  if (!header) {
+    header = document.createElement("div");
+    header.className = "feed-card__header";
+    card.prepend(header);
+  }
+  if (header.querySelector(".feed-card-delete-btn")) return;
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "feed-card-delete-btn";
+  delBtn.title = "Delete simulation";
+  delBtn.setAttribute("aria-label", "Delete simulation");
+  delBtn.innerHTML = `
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="3 6 5 6 21 6"></polyline>
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+      <path d="M10 11v6"></path>
+      <path d="M14 11v6"></path>
+      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+    </svg>
+  `;
+  delBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    deleteHistoryItem(entryId, card);
+  });
+  header.appendChild(delBtn);
+};
+
 const createEmptyExecution = () => ({
   agents: [],
   systemNotes: [],
@@ -1752,6 +1824,7 @@ const buildHistoryCard = (item, isActive = false) => {
     <h3>${escapeHtml(item?.summary || item?.title || item?.query || "Policy summary")}</h3>
     <p>${escapeHtml(formatMeta(item?.source || "Policy Submission", item?.publishedAt || ""))}</p>
   `;
+  attachDeleteButtonToCard(card, item?.id || card.dataset.historyId);
   card.addEventListener("click", () => {
     if (card.classList.contains("processing")) return;
     restoreHistoryExecution(item);
@@ -1936,6 +2009,7 @@ const setActiveFeed = (story) => {
   if (headerContainer) {
     headerContainer.innerHTML = "";
   }
+  attachDeleteButtonToCard(card, storyId);
 
   card.classList.remove("processing");
   card.classList.add("active");
@@ -1944,7 +2018,18 @@ const setActiveFeed = (story) => {
   updateFeedEmptyState();
   updateNewSimButtonVisibility();
 
-  card.style.cursor = "default";
+  card.style.cursor = "pointer";
+  if (!card.dataset.clickBound) {
+    card.dataset.clickBound = "1";
+    card.addEventListener("click", () => {
+      if (card.classList.contains("processing")) return;
+      const sid = card.dataset.historyId;
+      const latest = loadLocalUserHistory().find((i) => i && i.id === sid);
+      if (latest) {
+        restoreHistoryExecution(latest);
+      }
+    });
+  }
 
   upsertLocalHistoryEntry({
     id: storyId,
@@ -3259,6 +3344,7 @@ const connectLiveStream = () => {
       if (headerContainer) {
         headerContainer.innerHTML = '<span class="badge muted">Stopped</span>';
       }
+      attachDeleteButtonToCard(card, card.dataset.historyId || currentRunHistoryId);
       const h3 = card.querySelector("h3");
       if (h3 && h3.classList.contains("summarizing-pulse")) {
         h3.classList.remove("summarizing-pulse");
@@ -3295,6 +3381,7 @@ const connectLiveStream = () => {
       if (headerContainer) {
         headerContainer.innerHTML = '<span class="badge muted">Stopped</span>';
       }
+      attachDeleteButtonToCard(card, card.dataset.historyId || currentRunHistoryId);
       const h3 = card.querySelector("h3");
       if (h3 && h3.classList.contains("summarizing-pulse")) {
         h3.classList.remove("summarizing-pulse");

@@ -213,6 +213,13 @@ async def upsert_history(request: Request):
     return {"ok": True, "entry": created}
 
 
+@app.delete("/api/history/{entry_id}")
+async def delete_history_item(request: Request, entry_id: str):
+    session = get_active_session(request)
+    removed = session.state.delete_history_entry(entry_id)
+    return {"ok": True, "removed": removed}
+
+
 @app.post("/api/stop")
 async def stop_simulation(request: Request):
     session = get_active_session(request)

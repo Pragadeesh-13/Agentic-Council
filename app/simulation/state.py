@@ -87,6 +87,14 @@ class SimulationState:
         with self._lock:
             return [dict(item) for item in self._message_history]
 
+    def delete_history_entry(self, entry_id: str) -> bool:
+        if not entry_id:
+            return False
+        with self._lock:
+            before = len(self._message_history)
+            self._message_history = [item for item in self._message_history if item.get("id") != entry_id]
+            return len(self._message_history) < before
+
     def reset(self):
         with self._lock:
             self._council_running = False

@@ -1330,6 +1330,52 @@ body {
   border-color: var(--input-border-focus);
 }
 
+.feed-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.feed-card-delete-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.7;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.feed-card:hover .feed-card-delete-btn,
+.feed-card-delete-btn:focus-visible {
+  opacity: 1;
+}
+
+.feed-card-delete-btn:hover {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+[data-theme="light"] .feed-card-delete-btn:hover {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.3);
+}
+
+.feed-card.processing .feed-card-delete-btn {
+  display: none;
+}
+
 .feed-history-loading {
   display: flex;
   align-items: center;
@@ -1352,10 +1398,6 @@ body {
   flex-shrink: 0;
   cursor: pointer;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
-}
-
-.feed-card:hover {
-  border-color: var(--input-border-focus);
 }
 
 .feed-history-loading {
