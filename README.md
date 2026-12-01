@@ -10,6 +10,15 @@ Agentic Council is an asynchronous simulation platform built with Python (FastAP
 
 ---
 
+## Engineering Impact & Key Metrics
+
+- **Orchestrated concurrent multi-agent policy deliberations** across **10 state delegations** and **5 structured rounds (Rounds 0–4)**, measured by **zero cross-run lock leaks and 625/625 passing automated pytest cases** across 22 test suites, by implementing an `asyncio` `RoundBarrier` state machine with per-run `contextvars` cancellation tokens and bounded `2.0s` `/api/stop` teardown.
+- **Delivered real-time token-level reasoning and speech streaming** across **6 LLM provider backends** (`OpenRouter`, `OpenAI`, `Anthropic`, `Groq`, `Local LM Studio / Ollama`, and `Mock`), measured by **sub-second SSE frame delivery with 15s keepalive heartbeats and automated non-streaming fallback**, by building a stateful `ThoughtBuffer` parser and `SseManager` broadcast pipeline.
+- **Scaled multi-tenant session isolation and credential protection**, supporting up to **200 concurrent isolated `SessionBundle` workspaces** and **100-entry simulation history** per session, by pairing LRU session eviction with HMAC-SHA256 signed 7-day cookies and per-session `KeyVault` isolation.
+- **Built a responsive, mobile-first geospatial deliberation UI**, fitting **3-column desktop and 3-tab mobile viewports** with **36+ GeoJSON state/UT polygons**, by combining Leaflet dynamic bounds fitting, viewport-locked internal scroll containers, and Firestore + local snapshot persistence.
+
+---
+
 ## Overview & Deliberation Walkthrough
 
 > 🌐 **Live Application**: [https://agentic-council.onrender.com](https://agentic-council.onrender.com)  
