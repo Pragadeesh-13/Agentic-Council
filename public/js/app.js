@@ -854,7 +854,7 @@ const setActiveSystemRound = (roundId) => {
     const speechList = councilOrchestratorCardEl.querySelector(".agent-speech-list");
     const entry = speechList?.querySelector(".agent-speech");
     if (entry && entry.textContent === "The simulation is finished") {
-      entry.textContent = "Begin a simulation to see the council's responses.";
+      entry.textContent = "Waiting for instructions from moderator.";
       entry.classList.remove("loading");
       updateCouncilEmptyState();
     }
@@ -1153,6 +1153,15 @@ const ensureSystemNotesContainer = () => {
   systemRoundViewsContainer = views;
   systemMessagesScrollContainer = messagesScroll;
 
+  const idleNote = createAgentCard({
+    name: "Session Moderator",
+    message: "Begin a simulation to see the council's responses.",
+    system: true,
+    muted: true,
+  });
+  idleNote.classList.add("system-idle-placeholder");
+  general.appendChild(idleNote);
+
   return container;
 };
 
@@ -1175,7 +1184,7 @@ const ensureAgentsContainer = () => {
   orchestrator.classList.add("council-orchestrator");
   orchestrator.classList.add("council");
   container.appendChild(orchestrator);
-  streamCardMessage(orchestrator, "Begin a simulation to see the council's responses.", {
+  streamCardMessage(orchestrator, "Waiting for instructions from moderator.", {
     speed: 50,
   });
 
@@ -2782,6 +2791,7 @@ const addSystemNote = (message, options = {}) => {
     }
   } else {
     ensureSystemNotesContainer();
+    systemGeneralMessagesContainer?.querySelectorAll(".system-idle-placeholder").forEach((el) => el.remove());
     systemGeneralMessagesContainer?.append(note);
   }
   scrollToTop(systemMessagesScrollContainer);
