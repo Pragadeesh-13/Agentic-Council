@@ -307,10 +307,6 @@ body {
   min-width: 0;
 }
 
-.topbar__left:empty {
-  display: none;
-}
-
 .topbar__left {
   justify-content: flex-start;
   overflow: hidden;
@@ -561,6 +557,14 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.feed-header-bar .feed-collapse-btn {
+  margin-left: auto;
+}
+
+.new-sim-btn[hidden] {
+  display: none;
 }
 
 .new-sim-btn {

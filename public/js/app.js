@@ -1363,6 +1363,17 @@ const setStopButtonVisible = (visible) => {
   stopSimBtn.disabled = !visible;
 };
 
+const updateNewSimButtonVisibility = () => {
+  if (!newSimBtn) return;
+  const hasSimInView = Boolean(
+    isSummarizing ||
+    fetchLocked ||
+    currentRunHistoryId ||
+    document.getElementById("active-feed-card")
+  );
+  newSimBtn.hidden = !hasSimInView;
+};
+
 const getUserHistoryStorageKey = () => {
   try {
     const raw = localStorage.getItem("agenticCouncilUser");
@@ -1546,6 +1557,7 @@ const renderHistoryFeed = (items) => {
     container.appendChild(card);
   });
   updateFeedEmptyState();
+  updateNewSimButtonVisibility();
 };
 
 const loadUserHistory = async () => {
@@ -1634,6 +1646,7 @@ const showSummarizingState = (policyText, runId = null) => {
   card.id = "active-feed-card";
   activeFeedCard = card;
   updateFeedEmptyState();
+  updateNewSimButtonVisibility();
 };
 
 const setActiveFeed = (story) => {
@@ -1689,6 +1702,7 @@ const setActiveFeed = (story) => {
   card.id = "active-feed-card";
   activeFeedCard = card;
   updateFeedEmptyState();
+  updateNewSimButtonVisibility();
 
   card.style.cursor = "default";
 
@@ -3995,6 +4009,7 @@ const startNewSimulation = async () => {
     resizeTopicInput();
     topicInput.focus();
   }
+  updateNewSimButtonVisibility();
 };
 
 stopSimBtn?.addEventListener("click", () => {
@@ -4011,6 +4026,7 @@ initTheme();
 initProviderConfig();
 initUserProfileMenu();
 loadUserHistory();
+updateNewSimButtonVisibility();
 
 connectLiveStream();
 
