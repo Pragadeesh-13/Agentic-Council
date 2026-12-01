@@ -141,19 +141,21 @@ async def stream_events(request: Request):
     session.sse_manager.add_client(q)
 
     # Initial connection status frame
-    p_prov = sess_cfg["provider"]
-    p_mod = sess_cfg["model"]
-    init_status = (
-        f"event: status\ndata: "
-        f'{{"message": "Connected to council stream.", "provider": "{p_prov}", "model": "{p_mod}", "connection": "connected"}}\n\n'
-    )
-    await q.put(init_status)
+    import json
+    init_payload = {
+        "message": "Connected to council stream.",
+        "provider": sess_cfg["provider"],
+        "model": sess_cfg["model"],
+        "connection": "connected",
+    }
+    await q.put(f"event: status\ndata: {json.dumps(init_payload)}\n\n")
 
     latest = session.orchestrator.get_latest_story()
     if latest:
-        await q.put(f"event: topic\ndata: {{\"title\": \"{latest.get('title') or ''}\"}}\n\n")
-        import json
-        await q.put(f"event: feed\ndata: {json.dumps(latest)}\n\n")
+        await q.put(f"event: topic\ndata: {json.dumps({'title': latest.get('title') or ''})}\n\n")
+        feed_payload = dict(latest)
+        feed_payload["running"] = session.orchestrator.is_council_running()
+        await q.put(f"event: feed\ndata: {json.dumps(feed_payload)}\n\n")
 
     async def event_generator():
         try:
@@ -261,7 +263,7 @@ async def stop_simulation(request: Request):
 @app.get("/api/trigger")
 async def manual_trigger(request: Request, title: str = "Manual council trigger"):
     session = get_active_session(request)
-    if session.orchestrator.is_council_running():
+    if _is_session_busy(session):
         return JSONResponse(status_code=409, content={"ok": False, "running": True, "error": "A council run is already in progress."})
 
     sess_cfg = await resolve_session_config(request)
@@ -272,6 +274,7 @@ async def manual_trigger(request: Request, title: str = "Manual council trigger"
         "publishedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "description": "Manual trigger from query parameter.",
     }
+    session.orchestrator.reset_cancel()
     session.orchestrator.set_story(story)
     session.sse_manager.broadcast("topic", {"title": story["title"]})
     session.sse_manager.broadcast("feed", story)
@@ -297,22 +300,31 @@ async def begin_round(request: Request):
     return {"ok": True, "round": result.get("round")}
 
 
+def _is_session_busy(sess) -> bool:
+    if not sess:
+        return False
+    had_task = bool(getattr(sess, "current_task", None) and not sess.current_task.done())
+    return bool(sess.orchestrator.is_council_running() or had_task)
+
+
 @app.post("/api/next")
 @app.post("/api/run")
 async def next_policy(request: Request, query: str = ""):
     session = get_active_session(request)
     sess_cfg = await resolve_session_config(request)
 
-    active_sess = session if session.orchestrator.is_council_running() else (session_registry.default_session if session_registry.default_session.orchestrator.is_council_running() else None)
+    active_sess = session if _is_session_busy(session) else (session_registry.default_session if _is_session_busy(session_registry.default_session) else None)
     if active_sess:
         # If the previous council was waiting at a barrier for user input, cancel active task, reset and allow the new simulation to proceed
         if active_sess.orchestrator.barrier and active_sess.orchestrator.barrier.round_begin_waiters:
+            active_sess.orchestrator.cancel()
             if hasattr(active_sess, "current_task") and active_sess.current_task and not active_sess.current_task.done():
                 active_sess.current_task.cancel()
                 try:
-                    await active_sess.current_task
-                except (asyncio.CancelledError, Exception):
+                    await asyncio.wait_for(active_sess.current_task, timeout=2.0)
+                except (asyncio.CancelledError, asyncio.TimeoutError, Exception):
                     pass
+                active_sess.current_task = None
             active_sess.orchestrator.barrier.reset()
             active_sess.orchestrator.state.release()
             await asyncio.sleep(0.05)
@@ -381,10 +393,14 @@ async def next_policy(request: Request, query: str = ""):
         "status": "running",
     })
 
+    session.orchestrator.reset_cancel()
+
     async def _run_flow():
         try:
             session.sse_manager.broadcast("policy_summarizing", {"id": run_id, "query": policy_query, "policy": policy_query})
             story = await session.orchestrator.summarise_policy(policy_query, driver=run_driver)
+            if session.orchestrator.is_cancelled:
+                raise asyncio.CancelledError()
             if story:
                 story["id"] = run_id
                 session.state.update_history_entry(
@@ -399,6 +415,9 @@ async def next_policy(request: Request, query: str = ""):
         except asyncio.CancelledError:
             session.state.update_history_entry(run_id, status="stopped")
         except Exception as exc:
+            if session.orchestrator.is_cancelled:
+                session.state.update_history_entry(run_id, status="stopped")
+                return
             if session.orchestrator.barrier:
                 session.orchestrator.barrier.reset()
             session.orchestrator.state.release()

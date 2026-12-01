@@ -684,8 +684,13 @@ const updateCouncilEmptyState = () => {
   if (!councilOrchestratorCardEl) {
     return;
   }
-  const hasRounds = councilRoundContainers.size > 0;
-  councilOrchestratorCardEl.style.display = hasRounds || fetchLocked ? "none" : "grid";
+  const hasActiveCouncilRound =
+    activeSystemRound !== null && councilRoundContainers.has(activeSystemRound);
+  const hasAnyRounds = councilRoundContainers.size > 0;
+  const shouldShowForMissingRound =
+    hasAnyRounds && activeSystemRound !== null && !hasActiveCouncilRound;
+  councilOrchestratorCardEl.style.display =
+    shouldShowForMissingRound || (!hasAnyRounds && !fetchLocked) ? "grid" : "none";
 };
 
 const setDebateLocked = (locked) => {
@@ -823,16 +828,17 @@ const setActiveSystemRound = (roundId) => {
   syncGoToCurrentRoundControl();
 
   const roundLabel = (roundId !== null && roundTabLabels.get(roundId)) || "";
-  const isVerdict = String(roundLabel).trim().toLowerCase() === "verdict";
+  const isVerdict = roundId === 4 || String(roundLabel).trim().toLowerCase().includes("verdict");
 
   if (isVerdict && councilOrchestratorCardEl) {
-    let messageCount = 0;
-    councilRoundContainers.forEach((entry) => {
-      messageCount += (entry.llm?.children?.length || 0) + (entry.others?.children?.length || 0);
-    });
+    const verdictRoundContainer = councilRoundContainers.get(roundId);
+    const hasVerdictMessages = Boolean(
+      verdictRoundContainer &&
+        ((verdictRoundContainer.llm?.children?.length || 0) +
+          (verdictRoundContainer.others?.children?.length || 0)) > 0
+    );
 
-    const orchestratorVisible = messageCount === 0 && !fetchLocked;
-    if (orchestratorVisible) {
+    if (!hasVerdictMessages) {
       const speechList = councilOrchestratorCardEl.querySelector(".agent-speech-list");
       if (speechList) {
         let entry = speechList.querySelector(".agent-speech");
@@ -842,24 +848,25 @@ const setActiveSystemRound = (roundId) => {
           speechList.appendChild(entry);
         }
         entry.classList.remove("loading");
-        entry.textContent = "The simulation is finished";
+        entry.textContent = fetchLocked ? "Preparing final verdict..." : "The simulation is finished.";
         councilOrchestratorCardEl.classList.remove("waiting");
         councilOrchestratorCardEl.classList.remove("muted");
-        updateCouncilEmptyState();
       }
-      return;
     }
-  }
-
-  if (!isVerdict && councilOrchestratorCardEl) {
+  } else if (!isVerdict && councilOrchestratorCardEl) {
     const speechList = councilOrchestratorCardEl.querySelector(".agent-speech-list");
     const entry = speechList?.querySelector(".agent-speech");
-    if (entry && entry.textContent === "The simulation is finished") {
+    if (
+      entry &&
+      (entry.textContent === "The simulation is finished." ||
+        entry.textContent === "The simulation is finished" ||
+        entry.textContent === "Preparing final verdict...")
+    ) {
       entry.textContent = "Waiting for instructions from moderator.";
       entry.classList.remove("loading");
-      updateCouncilEmptyState();
     }
   }
+  updateCouncilEmptyState();
 };
 
 const updateRoundTabMarkers = () => {
@@ -1090,12 +1097,19 @@ const setRoundBeginControl = (roundId, options = {}) => {
       fetchNextBtn.disabled = true;
     }
     try {
-      await fetch(`/api/round/begin`, {
+      const res = await fetch(`/api/round/begin`, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({ round: roundId }),
       });
+      if (!res.ok) {
+        throw new Error(`Failed to begin round ${roundId}`);
+      }
     } catch (e) {
+      if (!simulationStoppedByUser) {
+        setRoundBeginControl(roundId);
+        showTopWarning(`Could not start round ${roundId}. Please try again.`);
+      }
     }
   });
 
@@ -1333,10 +1347,10 @@ const addFeedCard = (story, isActive) => {
 
   card.innerHTML = `
     <div class="feed-card__header">
-      <span class="${badgeClass}">${badgeLabel}</span>
+      <span class="${badgeClass}">${escapeHtml(badgeLabel)}</span>
     </div>
-    <h3>${getStorySummary(story)}</h3>
-    <p>${formatMeta(story.source, story.publishedAt)}</p>
+    <h3>${escapeHtml(getStorySummary(story))}</h3>
+    <p>${escapeHtml(formatMeta(story.source, story.publishedAt))}</p>
   `;
 
   const container = getFeedContainer();
@@ -1351,8 +1365,8 @@ const createActiveFeedCard = (story) => {
   card.id = "active-feed-card";
   card.innerHTML = `
     <div class="feed-card__header"></div>
-    <h3>${getStorySummary(story)}</h3>
-    <p>${formatMeta(story.source, story.publishedAt)}</p>
+    <h3>${escapeHtml(getStorySummary(story))}</h3>
+    <p>${escapeHtml(formatMeta(story.source, story.publishedAt))}</p>
   `;
   return card;
 };
@@ -1384,11 +1398,24 @@ const setPolicyInputLocked = (locked) => {
   }
 };
 
+const activeStreamStoppers = new Set();
+
 const clearSimulationProcessingUI = () => {
+  clearTimeout(executionSnapshotSaveTimer);
+  executionSnapshotSaveTimer = null;
   analysisTimers.forEach((timerId) => clearTimeout(timerId));
   analysisTimers.clear();
+  pendingRoundTabTimers.forEach((timerId) => clearTimeout(timerId));
+  pendingRoundTabTimers.clear();
+  analysisStartDeferred.clear();
   pendingCouncilCardTimers.forEach((timerId) => clearTimeout(timerId));
   pendingCouncilCardTimers = [];
+  activeStreamStoppers.forEach((stopFn) => {
+    try {
+      stopFn();
+    } catch (_) {}
+  });
+  activeStreamStoppers.clear();
   analysisPendingRounds.clear();
   systemRoundPending.clear();
   pendingRoundBeginControls.clear();
@@ -1725,9 +1752,12 @@ const createEmptyExecution = () => ({
 });
 
 let currentExecution = createEmptyExecution();
+let executionSnapshotSaveTimer = null;
 
 const saveExecutionSnapshot = (statusOverride = null) => {
   if (!currentRunHistoryId) return;
+  clearTimeout(executionSnapshotSaveTimer);
+  executionSnapshotSaveTimer = null;
   const items = loadLocalUserHistory();
   let target = items.find((i) => i && i.id === currentRunHistoryId);
   if (!target) {
@@ -1758,6 +1788,15 @@ const saveExecutionSnapshot = (statusOverride = null) => {
   saveFirestoreHistoryEntry(target);
 };
 
+const scheduleExecutionSnapshotSave = () => {
+  if (!currentRunHistoryId) return;
+  if (executionSnapshotSaveTimer) return;
+  executionSnapshotSaveTimer = setTimeout(() => {
+    executionSnapshotSaveTimer = null;
+    saveExecutionSnapshot();
+  }, 800);
+};
+
 const recordSystemNoteToExecution = (message, round = null, isRoundEnding = false) => {
   if (!message) return;
   currentExecution.systemNotes.push({
@@ -1771,6 +1810,7 @@ const recordSystemNoteToExecution = (message, round = null, isRoundEnding = fals
       currentExecution.roundsCompleted.push(r);
     }
   }
+  scheduleExecutionSnapshotSave();
 };
 
 const recordAgentMessageToExecution = (payload) => {
@@ -1796,14 +1836,32 @@ const recordAgentMessageToExecution = (payload) => {
   } else {
     currentExecution.agentMessages.push(entry);
   }
+  scheduleExecutionSnapshotSave();
 };
 
 const upsertLocalHistoryEntry = (entry) => {
   if (!entry || !entry.id) return;
-  const current = loadLocalUserHistory().filter((item) => item && item.id !== entry.id);
-  current.unshift(entry);
+  const all = loadLocalUserHistory();
+  const existing = all.find((item) => item && item.id === entry.id) || null;
+  const merged = existing
+    ? {
+        ...existing,
+        ...entry,
+        execution: entry.execution || existing.execution || null,
+        roundsCompleted:
+          Array.isArray(entry.roundsCompleted) && entry.roundsCompleted.length
+            ? entry.roundsCompleted
+            : existing.roundsCompleted || [],
+        status:
+          existing.status === "completed" || existing.status === "stopped"
+            ? existing.status
+            : entry.status || existing.status,
+      }
+    : entry;
+  const current = all.filter((item) => item && item.id !== entry.id);
+  current.unshift(merged);
   saveLocalUserHistory(current);
-  saveFirestoreHistoryEntry(entry);
+  saveFirestoreHistoryEntry(merged);
 };
 
 const restoreHistoryExecution = (item) => {
@@ -1868,6 +1926,9 @@ const restoreHistoryExecution = (item) => {
     roundContainers.forEach((payload) => {
       payload?.tab?.classList.remove("pending");
     });
+    if (roundContainers.has(4)) {
+      roundTabLabels.set(4, item.status === "stopped" ? "Preparing Verdict..." : "Verdict");
+    }
     const completedSet = new Set(
       (currentExecution.roundsCompleted || []).map((r) => normalizeRoundId(r)).filter((r) => r !== null)
     );
@@ -2044,6 +2105,11 @@ const loadUserHistory = async () => {
 let isSummarizing = false;
 let currentRunHistoryId = null;
 let simulationStoppedByUser = false;
+let runSessionEpoch = 0;
+let stoppedEpoch = null;
+let stopNoteShownEpoch = null;
+let serverHasApiKeyForProvider = null;
+let serverMaskedApiKey = "";
 
 const showSummarizingState = (policyText, runId = null) => {
   isSummarizing = true;
@@ -2144,10 +2210,13 @@ const setActiveFeed = (story) => {
   card.classList.add("active");
   card.id = "active-feed-card";
   activeFeedCard = card;
+  const isActiveRun = Boolean(fetchLocked || isSummarizing || story?.running);
   if (fetchNextBtn) {
     fetchNextBtn.classList.remove("is-loading");
-    fetchNextBtn.disabled = true;
-    startDebateRunningIndicator();
+    if (isActiveRun) {
+      fetchNextBtn.disabled = true;
+      startDebateRunningIndicator();
+    }
   }
   updateFeedEmptyState();
   updateNewSimButtonVisibility();
@@ -2271,15 +2340,15 @@ function createAgentCard(agent) {
     card.classList.add("council");
   }
   const avatarClass = agent?.muted ? "agent-avatar ghost" : "agent-avatar";
-  const role = agent?.state ? `<span>${agent.state}</span>` : "";
+  const role = agent?.state ? `<span>${escapeHtml(agent.state)}</span>` : "";
   const messageText = agent?.message ?? "Awaiting signal.";
   const hasMessage = Boolean(String(messageText).trim());
   card.innerHTML = `
     <div class="${avatarClass}"></div>
     <div>
-      <div class="agent-name">${agentDisplayName} ${role}</div>
+      <div class="agent-name">${escapeHtml(agentDisplayName)} ${role}</div>
       <div class="agent-speech-list">
-        ${hasMessage ? `<div class="agent-speech">${messageText}</div>` : ""}
+        ${hasMessage ? `<div class="agent-speech">${escapeHtml(messageText)}</div>` : ""}
       </div>
     </div>
   `;
@@ -2373,6 +2442,7 @@ const resetCouncil = (agents = []) => {
   currentSystemRound = null;
   roundContainers.clear();
   councilRoundContainers.clear();
+  completedCouncilRounds.clear();
   roundTabLabels.clear();
   ensureSystemNotesContainer();
   ensureAgentsContainer();
@@ -2685,7 +2755,7 @@ const upsertAgentStreamMessage = (payload) => {
   }
 
   if (nameEl && payload.state) {
-    nameEl.innerHTML = `${name} <span>${payload.state}</span>`;
+    nameEl.innerHTML = `${escapeHtml(name)} <span>${escapeHtml(payload.state)}</span>`;
   }
   if (payload.state) {
     card.classList.add("state-agent");
@@ -2797,7 +2867,7 @@ const upsertAgentMessage = (payload) => {
   }
 
   if (nameEl && payload.state) {
-    nameEl.innerHTML = `${name} <span>${payload.state}</span>`;
+    nameEl.innerHTML = `${escapeHtml(name)} <span>${escapeHtml(payload.state)}</span>`;
   }
   if (payload.state) {
     card.classList.add("state-agent");
@@ -2917,6 +2987,18 @@ const streamCardMessage = (card, message, options = {}) =>
     let finished = false;
     let timer = null;
 
+    const cancelStream = () => {
+      if (finished) return;
+      finished = true;
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      activeStreamStoppers.delete(cancelStream);
+      resolve(card);
+    };
+    activeStreamStoppers.add(cancelStream);
+
     const finishStream = () => {
       if (finished) {
         return;
@@ -2924,7 +3006,9 @@ const streamCardMessage = (card, message, options = {}) =>
       finished = true;
       if (timer) {
         clearInterval(timer);
+        timer = null;
       }
+      activeStreamStoppers.delete(cancelStream);
       const entries = speechList.querySelectorAll(".agent-speech");
       lines.forEach((l, idx) => {
         const ent = entries[idx];
@@ -3165,11 +3249,14 @@ const connectLiveStream = () => {
   const streamUrl = token ? `/api/stream?token=${encodeURIComponent(token)}` : "/api/stream";
   const stream = new EventSource(streamUrl);
   stream.addEventListener("open", () => {
-    setTopic("Connected. Awaiting update");
+    if (!currentRunHistoryId && !fetchLocked && !isSummarizing) {
+      setTopic("Connected. Awaiting update");
+    }
     setStatusText(statusConnection, "connected");
   });
 
   stream.addEventListener("topic", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     setTopic(data.title || "Update");
   });
@@ -3296,6 +3383,7 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("panel_selected", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
 
     if (data.benched) {
@@ -3333,6 +3421,7 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("round_summary", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     clearActiveState();
     const roundId = normalizeRoundId(data.round);
@@ -3395,6 +3484,7 @@ const connectLiveStream = () => {
   });
 
   stream.addEventListener("council_end", (event) => {
+    if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     const resultRoundId = normalizeRoundId(data.round) ?? 4;
     for (let r = 0; r <= resultRoundId; r++) {
@@ -3464,6 +3554,7 @@ const connectLiveStream = () => {
     stopDebateRunningIndicator();
     setDebateLocked(false);
     setStopButtonVisible(false);
+    setCouncilTabGlow(false);
     setPolicyInputLocked(true);
     saveExecutionSnapshot("completed");
     if (fetchNextBtn) {
@@ -3480,35 +3571,23 @@ const connectLiveStream = () => {
       const data = JSON.parse(event.data || "{}");
       if (data.message) msg = data.message;
     } catch (_) {}
-    isSummarizing = false;
-    fetchLocked = false;
-    stopDebateRunningIndicator();
-    setDebateLocked(false);
-    setStopButtonVisible(false);
-    clearSimulationProcessingUI();
-    setPolicyInputLocked(true);
-    if (fetchNextBtn) {
-      fetchNextBtn.disabled = true;
-      fetchNextBtn.classList.remove("is-loading");
-      fetchNextBtn.textContent = "Simulation Stopped";
+    const wasAlreadyStoppedForThisEpoch =
+      simulationStoppedByUser && stoppedEpoch === runSessionEpoch;
+    const userStartedNewRunSinceStop =
+      stoppedEpoch !== null &&
+      stoppedEpoch !== runSessionEpoch &&
+      !fetchLocked &&
+      !isSummarizing;
+    if (userStartedNewRunSinceStop) {
+      return;
     }
-    const card = document.getElementById("active-feed-card");
-    if (card) {
-      card.classList.remove("processing");
-      const headerContainer = card.querySelector(".feed-card__header");
-      if (headerContainer) {
-        headerContainer.innerHTML = '<span class="badge muted">Stopped</span>';
-      }
-      attachDeleteButtonToCard(card, card.dataset.historyId || currentRunHistoryId);
-      const h3 = card.querySelector("h3");
-      if (h3 && h3.classList.contains("summarizing-pulse")) {
-        h3.classList.remove("summarizing-pulse");
-        h3.textContent = card.dataset.rawQuery || "Stopped simulation";
-      }
+    if (!wasAlreadyStoppedForThisEpoch) {
+      applyStoppedSimulationUI();
     }
-    saveExecutionSnapshot("stopped");
-    updateNewSimButtonVisibility();
-    safeAddNote(msg);
+    if (stopNoteShownEpoch !== runSessionEpoch) {
+      stopNoteShownEpoch = runSessionEpoch;
+      safeAddNote(msg);
+    }
   });
 
   stream.addEventListener("council_error", (event) => {
@@ -3522,6 +3601,7 @@ const connectLiveStream = () => {
     stopDebateRunningIndicator();
     setDebateLocked(false);
     setStopButtonVisible(false);
+    setCouncilTabGlow(false);
     clearSimulationProcessingUI();
     setPolicyInputLocked(false);
     if (fetchNextBtn) {
@@ -3668,12 +3748,16 @@ if (fetchNextBtn) {
     const apiKey = apiKeyInput?.value?.trim() || "";
     const baseUrlInput = document.getElementById("base-url-input");
     const baseUrl = baseUrlInput?.value?.trim() || "";
+    const hasSavedKey = serverHasApiKeyForProvider === provider;
 
-    if (requiresKey && !apiKey) {
+    if (requiresKey && !apiKey && !hasSavedKey) {
       triggerInputError(apiKeyInput, "API key has not been entered.");
       return;
     }
 
+    runSessionEpoch += 1;
+    stoppedEpoch = null;
+    stopNoteShownEpoch = null;
     simulationStoppedByUser = false;
     fetchLocked = true;
     setDebateLocked(true);
@@ -3692,16 +3776,19 @@ if (fetchNextBtn) {
     stateImpact.clear();
 
     try {
+      const nextPayload = {
+        query,
+        provider,
+        model,
+        baseUrl,
+      };
+      if (apiKey || !hasSavedKey) {
+        nextPayload.apiKey = apiKey;
+      }
       const response = await fetch("/api/next", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...authHeaders() },
-        body: JSON.stringify({
-          query,
-          provider,
-          model,
-          apiKey,
-          baseUrl,
-        }),
+        body: JSON.stringify(nextPayload),
       });
 
       const resData = await response.json();
@@ -4089,16 +4176,19 @@ const initProviderConfig = () => {
       const model = getActiveModel();
       const apiKey = apiKeyInput?.value?.trim() || "";
       const baseUrl = provider === "lmstudio" ? (baseUrlInput?.value?.trim() || "") : "";
+      const configBody = {
+        provider,
+        model,
+        baseUrl,
+      };
+      if (apiKey || serverHasApiKeyForProvider !== provider) {
+        configBody.apiKey = apiKey;
+      }
       try {
         const res = await fetch("/api/config", {
           method: "POST",
           headers: { "Content-Type": "application/json", ...authHeaders() },
-          body: JSON.stringify({
-            provider,
-            model,
-            apiKey,
-            baseUrl,
-          }),
+          body: JSON.stringify(configBody),
         });
         if (!res.ok) {
           const body = await res.json().catch(() => ({}));
@@ -4183,7 +4273,12 @@ const initProviderConfig = () => {
     const config = PROVIDERS[providerKey];
     if (providerBadge) providerBadge.textContent = config.badge;
     if (apiKeyHint) apiKeyHint.textContent = config.keyHint;
-    if (apiKeyInput) apiKeyInput.placeholder = config.keyPlaceholder;
+    if (apiKeyInput) {
+      apiKeyInput.placeholder =
+        serverHasApiKeyForProvider === providerKey && serverMaskedApiKey
+          ? `Saved (${serverMaskedApiKey})`
+          : config.keyPlaceholder;
+    }
 
     const isLmStudio = providerKey === "lmstudio";
     if (baseUrlField) {
@@ -4229,6 +4324,10 @@ const initProviderConfig = () => {
   providerSelect.addEventListener("change", () => {
     clearInputError(providerSelect);
     dismissTopWarning();
+    if (providerSelect.value !== serverHasApiKeyForProvider) {
+      serverHasApiKeyForProvider = null;
+      serverMaskedApiKey = "";
+    }
     applyProvider(providerSelect.value, false);
     if (providerSelect.value) {
       saveConfigLocally();
@@ -4352,6 +4451,13 @@ const initProviderConfig = () => {
     })
     .then((cfg) => {
       if (!cfg) return;
+      if (cfg.hasApiKey && cfg.provider) {
+        serverHasApiKeyForProvider = cfg.provider;
+        serverMaskedApiKey = cfg.maskedKey || "";
+      } else {
+        serverHasApiKeyForProvider = null;
+        serverMaskedApiKey = "";
+      }
       if (cfg.provider) {
         providerSelect.value = cfg.provider;
         applyProvider(cfg.provider, true, cfg.model);
@@ -4573,6 +4679,7 @@ const initTheme = () => {
 
 const applyStoppedSimulationUI = () => {
   simulationStoppedByUser = true;
+  stoppedEpoch = runSessionEpoch;
   isSummarizing = false;
   fetchLocked = false;
   stopDebateRunningIndicator();
@@ -4616,6 +4723,10 @@ const stopCurrentSimulation = async () => {
     console.warn("[Stop] Failed to stop simulation:", err?.message || err);
   } finally {
     applyStoppedSimulationUI();
+    if (stopNoteShownEpoch !== runSessionEpoch) {
+      stopNoteShownEpoch = runSessionEpoch;
+      safeAddNote("Simulation stopped by user.");
+    }
   }
 };
 
@@ -4623,7 +4734,11 @@ const startNewSimulation = async () => {
   if (fetchLocked || isSummarizing || (stopSimBtn && !stopSimBtn.hidden)) {
     await stopCurrentSimulation();
   }
+  runSessionEpoch += 1;
+  stoppedEpoch = null;
+  stopNoteShownEpoch = null;
   simulationStoppedByUser = false;
+  currentExecution = createEmptyExecution();
   setCouncilTabGlow(false);
   demoteActiveFeedCard();
   activeFeedCard = null;

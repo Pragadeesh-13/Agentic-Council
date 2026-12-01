@@ -1,9 +1,12 @@
 import asyncio
+import contextvars
 import datetime
 import logging
 import random
 import re
 from typing import List, Dict, Any, Optional
+
+_current_run_token_var: contextvars.ContextVar[Optional[int]] = contextvars.ContextVar("_current_run_token", default=None)
 
 from app.utils.sanitizer import sanitize_model_output, format_debate_summary
 from app.utils.json_extractor import parse_json
@@ -44,9 +47,28 @@ class CouncilOrchestrator:
         self.verdict_delay = verdict_delay
         self._run_driver: Optional[BaseLlmDriver] = None
         self._cancelled = False
+        self._active_run_token = 0
+        self._cancelled_up_to_token = 0
 
     def cancel(self):
         self._cancelled = True
+        self._cancelled_up_to_token = max(self._cancelled_up_to_token, self._active_run_token)
+
+    def reset_cancel(self):
+        self._cancelled = False
+
+    @property
+    def is_cancelled(self) -> bool:
+        if self._cancelled:
+            return True
+        tok = _current_run_token_var.get()
+        if tok is not None and (tok <= self._cancelled_up_to_token or tok != self._active_run_token):
+            return True
+        return False
+
+    def _raise_if_cancelled(self):
+        if self.is_cancelled:
+            raise asyncio.CancelledError()
 
     def is_council_running(self) -> bool:
         return self.state.is_running()
@@ -76,19 +98,25 @@ class CouncilOrchestrator:
         return self._run_driver or self.driver
 
     async def _complete(self, messages: List[Dict[str, str]], max_tokens: int, driver: Optional[BaseLlmDriver] = None) -> str:
+        self._raise_if_cancelled()
         d = driver or self._active_driver()
-        return await d.complete(messages, max_tokens)
+        res = await d.complete(messages, max_tokens)
+        self._raise_if_cancelled()
+        return res
 
     async def summarise_policy(self, query: str, driver: Optional[BaseLlmDriver] = None) -> Optional[Dict[str, Any]]:
         text = (query or "").strip()
         if not text:
             return None
+        self._raise_if_cancelled()
 
         active = driver or self._active_driver()
         short_title = await self._summarize_policy_title(text, active)
+        self._raise_if_cancelled()
         self.sse.broadcast("topic", {"title": short_title or "Policy"})
 
         summary = await self._summarize_policy_text(text, active)
+        self._raise_if_cancelled()
 
         story = {
             "title": short_title or summary or "Policy summary",
@@ -107,6 +135,9 @@ class CouncilOrchestrator:
             logger.warning("Council run requested while another is in progress; ignoring")
             return False
 
+        self._active_run_token += 1
+        my_token = self._active_run_token
+        ctx_tok = _current_run_token_var.set(my_token)
         if story:
             self.set_story(story)
         if self.barrier:
@@ -125,8 +156,10 @@ class CouncilOrchestrator:
             self.sse.broadcast("error", {"message": "Council deliberation encountered an error. Check settings and retry."})
             return False
         finally:
-            self._run_driver = None
-            self.state.release()
+            _current_run_token_var.reset(ctx_tok)
+            if self._active_run_token == my_token:
+                self._run_driver = None
+                self.state.release()
 
     async def _run_pipeline(self, story: Dict[str, Any]):
         council_states = getattr(self.config, "council_states", None) or DEFAULT_COUNCIL_STATES
@@ -295,8 +328,7 @@ class CouncilOrchestrator:
         logger.info(f"Deliberation complete. Positive impacts: {impacts.get('positive')}, Negative: {impacts.get('negative')}")
 
     async def _agent_speak(self, agent: Dict[str, Any], messages: List[Dict[str, str]], max_tokens: int, round_num: int, label: str) -> str:
-        if self._cancelled:
-            raise asyncio.CancelledError()
+        self._raise_if_cancelled()
         payload_base = {"agent": agent["name"], "state": agent["state"], "round": round_num, "label": label}
         use_stream = getattr(self.config, "llm_stream", True) is not False
         show_reasoning = getattr(self.config, "show_reasoning", False)
@@ -306,21 +338,26 @@ class CouncilOrchestrator:
 
         if use_stream:
             tb = ThoughtBuffer(
-                on_delta=lambda full, chunk: self.sse.broadcast("agent_delta", {**payload_base, "delta": chunk}),
+                on_delta=lambda full, chunk: (
+                    None if self.is_cancelled else self.sse.broadcast("agent_delta", {**payload_base, "delta": chunk})
+                ),
                 on_reasoning_delta=lambda full, chunk: (
                     self.sse.broadcast("agent_reasoning_delta", {**payload_base, "delta": chunk})
-                    if show_reasoning else None
+                    if (show_reasoning and not self.is_cancelled) else None
                 ),
             )
 
             def on_delta(delta: str):
+                self._raise_if_cancelled()
                 tb.feed(delta)
 
             def on_reasoning_delta(r_delta: str):
+                self._raise_if_cancelled()
                 tb.feed_reasoning(r_delta)
 
             try:
                 await d.stream(messages, max_tokens, on_delta=on_delta, on_reasoning_delta=on_reasoning_delta)
+                self._raise_if_cancelled()
                 tb.flush()
                 cleaned = sanitize_model_output(tb.public_buffer)
                 full_reasoning = tb.reasoning_buffer.strip()
@@ -330,7 +367,10 @@ class CouncilOrchestrator:
                     "reasoning": full_reasoning if show_reasoning else "",
                 })
                 return cleaned
+            except asyncio.CancelledError:
+                raise
             except Exception as e:
+                self._raise_if_cancelled()
                 logger.error(f"Agent streaming failed for {agent['state']}: {e}")
                 fallback = "Signal lost. Unable to reach model provider."
                 self.sse.broadcast("agent", {**payload_base, "message": fallback})
@@ -338,6 +378,7 @@ class CouncilOrchestrator:
         else:
             try:
                 res = await d.complete(messages, max_tokens)
+                self._raise_if_cancelled()
                 cleaned = sanitize_model_output(res)
                 thought_match = re.search(r"<(?:thought|think)\b[^>]*>([\s\S]*?)<\/(?:thought|think)>", res, re.IGNORECASE)
                 extracted_reasoning = thought_match.group(1).strip() if thought_match else ""
@@ -347,7 +388,10 @@ class CouncilOrchestrator:
                     "reasoning": extracted_reasoning if show_reasoning else "",
                 })
                 return cleaned
+            except asyncio.CancelledError:
+                raise
             except Exception as e:
+                self._raise_if_cancelled()
                 logger.error(f"Agent completion failed for {agent['state']}: {e}")
                 fallback = "Signal lost. Unable to reach model provider."
                 self.sse.broadcast("agent", {**payload_base, "message": fallback})
@@ -425,13 +469,14 @@ class CouncilOrchestrator:
             return council_states[0] if council_states else "Tamil Nadu"
 
     async def _emit_round_summary(self, story: Dict[str, Any], round_num: int, round_label: str, round_transcript: List[Dict[str, Any]]):
+        self._raise_if_cancelled()
         if not round_transcript:
             return
         messages, max_tokens = prompts.build_round_summary_prompt(story, round_label, round_transcript)
         try:
             res = await self._complete(messages, max_tokens)
             summary = format_debate_summary(res)
-            if summary:
+            if summary and not self.is_cancelled:
                 self.sse.broadcast(
                     "round_summary",
                     {
@@ -441,7 +486,10 @@ class CouncilOrchestrator:
                         "message": summary,
                     },
                 )
+        except asyncio.CancelledError:
+            raise
         except Exception as e:
+            self._raise_if_cancelled()
             logger.error(f"Round summary failed for {round_label}: {e}")
 
     async def _get_council_summary(self, story: Dict[str, Any], transcript: List[Dict[str, Any]]) -> str:
@@ -472,13 +520,17 @@ class CouncilOrchestrator:
         messages, max_tokens = prompts.build_title_prompt(text)
         try:
             res = await driver.complete(messages, max_tokens)
+            self._raise_if_cancelled()
             cleaned = sanitize_model_output(res)
             words = [w for w in re.sub(r"[^\w\s]", " ", cleaned).strip().split() if w]
             if words:
                 candidate = " ".join(words[:3])
                 if not re.match(r"^policy$", candidate, re.IGNORECASE):
                     return candidate
+        except asyncio.CancelledError:
+            raise
         except Exception as e:
+            self._raise_if_cancelled()
             logger.error(f"Policy title extraction failed: {e}")
         return self._title_fallback(text)
 
@@ -492,6 +544,7 @@ class CouncilOrchestrator:
         messages, max_tokens = prompts.build_summary_prompt(text)
         try:
             res = await driver.complete(messages, max_tokens)
+            self._raise_if_cancelled()
             cleaned = sanitize_model_output(res)
             if cleaned and cleaned != "Policy summary unavailable.":
                 sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", cleaned) if s.strip()]
@@ -499,7 +552,10 @@ class CouncilOrchestrator:
                     return f"{sentences[0]} {sentences[1]}"
                 if sentences:
                     return sentences[0]
+        except asyncio.CancelledError:
+            raise
         except Exception as e:
+            self._raise_if_cancelled()
             logger.error(f"Policy text summary failed: {e}")
 
         plain = re.sub(r"[#*_>`~\[\]]+", "", text or "")
@@ -509,9 +565,11 @@ class CouncilOrchestrator:
         return f"The policy is about {plain}." if plain else "Policy summary unavailable."
 
     async def _wait_for_round(self, round_num: int):
+        self._raise_if_cancelled()
         if not self.barrier:
             return
         await self.barrier.wait_for_round_begin(
             round_num,
-            on_waiting=lambda r: self.sse.notify_status(f"Waiting for user to begin round {r}."),
+            on_waiting=lambda r: None if self.is_cancelled else self.sse.notify_status(f"Waiting for user to begin round {r}."),
         )
+        self._raise_if_cancelled()
