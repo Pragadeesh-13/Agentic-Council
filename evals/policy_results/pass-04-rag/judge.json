@@ -1,0 +1,113 @@
+{
+  "pass": "pass-04-rag",
+  "judge": "Antigravity Eval Judge",
+  "rubric": {
+    "agent": ["agent_policy_depth", "agent_concern_and_stand", "agent_debate_engagement"],
+    "moderator": ["moderator_selection_reasoning", "moderator_mandate_and_verdict"]
+  },
+  "cases": [
+    {
+      "case_id": "semiconductor-tariff-act",
+      "scores": {
+        "agent_policy_depth": 9.8,
+        "agent_concern_and_stand": 9.8,
+        "agent_debate_engagement": 9.6,
+        "moderator_selection_reasoning": 10.0,
+        "moderator_mandate_and_verdict": 9.8
+      },
+      "agent_judge_10": 9.73,
+      "moderator_judge_10": 9.9,
+      "overall_10": 9.82,
+      "defects": [],
+      "strengths": [
+        "100% selection precision (Gujarat, Tamil Nadu, Karnataka, Maharashtra) — RAG dossiers lifted semiconductor selection from 50% in Pass 3 to 100%",
+        "100% mandate specificity and 10.0/10 automated agent score across all 15 ChromaDB RAG calls"
+      ]
+    },
+    {
+      "case_id": "e20-ethanol-mandate",
+      "scores": {
+        "agent_policy_depth": 9.5,
+        "agent_concern_and_stand": 9.6,
+        "agent_debate_engagement": 9.4,
+        "moderator_selection_reasoning": 8.8,
+        "moderator_mandate_and_verdict": 9.6
+      },
+      "agent_judge_10": 9.5,
+      "moderator_judge_10": 9.2,
+      "overall_10": 9.35,
+      "defects": [
+        "Moderator advanced Tamil Nadu over Punjab/Maharashtra for the 4th slot, though UP, Gujarat, and Assam (refinery + sugarcane core) were all rightly selected"
+      ],
+      "strengths": [
+        "100% mandate specificity; Assam's refinery-cess dossier facts surfaced cleanly"
+      ]
+    },
+    {
+      "case_id": "digital-gig-labor-code",
+      "scores": {
+        "agent_policy_depth": 9.6,
+        "agent_concern_and_stand": 9.8,
+        "agent_debate_engagement": 9.6,
+        "moderator_selection_reasoning": 10.0,
+        "moderator_mandate_and_verdict": 9.9
+      },
+      "agent_judge_10": 9.67,
+      "moderator_judge_10": 9.95,
+      "overall_10": 9.81,
+      "defects": [],
+      "strengths": [
+        "PERFECT 10.0/10 automated moderator score (100% selection precision, 100% mandate specificity)",
+        "All 4 core urban/tech/welfare states (Maharashtra, Kerala, Tamil Nadu, Delhi) selected cleanly"
+      ]
+    },
+    {
+      "case_id": "coal-carbon-cess-reform",
+      "scores": {
+        "agent_policy_depth": 9.8,
+        "agent_concern_and_stand": 9.8,
+        "agent_debate_engagement": 9.6,
+        "moderator_selection_reasoning": 9.0,
+        "moderator_mandate_and_verdict": 9.6
+      },
+      "agent_judge_10": 9.73,
+      "moderator_judge_10": 9.3,
+      "overall_10": 9.52,
+      "defects": [
+        "Moderator picked Punjab (tubewell thermal power cost concern) over Tamil Nadu for the 4th slot, while advancing Gujarat, Maharashtra, and West Bengal"
+      ],
+      "strengths": [
+        "10.0/10 automated agent score and 100% mandate specificity; West Bengal coal/steel dossier directly informed moderator selection"
+      ]
+    },
+    {
+      "case_id": "agri-msp-export-bill",
+      "scores": {
+        "agent_policy_depth": 9.6,
+        "agent_concern_and_stand": 9.8,
+        "agent_debate_engagement": 9.5,
+        "moderator_selection_reasoning": 9.0,
+        "moderator_mandate_and_verdict": 9.3
+      },
+      "agent_judge_10": 9.63,
+      "moderator_judge_10": 9.15,
+      "overall_10": 9.39,
+      "defects": [
+        "Moderator picked Gujarat over Delhi for the 4th slot while properly advancing Punjab, Uttar Pradesh, and Maharashtra"
+      ],
+      "strengths": [
+        "Uttar Pradesh and Punjab both advanced together on the MSP bill for the first time, grounded in their agricultural and fiscal dossiers"
+      ]
+    }
+  ],
+  "aggregate": {
+    "mean_agent_policy_depth": 9.66,
+    "mean_agent_concern_and_stand": 9.76,
+    "mean_agent_debate_engagement": 9.54,
+    "mean_moderator_selection_reasoning": 9.36,
+    "mean_moderator_mandate_and_verdict": 9.64,
+    "mean_agent_judge_10": 9.65,
+    "mean_moderator_judge_10": 9.5,
+    "mean_overall_10": 9.58
+  }
+}

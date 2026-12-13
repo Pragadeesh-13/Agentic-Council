@@ -49,5 +49,22 @@
     "judge_moderator_10": 9.23,
     "judge_overall_10": 9.45,
     "mean_latency_sec": 156.53
+  },
+  {
+    "pass": "pass-04-rag",
+    "notes": "Pass 4: ChromaDB RAG with 10 structured state Markdown dossiers (60 chunks, text-embedding-nomic-embed-text-v1.5), top-2 per delegate + top-5 for moderator",
+    "completion_rate": 1.0,
+    "mean_agent_score_10": 9.84,
+    "mean_moderator_score_10": 9.3,
+    "mean_overall_auto_10": 9.57,
+    "mean_policy_grounding": 0.96,
+    "mean_clear_stance": 1.0,
+    "mean_core_unassessed": 0.0,
+    "mean_selection_precision": 0.85,
+    "mean_mandate_specificity": 0.96,
+    "judge_agent_10": 9.65,
+    "judge_moderator_10": 9.5,
+    "judge_overall_10": 9.58,
+    "mean_latency_sec": 163.8
   }
 ]

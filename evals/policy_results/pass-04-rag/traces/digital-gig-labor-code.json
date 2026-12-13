@@ -1,0 +1,1407 @@
+{
+  "case": {
+    "id": "digital-gig-labor-code",
+    "title": "National Platform & Gig Worker Social Security Code",
+    "policy": "The Labour Ministry proposes a binding Gig Worker Social Security Code requiring all ride-hailing, quick-commerce delivery, and IT-enabled platform firms to contribute 4% of gross booking revenue into a portable federal healthcare and pension fund. The bill caps algorithmic work shifts at 10 hours per day, mandates quarterly wage-algorithm transparency audits, and bars unilateral account deactivation without a 7-day appeal window.",
+    "states": [
+      "Karnataka",
+      "Delhi",
+      "Maharashtra",
+      "Kerala",
+      "Tamil Nadu",
+      "Punjab",
+      "Assam",
+      "Gujarat"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Karnataka",
+      "Delhi",
+      "Maharashtra",
+      "Kerala",
+      "Tamil Nadu"
+    ],
+    "low_exposure": [
+      "Punjab",
+      "Assam"
+    ],
+    "policy_terms": [
+      "gig",
+      "platform",
+      "4%",
+      "booking",
+      "social security",
+      "healthcare",
+      "pension",
+      "algorithm",
+      "10 hour",
+      "shift",
+      "wage",
+      "audit",
+      "deactivation",
+      "7-day",
+      "delivery",
+      "ride-hailing",
+      "portable"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T15:42:44.358812+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 162.9,
+  "transcript": [
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Impact: MIXED\nEvidence: The 4% contribution of gross booking revenue poses a material direct cost to Karnataka's core tech and startup sector by taxing platform revenues. However, mandates like algorithmic transparency audits and the 7-day appeal window are necessary regulatory levers that stabilize labor relations crucial for sustained tech growth.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.589,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.5851,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact:MIXED\nEvidence:The mandatory 4% contribution of gross booking revenue directly imposes a new financial levy on the services sector's key platforms, impacting fiscal revenues. However, establishing a federal portable healthcare fund stabilizes the massive urban gig workforce, directly supporting Delhi’s core healthcare needs and maintaining urban service stability.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.5775,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.5772,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact:NEGATIVE\nEvidence:The mandatory 4% contribution of gross booking revenue constitutes an unfunded federal levy directly reducing the operational margins for platform firms crucial to Maharashtra's finance and logistics sectors. We strongly oppose this mandate without a proportional compensatory grant mechanism, as it imposes a significant fiscal burden on our state economy.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6058,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6032,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact: POSITIVE\nEvidence: The 4% contribution on gross booking revenue directly supports portable federal healthcare and pension funds, stabilizing funding for Kerala’s critical social safety nets. Furthermore, mandatory clauses like the 10-hour work cap and 7-day appeal window strongly reinforce labor protection, aligning with our core mandate as a Social Welfare Advocate.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6058,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.6041,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact:MIXED\nEvidence: The mandatory 4% contribution on gross booking revenue imposes a direct, unbudgeted operational cost on platform firms servicing TN's electronics and manufacturing supply chains. While worker protections are desirable, the levy must be implemented with State Autonomy to prevent immediate fiscal strain on industrial profitability.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6213,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.5575,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact:NEUTRAL\nEvidence:The policy regulates the gig economy through mandatory 4% contributions and work hour caps (10 hours/day), which do not directly tax or subsidize Punjab's core agricultural inputs or MSP procurement mechanisms. Our primary concern remains ensuring that federal focus on digital labor does not divert resources or attention away from stabilizing rural mandi economies and guaranteeing statutory MSP funding for our farmers.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.5877,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.5634,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: POSITIVE\nEvidence: The mandatory 4% contribution of gross booking revenue strengthens federal funding mechanisms vital for supporting Assam's logistics backbone and core industries. This national security measure formalizes labor in critical infrastructure support sectors, ensuring stable workforce participation necessary for sustained economic growth.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.5876,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.5867,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: MIXED\nEvidence: The mandated 4% contribution on gross booking revenue introduces a direct financial overhead cost that impacts platform operators within our service economy. However, this central initiative supports national social security goals and reinforces the Centre’s Model State framework, which Gujarat fully defends.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.5903,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.5644,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "The mandatory 4% contribution of gross booking revenue constitutes an unfunded federal levy that directly erodes operational margins vital to Maharashtra’s financial markets and logistics backbone, making us strongly oppose this mandate without a guaranteed compensatory grant mechanism. While we acknowledge the goal of labor stability, imposing such a direct fiscal burden—as Tamil Nadu has noted regarding its manufacturing supply chains—is unacceptable when it threatens our state's GDP contribution. We demand that any federal intervention must be matched by proportional central funding to protect Maharashtra’s core industrial and service sectors.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7003,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6876,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "The mandatory 10-hour work cap and algorithmic transparency audits are essential regulatory safeguards that uphold worker dignity, aligning perfectly with Kerala's commitment to robust labor protection over pure market profit. While we recognize Maharashtra’s concerns regarding unfunded levies, the establishment of a portable federal healthcare fund is crucial for stabilizing our high recurring social expenditure on public welfare. Therefore, while supporting the principle of mandatory contributions, this Code must be implemented only if it guarantees state-level fiscal equity and does not compromise worker rights in favor of corporate profit margins.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.7285,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6823,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "The mandatory 4% contribution of gross booking revenue imposes an immediate, unbudgeted operational cost that threatens the profitability and stability of Tamil Nadu's electronics manufacturing supply chains, echoing Maharashtra's legitimate concerns regarding unfunded levies. While we support labor protections like the 10-hour shift cap to ensure a stable workforce for our IT exports, this policy must be implemented through state-managed mechanisms rather than rigid central mandates. Therefore, while conceptually supportive of formalizing gig work, any implementation must grant Tamil Nadu absolute State Autonomy over regulatory timelines and fiscal integration to safeguard industrial growth.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7034,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.682,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "While Delhi supports establishing a federal portable healthcare fund through mandatory worker protections like the 10-hour shift cap, we cannot accept the binding 4% contribution of gross booking revenue as an unfunded levy that destabilizes our urban service sector's fiscal model. We must ensure this initiative is paired with compensatory grants to protect metropolitan infrastructure funding, aligning with Punjab’s concern regarding resource diversion away from core state needs. Therefore, Delhi conditionally supports the code only if the central government guarantees stable, non-encroaching transfers of funds that maintain our municipal capital budget for hospitals and public education.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6352,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.6335,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Tamil Nadu Council claimed that the mandatory 4% contribution imposes an \"unbudgeted operational cost that threatens... electronics manufacturing supply chains.\" Given Maharashtra's status as India’s largest state economy, anchored by automotive and electronics manufacturing in Pune-Chakan-Aurangabad, any levy must be offset by compensatory grants exceeding Rs 30,000 crore to maintain metropolitan urban infrastructure funding. We cannot allow such a direct fiscal burden on our core industrial backbone without proportional central funding that reflects Maharashtra’s massive GDP contribution.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7142,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6818,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Gujarat Council claims this central initiative supports national social security goals, but it fails to account for the operational fragility of our electronics manufacturing supply chains. This mandatory 4% contribution directly erodes the crucial margins needed to sustain high-value IT exports, which require state-managed industrial incentives and predictable regulatory timelines. We must insist that implementation grants Tamil Nadu absolute State Autonomy over these mandates to protect our core industrial profitability.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7193,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.6481,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Maharashtra Council stated: \"The mandatory 4% contribution of gross booking revenue constitutes an unfunded federal levy that directly erodes operational margins vital to Maharashtra’s financial markets and logistics backbone, making us strongly oppose this mandate without a guaranteed compensatory grant mechanism.\" While we acknowledge the strain on industrial margins, your focus overlooks Delhi's direct fiscal vulnerability; our municipal capital budget for metro transit and hospitals relies heavily on stable urban GST and stamp duties, which are immediately squeezed by any unfunded levy. Therefore, demanding proportional central funding is not merely about protecting industry but ensuring the continuous operation of essential metropolitan infrastructure that serves millions of citizens daily.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6739,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6488,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The proposed Gig Worker Social Security Code aims to stabilize labor through mandatory social security contributions and worker protections. While states like Kerala and Assam support the federal funding mechanism and labor safeguards, major economic hubs including Maharashtra, Tamil Nadu, and Delhi strongly oppose the binding 4% levy, arguing it constitutes an unfunded burden that threatens core industrial profitability and requires proportional compensatory grants to maintain state fiscal stability.",
+    "impacts": {
+      "positive": [
+        "Kerala",
+        "Assam"
+      ],
+      "negative": [
+        "Maharashtra",
+        "Tamil Nadu",
+        "Delhi"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "National Platform & Gig Worker Social Security Code",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "a94LESM2F4ueKLPKgQxSx084yqhc0Ph7",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Impact assessment of the Gig Worker Social Security Code focusing on: 1) Financial burden/contribution mechanism (4% gross booking revenue); 2) Work hour caps (10 hours/day); 3) Algorithmic transparency and audits; and 4) Worker protection mechanisms (7-day appeal window).\",\"states\":[\"Karnataka\",\"Delhi\",\"Maharashtra\",\"Kerala\",\"Tamil Nadu\",\"Punjab\",\"Assam\",\"Gujarat\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Karnataka",
+          "Delhi",
+          "Maharashtra",
+          "Kerala",
+          "Tamil Nadu",
+          "Punjab",
+          "Assam",
+          "Gujarat"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Impact assessment of the Gig Worker Social Security Code focusing on: 1) Financial burden/contribution mechanism (4% gross booking revenue); 2) Work hour caps (10 hours/day); 3) Algorithmic transparency and audits; and 4) Worker protection mechanisms (7-day appeal window).",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.5775,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.5772,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.589,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.5851,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6058,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.6041,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6058,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6032,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The 4% contribution on gross booking revenue directly supports portable federal healthcare and pension funds, stabilizing funding for Kerala’s critical social safety nets. Furthermore, mandatory clauses like the 10-hour work cap and 7-day appeal window strongly reinforce labor protection, aligning with our core mandate as a Social Welfare Advocate.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6213,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.5575,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:The mandatory 4% contribution of gross booking revenue directly imposes a new financial levy on the services sector's key platforms, impacting fiscal revenues. However, establishing a federal portable healthcare fund stabilizes the massive urban gig workforce, directly supporting Delhi’s core healthcare needs and maintaining urban service stability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.5877,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.5634,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEGATIVE\nEvidence:The mandatory 4% contribution of gross booking revenue constitutes an unfunded federal levy directly reducing the operational margins for platform firms crucial to Maharashtra's finance and logistics sectors. We strongly oppose this mandate without a proportional compensatory grant mechanism, as it imposes a significant fiscal burden on our state economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.5876,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.5867,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The 4% contribution of gross booking revenue poses a material direct cost to Karnataka's core tech and startup sector by taxing platform revenues. However, mandates like algorithmic transparency audits and the 7-day appeal window are necessary regulatory levers that stabilize labor relations crucial for sustained tech growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.5903,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.5644,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEUTRAL\nEvidence:The policy regulates the gig economy through mandatory 4% contributions and work hour caps (10 hours/day), which do not directly tax or subsidize Punjab's core agricultural inputs or MSP procurement mechanisms. Our primary concern remains ensuring that federal focus on digital labor does not divert resources or attention away from stabilizing rural mandi economies and guaranteeing statutory MSP funding for our farmers.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The mandatory 4% contribution of gross booking revenue strengthens federal funding mechanisms vital for supporting Assam's logistics backbone and core industries. This national security measure formalizes labor in critical infrastructure support sectors, ensuring stable workforce participation necessary for sustained economic growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The mandatory 4% contribution on gross booking revenue imposes a direct, unbudgeted operational cost on platform firms servicing TN's electronics and manufacturing supply chains. While worker protections are desirable, the levy must be implemented with State Autonomy to prevent immediate fiscal strain on industrial profitability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The mandated 4% contribution on gross booking revenue introduces a direct financial overhead cost that impacts platform operators within our service economy. However, this central initiative supports national social security goals and reinforces the Centre’s Model State framework, which Gujarat fully defends.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "a94LESM2F4ueKLPKgQxSx084yqhc0Ph7",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_rag_retrieval",
+      {
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "state": "Tamil Nadu",
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6194
+          },
+          {
+            "state": "Kerala",
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.6182
+          },
+          {
+            "state": "Kerala",
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6073
+          },
+          {
+            "state": "Maharashtra",
+            "section": "Economy & Key Industries",
+            "score": 0.6038
+          },
+          {
+            "state": "Maharashtra",
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6035
+          }
+        ]
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "NPBBgySAe0rYJErTDzgrkNmKghhSskhy",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"The core dispute centers on the financial feasibility of the 4% contribution of gross booking revenue versus the necessity of labor protections. Specifically, we must reconcile Maharashtra's resistance to unfunded levies with Kerala's advocacy for mandatory worker rights (10-hour shift cap and portable social security). We also need clarity from Tamil Nadu and Delhi on how these mandates impact their respective manufacturing/service supply chains and urban service stability.\",\"states\":[\"Maharashtra\",\"Kerala\",\"Tamil Nadu\",\"Delhi\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Maharashtra",
+          "Kerala",
+          "Tamil Nadu",
+          "Delhi"
+        ],
+        "benched": [
+          "Karnataka",
+          "Punjab",
+          "Assam",
+          "Gujarat"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Maharashtra",
+          "Kerala",
+          "Tamil Nadu",
+          "Delhi"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "The core dispute centers on the financial feasibility of the 4% contribution of gross booking revenue versus the necessity of labor protections. Specifically, we must reconcile Maharashtra's resistance to unfunded levies with Kerala's advocacy for mandatory worker rights (10-hour shift cap and portable social security). We also need clarity from Tamil Nadu and Delhi on how these mandates impact their respective manufacturing/service supply chains and urban service stability.",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.7285,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6823,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7034,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.682,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6352,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.6335,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7003,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6876,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory 10-hour work cap and algorithmic transparency audits are essential regulatory safeguards that uphold worker dignity, aligning perfectly with Kerala's commitment to robust labor protection over pure market profit. While we recognize Maharashtra’s concerns regarding unfunded levies, the establishment of a portable federal healthcare fund is crucial for stabilizing our high recurring social expenditure on public welfare. Therefore, while supporting the principle of mandatory contributions, this Code must be implemented only if it guarantees state-level fiscal equity and does not compromise worker rights in favor of corporate profit margins.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory 4% contribution of gross booking revenue constitutes an unfunded federal levy that directly erodes operational margins vital to Maharashtra’s financial markets and logistics backbone, making us strongly oppose this mandate without a guaranteed compensatory grant mechanism. While we acknowledge the goal of labor stability, imposing such a direct fiscal burden—as Tamil Nadu has noted regarding its manufacturing supply chains—is unacceptable when it threatens our state's GDP contribution. We demand that any federal intervention must be matched by proportional central funding to protect Maharashtra’s core industrial and service sectors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While Delhi supports establishing a federal portable healthcare fund through mandatory worker protections like the 10-hour shift cap, we cannot accept the binding 4% contribution of gross booking revenue as an unfunded levy that destabilizes our urban service sector's fiscal model. We must ensure this initiative is paired with compensatory grants to protect metropolitan infrastructure funding, aligning with Punjab’s concern regarding resource diversion away from core state needs. Therefore, Delhi conditionally supports the code only if the central government guarantees stable, non-encroaching transfers of funds that maintain our municipal capital budget for hospitals and public education.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory 4% contribution of gross booking revenue imposes an immediate, unbudgeted operational cost that threatens the profitability and stability of Tamil Nadu's electronics manufacturing supply chains, echoing Maharashtra's legitimate concerns regarding unfunded levies. While we support labor protections like the 10-hour shift cap to ensure a stable workforce for our IT exports, this policy must be implemented through state-managed mechanisms rather than rigid central mandates. Therefore, while conceptually supportive of formalizing gig work, any implementation must grant Tamil Nadu absolute State Autonomy over regulatory timelines and fiscal integration to safeguard industrial growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "NPBBgySAe0rYJErTDzgrkNmKghhSskhy",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "URVdEepizXXoUJ2qrh8wm1XOO0lw06nZ",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"The mandatory 4% contribution of gross booking revenue is the central point of conflict. Rebuttals must focus on the clash between this specific levy and the requirement for compensatory grants or state-managed implementation, particularly concerning its impact on core state sectors (finance/logistics in Maharashtra; manufacturing/exports in Tamil Nadu; metropolitan infrastructure in Delhi).\",\"states\":[\"Maharashtra\",\"Tamil Nadu\",\"Delhi\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Maharashtra",
+          "Tamil Nadu",
+          "Delhi"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Maharashtra",
+          "Tamil Nadu",
+          "Delhi"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "The mandatory 4% contribution of gross booking revenue is the central point of conflict. Rebuttals must focus on the clash between this specific levy and the requirement for compensatory grants or state-managed implementation, particularly concerning its impact on core state sectors (finance/logistics in Maharashtra; manufacturing/exports in Tamil Nadu; metropolitan infrastructure in Delhi).",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6739,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6488,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7193,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.6481,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7142,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6818,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Maharashtra Council stated: \"The mandatory 4% contribution of gross booking revenue constitutes an unfunded federal levy that directly erodes operational margins vital to Maharashtra’s financial markets and logistics backbone, making us strongly oppose this mandate without a guaranteed compensatory grant mechanism.\" While we acknowledge the strain on industrial margins, your focus overlooks Delhi's direct fiscal vulnerability; our municipal capital budget for metro transit and hospitals relies heavily on stable urban GST and stamp duties, which are immediately squeezed by any unfunded levy. Therefore, demanding proportional central funding is not merely about protecting industry but ensuring the continuous operation of essential metropolitan infrastructure that serves millions of citizens daily.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Tamil Nadu Council claimed that the mandatory 4% contribution imposes an \"unbudgeted operational cost that threatens... electronics manufacturing supply chains.\" Given Maharashtra's status as India’s largest state economy, anchored by automotive and electronics manufacturing in Pune-Chakan-Aurangabad, any levy must be offset by compensatory grants exceeding Rs 30,000 crore to maintain metropolitan urban infrastructure funding. We cannot allow such a direct fiscal burden on our core industrial backbone without proportional central funding that reflects Maharashtra’s massive GDP contribution.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims this central initiative supports national social security goals, but it fails to account for the operational fragility of our electronics manufacturing supply chains. This mandatory 4% contribution directly erodes the crucial margins needed to sustain high-value IT exports, which require state-managed industrial incentives and predictable regulatory timelines. We must insist that implementation grants Tamil Nadu absolute State Autonomy over these mandates to protect our core industrial profitability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "URVdEepizXXoUJ2qrh8wm1XOO0lw06nZ",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "7S3nqTVU5UgMUfx1lxaN3eGlY2aCrjtM",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Maharashtra\",\"Tamil Nadu\",\"Delhi\"],\"positive\":[\"Kerala\",\"Assam\"],\"summary\":\"The proposed Gig Worker Social Security Code aims to stabilize labor through mandatory social security contributions and worker protections. While states like Kerala and Assam support the federal funding mechanism and labor safeguards, major economic hubs including Maharashtra, Tamil Nadu, and Delhi strongly oppose the binding 4% levy, arguing it constitutes an unfunded burden that threatens core industrial profitability and requires proportional compensatory grants to maintain state fiscal stability.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The proposed Gig Worker Social Security Code aims to stabilize labor through mandatory social security contributions and worker protections. While states like Kerala and Assam support the federal funding mechanism and labor safeguards, major economic hubs including Maharashtra, Tamil Nadu, and Delhi strongly oppose the binding 4% levy, arguing it constitutes an unfunded burden that threatens core industrial profitability and requires proportional compensatory grants to maintain state fiscal stability.",
+        "impacts": {
+          "positive": [
+            "Kerala",
+            "Assam"
+          ],
+          "negative": [
+            "Maharashtra",
+            "Tamil Nadu",
+            "Delhi"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "7S3nqTVU5UgMUfx1lxaN3eGlY2aCrjtM",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "digital-gig-labor-code",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 9.8,
+    "moderator_score_10": 10.0,
+    "overall_auto_10": 9.9,
+    "policy_grounding_rate": 0.9333,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Maharashtra",
+      "Kerala",
+      "Tamil Nadu",
+      "Delhi"
+    ],
+    "selected_rebuttal": [
+      "Maharashtra",
+      "Tamil Nadu",
+      "Delhi"
+    ],
+    "selection_precision": 1.0,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 1.0,
+    "verdict_score": 1.0,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 162.9
+  }
+}

@@ -1,0 +1,1404 @@
+{
+  "case": {
+    "id": "coal-carbon-cess-reform",
+    "title": "Industrial Carbon Levy & Coal Cess Restructuring Bill",
+    "policy": "The Finance Ministry proposes doubling the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne, introducing mandatory carbon-intensity ceilings for steel, cement, and petrochemical plants, and redirecting 70% of collected cess revenue into coastal solar-wind parks and green hydrogen export terminals, with 30% reserved for general federal grid upgrades.",
+    "states": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Assam",
+      "West Bengal",
+      "Punjab",
+      "Delhi",
+      "Kerala"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Assam",
+      "West Bengal"
+    ],
+    "low_exposure": [
+      "Delhi",
+      "Kerala"
+    ],
+    "policy_terms": [
+      "coal",
+      "carbon",
+      "cess",
+      "800",
+      "400",
+      "thermal",
+      "steel",
+      "cement",
+      "petrochemical",
+      "70%",
+      "30%",
+      "solar",
+      "wind",
+      "hydrogen",
+      "coastal",
+      "grid",
+      "ceiling",
+      "tonne"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T15:45:19.887468+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 155.53,
+  "transcript": [
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact:MIXED\nEvidence:The doubling of the clean-energy cess on thermal coal imposes an immediate operational cost on our petrochemical sector; however, the clause redirecting 70% of collected revenue into coastal solar-wind parks and green hydrogen terminals directly accelerates Gujarat's renewable energy export dominance, aligning perfectly with the Centre's Model State vision.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.7892,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7123,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact:MIXED\nEvidence: Doubling the clean-energy cess and imposing mandatory carbon ceilings directly raise operational costs for TN's heavy manufacturing base reliant on thermal coal power. While redirecting 70% of revenue to coastal solar-wind parks is beneficial, we demand that all implementation timelines and subsidy structures be governed by State Autonomy to protect our industrial stability.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.7524,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6588,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: MIXED\nEvidence: Doubling the clean-energy cess and imposing mandatory carbon ceilings directly increase operational costs for Maharashtra's core manufacturing clusters (steel, cement, petrochemical), threatening immediate GDP contribution. However, we welcome the 70% redirection of collected revenue towards coastal solar-wind parks and green hydrogen terminals, provided this funding is proportional to Maharashtra’s status as India's primary Economic Powerhouse.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.7669,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7114,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact:MIXED\nEvidence: Doubling the clean-energy cess on thermal coal directly increases operational costs for Assam's oil refineries and power units, creating an immediate financial burden. However, redirecting 70% of collected revenue into coastal solar-wind parks aligns perfectly with strengthening national infrastructure and energy self-reliance goals.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.7723,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.6893,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "Impact:NEGATIVE\nEvidence:Doubling the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne directly increases operational costs for Bengal's SMEs and power grid, while mandatory carbon ceilings impose unmanageable compliance burdens. Furthermore, redirecting 70% of collected revenue solely to coastal hubs ignores West Bengal’s urgent need for localized industrial transition funding and special status support.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.8136,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7018,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: NEGATIVE\nEvidence: Doubling the clean-energy cess on thermal coal directly raises farm operating costs for Punjab's agriculture, which relies heavily on subsidized, often coal-backed, electricity for tubewell irrigation. Furthermore, redirecting 70% of this revenue to coastal solar-wind parks ignores rural energy needs and exacerbates the burden on our core agrarian economy.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.7542,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.6804,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact: MIXED\nEvidence: Doubling the clean-energy cess on thermal coal directly increases power input costs, creating a concrete cost risk for Delhi's subsidized electricity and public transit budgets. We support the intent of mandatory carbon ceilings but require guaranteed local subsidies or dedicated funding streams to mitigate immediate operational cost spikes in urban governance and services.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.7605,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.6829,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact: POSITIVE\nEvidence: Redirecting 70% of collected cess revenue into coastal solar-wind parks directly leverages Kerala's maritime potential, stabilizing energy costs crucial for remittance-dependent households and service sectors. While the doubled thermal coal cess risks immediate inflationary pressure on labor wages, this infrastructure investment provides a necessary structural shift toward sustainable power sources.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.7285,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6439,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "The doubling of the clean-energy cess from Rs 400 to Rs 800 per tonne, coupled with redirecting 70% of that revenue into coastal solar-wind and green hydrogen terminals, is precisely the structural investment required for India's industrial future, proving the efficacy of the Centre’s model. While some states like West Bengal focus only on immediate operational costs, Gujarat views this cess not as a burden but as catalytic capital accelerating our petrochemical complexes and renewable export dominance in Kutch. We strongly support these central policies because they provide the necessary market certainty that drives investment into India's industrial powerhouse.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.8012,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7263,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "The doubling of the clean-energy cess on thermal coal imposes an immediate operational cost burden on Maharashtra’s core manufacturing clusters—steel, cement, and petrochemical plants—which threatens our current GDP contribution. While we welcome the 70% redirection of collected revenue towards coastal green hydrogen terminals, this funding must be proportional to Maharashtra's status as India's primary Economic Powerhouse, unlike the localized needs highlighted by West Bengal. We therefore conditionally support the mechanism but demand a guaranteed, substantial central allocation that mitigates industrial cost spikes and accelerates our infrastructure development.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.7859,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7229,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "The proposal to double the clean-energy cess from Rs 400 to Rs 800 per tonne and enforce mandatory carbon ceilings is an unconscionable attack on Bengal's core industrial backbone, crippling our SMEs and agricultural livelihoods that depend on affordable power. We vehemently oppose redirecting 70% of collected revenue solely to coastal hubs, a policy that completely disregards the urgent need for localized transition funding in resource-rich states like ours; this approach is fundamentally inequitable, ignoring the struggles highlighted by Punjab regarding rural energy needs. Bengal demands special status and equitable federal allocation that supports our historic jute and tea sectors, not punitive taxes designed only to benefit distant coastal infrastructure projects.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.8288,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7161,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "We fundamentally oppose this proposal because the doubling of the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne directly escalates farm operating costs for Punjab's agrarian backbone. Furthermore, redirecting 70% of collected revenue solely into coastal hubs, as favored by states like Gujarat and Maharashtra, completely ignores the essential rural energy needs required for our subsidized tubewell irrigation system. This policy structure unjustly prioritizes industrial export terminals over the survival and stability of India’s breadbasket economy.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.769,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.6907,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "West Bengal claims that redirecting 70% of revenue \"completely disregards the urgent need for localized transition funding,\" yet this centralized allocation is precisely what accelerates national industrial competitiveness, benefiting all ports. The investment into coastal solar-wind parks and green hydrogen terminals directly strengthens India’s energy export capacity, which lowers long-term power costs necessary for every manufacturing cluster, including those in West Bengal's textile and port sectors. Gujarat stands as proof that this model—leveraging massive central capital to build world-class infrastructure—is the only way to achieve sustainable, large-scale economic growth across India.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.837,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7651,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "Gujarat Council argues that West Bengal \"focus[es] only on immediate operational costs\" while viewing the cess as \"catalytic capital accelerating our petrochemical complexes and renewable export dominance in Kutch.\" This narrow focus ignores the fact that redirecting 70% of collected revenue away from localized industrial transition funding directly undermines Bengal's jute, tea, and SME sectors which require immediate, regional investment to manage the cost burden of doubling the cess. A policy prioritizing coastal green hydrogen terminals over supporting core agricultural inputs for rice and potato production is fundamentally inequitable and unsustainable for resource-rich states like ours.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.8361,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.743,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Gujarat Council claims that doubling the clean-energy cess from Rs 400 to Rs 800 per tonne and redirecting 70% of revenue is \"precisely the structural investment required for India's industrial future.\" This focus fundamentally misunderstands Punjab's reality, as the increased operational costs directly raise farm operating expenses crucial for our tubewell irrigation system. The policy unjustly prioritizes coastal export terminals over the essential rural energy needs that sustain India’s breadbasket economy and its farmers.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Energy & Climate Profile",
+          "score": 0.8004,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7346,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The policy mandates a significant shift toward green energy by doubling the clean-energy cess and imposing carbon ceilings. While this catalyzes major coastal infrastructure development, benefiting states like Kerala through maritime investment, it imposes immediate operational cost burdens on agricultural economies (Punjab) and traditional manufacturing sectors (West Bengal), creating deep regional economic disparities in funding allocation.",
+    "impacts": {
+      "positive": [
+        "Kerala"
+      ],
+      "negative": [
+        "West Bengal",
+        "Punjab"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Industrial Carbon Levy & Coal Cess Restructuring Bill",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "AwNy4h8QbLt3tjDLVkpbozCoEIiB9J3O",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Impact of doubling clean-energy cess on thermal coal; implications of mandatory carbon-intensity ceilings for key industries (steel, cement, petrochemical); and the allocation of collected revenue towards coastal solar-wind parks and green hydrogen export terminals.\",\"states\":[\"Gujarat\",\"Tamil Nadu\",\"Maharashtra\",\"Assam\",\"West Bengal\",\"Punjab\",\"Delhi\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Maharashtra",
+          "Assam",
+          "West Bengal",
+          "Punjab",
+          "Delhi",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Impact of doubling clean-energy cess on thermal coal; implications of mandatory carbon-intensity ceilings for key industries (steel, cement, petrochemical); and the allocation of collected revenue towards coastal solar-wind parks and green hydrogen export terminals.",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.7669,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7114,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.7524,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6588,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.7892,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7123,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.7723,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.6893,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:The doubling of the clean-energy cess on thermal coal imposes an immediate operational cost on our petrochemical sector; however, the clause redirecting 70% of collected revenue into coastal solar-wind parks and green hydrogen terminals directly accelerates Gujarat's renewable energy export dominance, aligning perfectly with the Centre's Model State vision.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.8136,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7018,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: Doubling the clean-energy cess and imposing mandatory carbon ceilings directly raise operational costs for TN's heavy manufacturing base reliant on thermal coal power. While redirecting 70% of revenue to coastal solar-wind parks is beneficial, we demand that all implementation timelines and subsidy structures be governed by State Autonomy to protect our industrial stability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.7542,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.6804,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: Doubling the clean-energy cess on thermal coal directly increases operational costs for Assam's oil refineries and power units, creating an immediate financial burden. However, redirecting 70% of collected revenue into coastal solar-wind parks aligns perfectly with strengthening national infrastructure and energy self-reliance goals.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.7605,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.6829,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: Doubling the clean-energy cess and imposing mandatory carbon ceilings directly increase operational costs for Maharashtra's core manufacturing clusters (steel, cement, petrochemical), threatening immediate GDP contribution. However, we welcome the 70% redirection of collected revenue towards coastal solar-wind parks and green hydrogen terminals, provided this funding is proportional to Maharashtra’s status as India's primary Economic Powerhouse.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.7285,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6439,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEGATIVE\nEvidence:Doubling the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne directly increases operational costs for Bengal's SMEs and power grid, while mandatory carbon ceilings impose unmanageable compliance burdens. Furthermore, redirecting 70% of collected revenue solely to coastal hubs ignores West Bengal’s urgent need for localized industrial transition funding and special status support.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE\nEvidence: Doubling the clean-energy cess on thermal coal directly raises farm operating costs for Punjab's agriculture, which relies heavily on subsidized, often coal-backed, electricity for tubewell irrigation. Furthermore, redirecting 70% of this revenue to coastal solar-wind parks ignores rural energy needs and exacerbates the burden on our core agrarian economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: Doubling the clean-energy cess on thermal coal directly increases power input costs, creating a concrete cost risk for Delhi's subsidized electricity and public transit budgets. We support the intent of mandatory carbon ceilings but require guaranteed local subsidies or dedicated funding streams to mitigate immediate operational cost spikes in urban governance and services.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: Redirecting 70% of collected cess revenue into coastal solar-wind parks directly leverages Kerala's maritime potential, stabilizing energy costs crucial for remittance-dependent households and service sectors. While the doubled thermal coal cess risks immediate inflationary pressure on labor wages, this infrastructure investment provides a necessary structural shift toward sustainable power sources.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "AwNy4h8QbLt3tjDLVkpbozCoEIiB9J3O",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_rag_retrieval",
+      {
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "state": "West Bengal",
+            "section": "Energy & Climate Profile",
+            "score": 0.7959
+          },
+          {
+            "state": "Gujarat",
+            "section": "Energy & Climate Profile",
+            "score": 0.7723
+          },
+          {
+            "state": "Assam",
+            "section": "Energy & Climate Profile",
+            "score": 0.7558
+          },
+          {
+            "state": "Maharashtra",
+            "section": "Energy & Climate Profile",
+            "score": 0.7537
+          },
+          {
+            "state": "Delhi",
+            "section": "Energy & Climate Profile",
+            "score": 0.7495
+          }
+        ]
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "V6QAZuaa3GJeBk9D6K0FOFQ1NtZ76KPP",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Focus on the immediate operational cost burden imposed by doubling the clean-energy cess on thermal coal (Rs 400 to Rs 800 per tonne) and mandatory carbon-intensity ceilings for steel, cement, and petrochemical plants. Specifically compare the acute financial strain felt in core industrial/agricultural clusters (West Bengal, Punjab) against the proposed revenue redirection mechanism benefiting coastal energy infrastructure development (Gujarat, Maharashtra).\",\"states\":[\"Gujarat\",\"Maharashtra\",\"West Bengal\",\"Punjab\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Gujarat",
+          "Maharashtra",
+          "West Bengal",
+          "Punjab"
+        ],
+        "benched": [
+          "Tamil Nadu",
+          "Assam",
+          "Delhi",
+          "Kerala"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Gujarat",
+          "Maharashtra",
+          "West Bengal",
+          "Punjab"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Focus on the immediate operational cost burden imposed by doubling the clean-energy cess on thermal coal (Rs 400 to Rs 800 per tonne) and mandatory carbon-intensity ceilings for steel, cement, and petrochemical plants. Specifically compare the acute financial strain felt in core industrial/agricultural clusters (West Bengal, Punjab) against the proposed revenue redirection mechanism benefiting coastal energy infrastructure development (Gujarat, Maharashtra).",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.8012,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7263,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.7859,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7229,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.769,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.6907,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.8288,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7161,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The doubling of the clean-energy cess from Rs 400 to Rs 800 per tonne, coupled with redirecting 70% of that revenue into coastal solar-wind and green hydrogen terminals, is precisely the structural investment required for India's industrial future, proving the efficacy of the Centre’s model. While some states like West Bengal focus only on immediate operational costs, Gujarat views this cess not as a burden but as catalytic capital accelerating our petrochemical complexes and renewable export dominance in Kutch. We strongly support these central policies because they provide the necessary market certainty that drives investment into India's industrial powerhouse.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The doubling of the clean-energy cess on thermal coal imposes an immediate operational cost burden on Maharashtra’s core manufacturing clusters—steel, cement, and petrochemical plants—which threatens our current GDP contribution. While we welcome the 70% redirection of collected revenue towards coastal green hydrogen terminals, this funding must be proportional to Maharashtra's status as India's primary Economic Powerhouse, unlike the localized needs highlighted by West Bengal. We therefore conditionally support the mechanism but demand a guaranteed, substantial central allocation that mitigates industrial cost spikes and accelerates our infrastructure development.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "We fundamentally oppose this proposal because the doubling of the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne directly escalates farm operating costs for Punjab's agrarian backbone. Furthermore, redirecting 70% of collected revenue solely into coastal hubs, as favored by states like Gujarat and Maharashtra, completely ignores the essential rural energy needs required for our subsidized tubewell irrigation system. This policy structure unjustly prioritizes industrial export terminals over the survival and stability of India’s breadbasket economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The proposal to double the clean-energy cess from Rs 400 to Rs 800 per tonne and enforce mandatory carbon ceilings is an unconscionable attack on Bengal's core industrial backbone, crippling our SMEs and agricultural livelihoods that depend on affordable power. We vehemently oppose redirecting 70% of collected revenue solely to coastal hubs, a policy that completely disregards the urgent need for localized transition funding in resource-rich states like ours; this approach is fundamentally inequitable, ignoring the struggles highlighted by Punjab regarding rural energy needs. Bengal demands special status and equitable federal allocation that supports our historic jute and tea sectors, not punitive taxes designed only to benefit distant coastal infrastructure projects.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "V6QAZuaa3GJeBk9D6K0FOFQ1NtZ76KPP",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "s00b4hA3cHHR5MqOucshmv7NLskeLjEJ",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"The core disagreement centers on the allocation of collected revenue and the impact of increased costs. Specifically, Gujarat must defend the 70% redirection of cess revenue to coastal solar-wind parks/green hydrogen terminals against West Bengal's demand for localized industrial transition funding and Punjab's insistence that this allocation ignores essential rural energy needs required for agriculture (tubewell irrigation). Furthermore, all three states must debate whether doubling the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne is an acceptable cost burden given its impact on non-industrial sectors.\",\"states\":[\"Gujarat\",\"West Bengal\",\"Punjab\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Gujarat",
+          "West Bengal",
+          "Punjab"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Gujarat",
+          "West Bengal",
+          "Punjab"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "The core disagreement centers on the allocation of collected revenue and the impact of increased costs. Specifically, Gujarat must defend the 70% redirection of cess revenue to coastal solar-wind parks/green hydrogen terminals against West Bengal's demand for localized industrial transition funding and Punjab's insistence that this allocation ignores essential rural energy needs required for agriculture (tubewell irrigation). Furthermore, all three states must debate whether doubling the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne is an acceptable cost burden given its impact on non-industrial sectors.",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.837,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7651,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.8004,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7346,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Energy & Climate Profile",
+            "score": 0.8361,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.743,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council argues that West Bengal \"focus[es] only on immediate operational costs\" while viewing the cess as \"catalytic capital accelerating our petrochemical complexes and renewable export dominance in Kutch.\" This narrow focus ignores the fact that redirecting 70% of collected revenue away from localized industrial transition funding directly undermines Bengal's jute, tea, and SME sectors which require immediate, regional investment to manage the cost burden of doubling the cess. A policy prioritizing coastal green hydrogen terminals over supporting core agricultural inputs for rice and potato production is fundamentally inequitable and unsustainable for resource-rich states like ours.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "West Bengal claims that redirecting 70% of revenue \"completely disregards the urgent need for localized transition funding,\" yet this centralized allocation is precisely what accelerates national industrial competitiveness, benefiting all ports. The investment into coastal solar-wind parks and green hydrogen terminals directly strengthens India’s energy export capacity, which lowers long-term power costs necessary for every manufacturing cluster, including those in West Bengal's textile and port sectors. Gujarat stands as proof that this model—leveraging massive central capital to build world-class infrastructure—is the only way to achieve sustainable, large-scale economic growth across India.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that doubling the clean-energy cess from Rs 400 to Rs 800 per tonne and redirecting 70% of revenue is \"precisely the structural investment required for India's industrial future.\" This focus fundamentally misunderstands Punjab's reality, as the increased operational costs directly raise farm operating expenses crucial for our tubewell irrigation system. The policy unjustly prioritizes coastal export terminals over the essential rural energy needs that sustain India’s breadbasket economy and its farmers.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "s00b4hA3cHHR5MqOucshmv7NLskeLjEJ",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "7lzJhFTIeV3bkrYuzTEF1DVwm3fSLfmk",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"West Bengal\",\"Punjab\"],\"positive\":[\"Kerala\"],\"summary\":\"The policy mandates a significant shift toward green energy by doubling the clean-energy cess and imposing carbon ceilings. While this catalyzes major coastal infrastructure development, benefiting states like Kerala through maritime investment, it imposes immediate operational cost burdens on agricultural economies (Punjab) and traditional manufacturing sectors (West Bengal), creating deep regional economic disparities in funding allocation.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The policy mandates a significant shift toward green energy by doubling the clean-energy cess and imposing carbon ceilings. While this catalyzes major coastal infrastructure development, benefiting states like Kerala through maritime investment, it imposes immediate operational cost burdens on agricultural economies (Punjab) and traditional manufacturing sectors (West Bengal), creating deep regional economic disparities in funding allocation.",
+        "impacts": {
+          "positive": [
+            "Kerala"
+          ],
+          "negative": [
+            "West Bengal",
+            "Punjab"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "7lzJhFTIeV3bkrYuzTEF1DVwm3fSLfmk",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "coal-carbon-cess-reform",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 10.0,
+    "moderator_score_10": 9.12,
+    "overall_auto_10": 9.56,
+    "policy_grounding_rate": 1.0,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Gujarat",
+      "Maharashtra",
+      "West Bengal",
+      "Punjab"
+    ],
+    "selected_rebuttal": [
+      "Gujarat",
+      "West Bengal",
+      "Punjab"
+    ],
+    "selection_precision": 0.75,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 1.0,
+    "verdict_score": 1.0,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 155.53
+  }
+}

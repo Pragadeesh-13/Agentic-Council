@@ -1,0 +1,1404 @@
+{
+  "case": {
+    "id": "agri-msp-export-bill",
+    "title": "Unified Crop MSP Guarantee & Agri-Export Quota Act",
+    "policy": "The Agriculture Ministry proposes a statutory Minimum Support Price (MSP) guarantee across 23 notified crops funded 60% by the Union Government and 40% by state treasuries. Whenever retail food inflation exceeds 6%, automatic export quotas will restrict grain and sugar shipments. To finance rural cold-chain storage, the bill reallocates Rs 30,000 crore from metropolitan urban infrastructure grants.",
+    "states": [
+      "Punjab",
+      "Uttar Pradesh",
+      "West Bengal",
+      "Maharashtra",
+      "Delhi",
+      "Karnataka",
+      "Gujarat",
+      "Tamil Nadu"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Punjab",
+      "Uttar Pradesh",
+      "West Bengal",
+      "Maharashtra",
+      "Delhi"
+    ],
+    "low_exposure": [
+      "Karnataka",
+      "Tamil Nadu"
+    ],
+    "policy_terms": [
+      "msp",
+      "minimum support price",
+      "23",
+      "60%",
+      "40%",
+      "treasur",
+      "export quota",
+      "inflation",
+      "6%",
+      "30,000",
+      "cold-chain",
+      "urban",
+      "infrastructure",
+      "grain",
+      "sugar",
+      "procurement"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T15:48:16.030771+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 176.14,
+  "transcript": [
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: MIXED\nEvidence: The mandatory 40% state contribution to MSP guarantees increases our fiscal burden, yet the reallocation of Rs 30,000 crore from metropolitan grants directly addresses Punjab's critical need for rural cold-chain storage. However, the automatic export quota clause poses a severe threat by restricting agro-export revenue whenever inflation is high, which we must oppose as it destabilizes farmer income.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7948,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Infrastructure, Ports & Trade",
+          "score": 0.7738,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "Impact:POSITIVE\nEvidence: We strongly support the statutory MSP guarantee and the Rs 30,000 crore reallocation for rural cold-chain storage as they directly bolster our core agriculture and MSME sectors. However, we mandate that the Union Government must fully fund its committed 60% share of the MSP to mitigate the disproportionate fiscal burden on UP's state treasury.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7753,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7508,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "Impact:NEGATIVE\nEvidence: The mandatory 40% state contribution to MSP across 23 crops constitutes an unfunded fiscal mandate that severely strains West Bengal's treasury, while automatic export quotas directly jeopardize state revenue derived from agri-exports like jute and rice. We reject this policy as it imposes massive financial burdens without granting special status or adequate federal compensation.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7222,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6989,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: NEGATIVE\nEvidence: The mandatory 40% state contribution to MSP across 23 crops constitutes an unfunded federal mandate draining our treasury, while reallocating Rs 30,000 crore from metropolitan urban infrastructure grants directly jeopardizes Mumbai's financial and manufacturing ecosystem. Maharashtra demands proportional central funding for all agricultural guarantees and must retain full control over core urban development funds.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7507,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7019,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact:MIXED\nEvidence: The mandatory 40% state contribution to the MSP guarantee directly drains Delhi's municipal capital budget for metro transit and hospitals. Furthermore, reallocating Rs 30,000 crore from metropolitan urban infrastructure grants severely compromises our ability to maintain core services.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7054,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6931,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Impact:NEGATIVE\nEvidence:The mandated 40% state contribution to MSP across 23 crops imposes a significant unfunded statutory burden on Karnataka's treasury, while the reallocation of Rs 30,000 crore directly cuts vital metropolitan urban infrastructure grants needed for our tech and startup corridors.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7128,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.6817,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: NEGATIVE\nEvidence: The mandatory 40% state treasury contribution to MSP creates an unfunded fiscal burden that diverts capital from industrial and port infrastructure development. Furthermore, reallocating Rs 30,000 crore from metropolitan urban grants directly undermines the funding model essential for Gujarat's core petrochemical and trade sectors.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7235,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7123,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact:NEGATIVE\nEvidence: The mandatory 40% state treasury matching contribution for MSP across 23 crops creates immediate and unsustainable fiscal pressure, directly diverting funds needed for industrial incentives in manufacturing and electronics. We strongly oppose this unfunded mandate and demand that any such agricultural policy must be implemented with full State Autonomy regarding funding mechanisms.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.72,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.696,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "We strongly support the reallocation of Rs 30,000 crore from metropolitan urban infrastructure grants to fund rural cold-chain storage, which is vital for stabilizing Punjab's agricultural supply chain. However, we must vehemently oppose the automatic export quota clause, as this mechanism poses an immediate threat to our agro-export revenue and farmer income stability. Just as Delhi Council correctly noted, any policy that restricts grain shipments based on inflation destabilizes rural livelihoods and disproportionately harms agrarian states like ours.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.8125,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7858,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "The statutory MSP guarantee and the reallocation of Rs 30,000 crore for rural cold-chain storage are crucial steps that directly bolster UP’s massive agricultural output and MSME employment base; therefore, we strongly support this vision while mandating full Union funding to mitigate the disproportionate burden of the 40% state contribution. While some states like Tamil Nadu focus solely on industrial incentives, UP's population size demands proportional federal resources for its core agrarian economy, ensuring that our farmers and rural industries receive priority over metropolitan infrastructure cuts. We urge all states to recognize that robust agricultural stability is the foundation upon which India’s true economic power—and development corridors—must be built.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7793,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7648,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "The mandatory 40% state contribution to MSP fundamentally misallocates capital away from Maharashtra's core industrial sectors, while the reallocation of Rs 30,000 crore directly compromises the financial infrastructure crucial for Mumbai’s manufacturing ecosystem. We oppose this policy unless the Union Government provides proportional central funding commensurate with our state's massive GDP contribution and fiscal stability; as Gujarat Council rightly noted, agricultural mandates cannot jeopardize core urban development funds.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7564,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7363,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "While Gujarat fully supports the Centre’s commitment to national agricultural stability, we must caution against implementing mandatory 40% state treasury contributions for MSP, as this unfunded mandate drains capital essential for our high-growth petrochemical and port infrastructure sectors. Furthermore, while recognizing the need for cold storage, reallocating Rs 30,000 crore from metropolitan grants directly undermines the private investment model that powers Gujarat's core industrial development, a point Maharashtra has also rightly raised. Therefore, we support central intervention only when it respects state fiscal autonomy and prioritizes capital flow into productive, market-driven infrastructure.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7481,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7336,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Uttar Pradesh Council claims that \"UP's population size demands proportional federal resources for its core agrarian economy, ensuring that our farmers and rural industries receive priority over metropolitan infrastructure cuts.\" This reasoning fundamentally misunderstands fiscal reality; Maharashtra’s status as the largest contributor of direct taxes and GST collections proves that our industrial and financial ecosystem generates revenue far exceeding mere population metrics. We demand central funding commensurate with our massive GDP contribution, not based on an assumption of agrarian necessity or demographic size.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7439,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.6982,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Maharashtra Council claimed that \"The mandatory 40% state contribution to MSP fundamentally misallocates capital away from Maharashtra's core industrial sectors, while the reallocation of Rs 30,000 crore directly compromises the financial infrastructure crucial for Mumbai’s manufacturing ecosystem.\" However, stable commodity pricing and predictable logistics are foundational requirements for Gujarat's petrochemical and port-led trade sectors, which rely on consistent supply chains ensured by central agricultural stability. The Centre's model recognizes that robust food security is not a drain but an essential economic pillar supporting the entire industrial value chain.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7214,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Fiscal Profile & Revenue Dependencies",
+          "score": 0.7072,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Maharashtra Council claims that the mandatory 40% state contribution \"fundamentally misallocates capital away from Maharashtra's core industrial sectors,\" ignoring Punjab’s critical role as India's breadbasket. The statutory MSP guarantee is not merely an agricultural expense but a foundational requirement for maintaining the procurement funding and rural cold-chain logistics essential to stabilize our agro-export revenue. We must prioritize farmer welfare and sustained food supply over protecting urban industrial interests that cannot survive without stable agrarian inputs.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.7937,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Infrastructure, Ports & Trade",
+          "score": 0.7666,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The proposed Minimum Support Price guarantee faces significant fiscal opposition due to the mandatory 40% state contribution and the reallocation of metropolitan infrastructure funds. While agricultural stability is supported, states like West Bengal, Maharashtra, Gujarat, Karnataka, and Tamil Nadu argue these mandates drain essential capital from industrial and urban development. The automatic export quota clause also poses a threat to agro-export revenue across multiple regions.",
+    "impacts": {
+      "positive": [],
+      "negative": [
+        "West Bengal",
+        "Maharashtra",
+        "Karnataka",
+        "Gujarat",
+        "Tamil Nadu"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Unified Crop MSP Guarantee & Agri-Export Quota Act",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "LWiMf5hCtDoxLPUBP8yjjgv5cENn6wzs",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Analyze the fiscal feasibility of the 40% state contribution to the Minimum Support Price (MSP) guarantee across 23 crops. Furthermore, assess the impact of reallocating Rs 30,000 crore from metropolitan urban infrastructure grants to rural cold-chain storage, and discuss how automatic export quotas will affect state revenue derived from trade (grain/sugar).\",\"states\":[\"Punjab\",\"Uttar Pradesh\",\"West Bengal\",\"Maharashtra\",\"Delhi\",\"Karnataka\",\"Gujarat\",\"Tamil Nadu\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Punjab",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Maharashtra",
+          "Delhi",
+          "Karnataka",
+          "Gujarat",
+          "Tamil Nadu"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Analyze the fiscal feasibility of the 40% state contribution to the Minimum Support Price (MSP) guarantee across 23 crops. Furthermore, assess the impact of reallocating Rs 30,000 crore from metropolitan urban infrastructure grants to rural cold-chain storage, and discuss how automatic export quotas will affect state revenue derived from trade (grain/sugar).",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7507,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7019,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7948,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.7738,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7753,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7508,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7222,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6989,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEGATIVE\nEvidence: The mandatory 40% state contribution to MSP across 23 crops constitutes an unfunded fiscal mandate that severely strains West Bengal's treasury, while automatic export quotas directly jeopardize state revenue derived from agri-exports like jute and rice. We reject this policy as it imposes massive financial burdens without granting special status or adequate federal compensation.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7054,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6931,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The mandatory 40% state contribution to MSP guarantees increases our fiscal burden, yet the reallocation of Rs 30,000 crore from metropolitan grants directly addresses Punjab's critical need for rural cold-chain storage. However, the automatic export quota clause poses a severe threat by restricting agro-export revenue whenever inflation is high, which we must oppose as it destabilizes farmer income.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7128,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.6817,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE\nEvidence: The mandatory 40% state contribution to MSP across 23 crops constitutes an unfunded federal mandate draining our treasury, while reallocating Rs 30,000 crore from metropolitan urban infrastructure grants directly jeopardizes Mumbai's financial and manufacturing ecosystem. Maharashtra demands proportional central funding for all agricultural guarantees and must retain full control over core urban development funds.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7235,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7123,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:POSITIVE\nEvidence: We strongly support the statutory MSP guarantee and the Rs 30,000 crore reallocation for rural cold-chain storage as they directly bolster our core agriculture and MSME sectors. However, we mandate that the Union Government must fully fund its committed 60% share of the MSP to mitigate the disproportionate fiscal burden on UP's state treasury.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.72,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.696,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEGATIVE\nEvidence:The mandated 40% state contribution to MSP across 23 crops imposes a significant unfunded statutory burden on Karnataka's treasury, while the reallocation of Rs 30,000 crore directly cuts vital metropolitan urban infrastructure grants needed for our tech and startup corridors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEGATIVE\nEvidence: The mandatory 40% state treasury matching contribution for MSP across 23 crops creates immediate and unsustainable fiscal pressure, directly diverting funds needed for industrial incentives in manufacturing and electronics. We strongly oppose this unfunded mandate and demand that any such agricultural policy must be implemented with full State Autonomy regarding funding mechanisms.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE\nEvidence: The mandatory 40% state treasury contribution to MSP creates an unfunded fiscal burden that diverts capital from industrial and port infrastructure development. Furthermore, reallocating Rs 30,000 crore from metropolitan urban grants directly undermines the funding model essential for Gujarat's core petrochemical and trade sectors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The mandatory 40% state contribution to the MSP guarantee directly drains Delhi's municipal capital budget for metro transit and hospitals. Furthermore, reallocating Rs 30,000 crore from metropolitan urban infrastructure grants severely compromises our ability to maintain core services.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "LWiMf5hCtDoxLPUBP8yjjgv5cENn6wzs",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_rag_retrieval",
+      {
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "state": "Punjab",
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7873
+          },
+          {
+            "state": "Uttar Pradesh",
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7771
+          },
+          {
+            "state": "Punjab",
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.7541
+          },
+          {
+            "state": "Uttar Pradesh",
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7416
+          },
+          {
+            "state": "Punjab",
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7379
+          }
+        ]
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "bLGIIjeiFuGT9IXPdVOBRijbXzUHGznn",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Focus on the conflicting impacts of the 40% state treasury contribution to the statutory Minimum Support Price (MSP) guarantee across 23 crops, and the reallocation of Rs 30,000 crore from metropolitan urban infrastructure grants. Specifically, compare how these two clauses impact agricultural revenue stability versus core industrial/urban development funding in Punjab, Uttar Pradesh, Maharashtra, and Gujarat.\",\"states\":[\"Punjab\",\"Uttar Pradesh\",\"Maharashtra\",\"Gujarat\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Punjab",
+          "Uttar Pradesh",
+          "Maharashtra",
+          "Gujarat"
+        ],
+        "benched": [
+          "West Bengal",
+          "Delhi",
+          "Karnataka",
+          "Tamil Nadu"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Punjab",
+          "Uttar Pradesh",
+          "Maharashtra",
+          "Gujarat"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Focus on the conflicting impacts of the 40% state treasury contribution to the statutory Minimum Support Price (MSP) guarantee across 23 crops, and the reallocation of Rs 30,000 crore from metropolitan urban infrastructure grants. Specifically, compare how these two clauses impact agricultural revenue stability versus core industrial/urban development funding in Punjab, Uttar Pradesh, Maharashtra, and Gujarat.",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7564,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7363,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.8125,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7858,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7793,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7648,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7481,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7336,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory 40% state contribution to MSP fundamentally misallocates capital away from Maharashtra's core industrial sectors, while the reallocation of Rs 30,000 crore directly compromises the financial infrastructure crucial for Mumbai’s manufacturing ecosystem. We oppose this policy unless the Union Government provides proportional central funding commensurate with our state's massive GDP contribution and fiscal stability; as Gujarat Council rightly noted, agricultural mandates cannot jeopardize core urban development funds.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The statutory MSP guarantee and the reallocation of Rs 30,000 crore for rural cold-chain storage are crucial steps that directly bolster UP’s massive agricultural output and MSME employment base; therefore, we strongly support this vision while mandating full Union funding to mitigate the disproportionate burden of the 40% state contribution. While some states like Tamil Nadu focus solely on industrial incentives, UP's population size demands proportional federal resources for its core agrarian economy, ensuring that our farmers and rural industries receive priority over metropolitan infrastructure cuts. We urge all states to recognize that robust agricultural stability is the foundation upon which India’s true economic power—and development corridors—must be built.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While Gujarat fully supports the Centre’s commitment to national agricultural stability, we must caution against implementing mandatory 40% state treasury contributions for MSP, as this unfunded mandate drains capital essential for our high-growth petrochemical and port infrastructure sectors. Furthermore, while recognizing the need for cold storage, reallocating Rs 30,000 crore from metropolitan grants directly undermines the private investment model that powers Gujarat's core industrial development, a point Maharashtra has also rightly raised. Therefore, we support central intervention only when it respects state fiscal autonomy and prioritizes capital flow into productive, market-driven infrastructure.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "We strongly support the reallocation of Rs 30,000 crore from metropolitan urban infrastructure grants to fund rural cold-chain storage, which is vital for stabilizing Punjab's agricultural supply chain. However, we must vehemently oppose the automatic export quota clause, as this mechanism poses an immediate threat to our agro-export revenue and farmer income stability. Just as Delhi Council correctly noted, any policy that restricts grain shipments based on inflation destabilizes rural livelihoods and disproportionately harms agrarian states like ours.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "bLGIIjeiFuGT9IXPdVOBRijbXzUHGznn",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "8UldFOsYUDyz78PRWj1xgH5moOtHAdui",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Cross-examine the mandatory 40% state contribution to MSP across 23 crops, the reallocation of Rs 30,000 crore from metropolitan urban infrastructure grants, and the automatic export quota clause (triggered when retail food inflation exceeds 6%). Focus on fiscal autonomy vs. national agricultural necessity.\",\"states\":[\"Maharashtra\",\"Gujarat\",\"Punjab\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Maharashtra",
+          "Gujarat",
+          "Punjab"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Maharashtra",
+          "Gujarat",
+          "Punjab"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Cross-examine the mandatory 40% state contribution to MSP across 23 crops, the reallocation of Rs 30,000 crore from metropolitan urban infrastructure grants, and the automatic export quota clause (triggered when retail food inflation exceeds 6%). Focus on fiscal autonomy vs. national agricultural necessity.",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7937,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.7666,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7214,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.7072,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.7439,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Fiscal Profile & Revenue Dependencies",
+            "score": 0.6982,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Maharashtra Council claims that the mandatory 40% state contribution \"fundamentally misallocates capital away from Maharashtra's core industrial sectors,\" ignoring Punjab’s critical role as India's breadbasket. The statutory MSP guarantee is not merely an agricultural expense but a foundational requirement for maintaining the procurement funding and rural cold-chain logistics essential to stabilize our agro-export revenue. We must prioritize farmer welfare and sustained food supply over protecting urban industrial interests that cannot survive without stable agrarian inputs.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Uttar Pradesh Council claims that \"UP's population size demands proportional federal resources for its core agrarian economy, ensuring that our farmers and rural industries receive priority over metropolitan infrastructure cuts.\" This reasoning fundamentally misunderstands fiscal reality; Maharashtra’s status as the largest contributor of direct taxes and GST collections proves that our industrial and financial ecosystem generates revenue far exceeding mere population metrics. We demand central funding commensurate with our massive GDP contribution, not based on an assumption of agrarian necessity or demographic size.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Maharashtra Council claimed that \"The mandatory 40% state contribution to MSP fundamentally misallocates capital away from Maharashtra's core industrial sectors, while the reallocation of Rs 30,000 crore directly compromises the financial infrastructure crucial for Mumbai’s manufacturing ecosystem.\" However, stable commodity pricing and predictable logistics are foundational requirements for Gujarat's petrochemical and port-led trade sectors, which rely on consistent supply chains ensured by central agricultural stability. The Centre's model recognizes that robust food security is not a drain but an essential economic pillar supporting the entire industrial value chain.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "8UldFOsYUDyz78PRWj1xgH5moOtHAdui",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "gE4MvAM2t4O7YIrKUAhhq3ArphSZzsys",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"West Bengal\",\"Maharashtra\",\"Karnataka\",\"Gujarat\",\"Tamil Nadu\"],\"positive\":[],\"summary\":\"The proposed Minimum Support Price guarantee faces significant fiscal opposition due to the mandatory 40% state contribution and the reallocation of metropolitan infrastructure funds. While agricultural stability is supported, states like West Bengal, Maharashtra, Gujarat, Karnataka, and Tamil Nadu argue these mandates drain essential capital from industrial and urban development. The automatic export quota clause also poses a threat to agro-export revenue across multiple regions.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The proposed Minimum Support Price guarantee faces significant fiscal opposition due to the mandatory 40% state contribution and the reallocation of metropolitan infrastructure funds. While agricultural stability is supported, states like West Bengal, Maharashtra, Gujarat, Karnataka, and Tamil Nadu argue these mandates drain essential capital from industrial and urban development. The automatic export quota clause also poses a threat to agro-export revenue across multiple regions.",
+        "impacts": {
+          "positive": [],
+          "negative": [
+            "West Bengal",
+            "Maharashtra",
+            "Karnataka",
+            "Gujarat",
+            "Tamil Nadu"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "gE4MvAM2t4O7YIrKUAhhq3ArphSZzsys",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "agri-msp-export-bill",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 9.8,
+    "moderator_score_10": 8.73,
+    "overall_auto_10": 9.27,
+    "policy_grounding_rate": 0.9333,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Punjab",
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Gujarat"
+    ],
+    "selected_rebuttal": [
+      "Maharashtra",
+      "Gujarat",
+      "Punjab"
+    ],
+    "selection_precision": 0.75,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 0.8,
+    "verdict_score": 1.0,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 176.14
+  }
+}
