@@ -1,0 +1,1411 @@
+{
+  "case": {
+    "id": "semiconductor-tariff-act",
+    "title": "National Semiconductor Fabrication & Electronics Import Tariff Act",
+    "policy": "The Union Government proposes a 25% import tariff on printed circuit boards (PCBs), power semiconductors, and consumer electronics sub-assemblies for five years, paired with Rs 76,000 crore in capital subsidies and dedicated high-voltage industrial power corridors for domestic semiconductor fabs and electronics manufacturing clusters. Domestic OEMs must meet 40% local component sourcing within 36 months to remain eligible for public procurement.",
+    "states": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Maharashtra",
+      "Gujarat",
+      "Punjab",
+      "Assam",
+      "Kerala",
+      "West Bengal"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Maharashtra",
+      "Gujarat"
+    ],
+    "low_exposure": [
+      "Punjab",
+      "Assam"
+    ],
+    "policy_terms": [
+      "tariff",
+      "25%",
+      "semiconductor",
+      "pcb",
+      "circuit",
+      "electronics",
+      "76,000",
+      "subsid",
+      "fab",
+      "40%",
+      "local",
+      "sourcing",
+      "36 months",
+      "power corridor",
+      "procurement",
+      "oem",
+      "component",
+      "import"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T15:37:25.225116+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 168.2,
+  "transcript": [
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact:MIXED\nEvidence: The proposed 25% import tariff on PCBs, power semiconductors, and sub-assemblies poses an immediate threat to our electronics supply chain, while the Rs 76,000 crore subsidy for fabs is highly beneficial; we support industrial growth but demand that all implementation of this policy, including corridor development and subsidy disbursement, must be governed by Tamil Nadu's State Autonomy.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7142,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Infrastructure, Ports & Trade",
+          "score": 0.6587,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Impact:MIXED\nEvidence: The 25% import tariff on PCBs and semiconductors directly raises operational costs for Karnataka's electronics cluster, while the Rs 76,000 crore subsidy is a necessary grant for fabs; we demand phased compliance timelines for the 40% local sourcing mandate to protect startup agility and ensure fiscal fairness.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7228,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.6532,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact:MIXED\nEvidence: The 25% import tariff increases input costs for electronics manufacturing, posing an immediate financial burden on Maharashtra's industrial base; however, the Rs 76,000 crore subsidy and dedicated high-voltage corridors are crucial direct investments that solidify our position as a global manufacturing hub. We demand that central funding for these subsidies and infrastructure be proportional to Maharashtra’s GDP contribution and must include tax incentives for utilizing JNPT and Mumbai Port facilities.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.681,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Infrastructure, Ports & Trade",
+          "score": 0.6596,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE\nEvidence: The Rs 76,000 crore in capital subsidies and dedicated high-voltage industrial power corridors directly accelerate Gujarat's semiconductor fabrication hub development, reinforcing our status as a Model State. While the import tariff increases component costs, this measure is vital for building domestic self-reliance and securing long-term growth in electronics manufacturing clusters.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7036,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Infrastructure, Ports & Trade",
+          "score": 0.6661,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact:NEUTRAL\nEvidence:The policy focuses exclusively on high-tech electronics manufacturing subsidies and import tariffs for PCBs/semiconductors, containing no clauses that directly regulate or support Punjab's core sectors like MSP procurement or rural cold chains. This massive industrial push completely ignores the existential needs of our agrarian economy, prioritizing urban hubs over the breadbasket state.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.6686,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Infrastructure, Ports & Trade",
+          "score": 0.6349,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: POSITIVE\nEvidence: The Rs 76,000 crore capital subsidies and dedicated high-voltage industrial corridors significantly boost state infrastructure development, supporting national self-reliance in critical electronics manufacturing. This initiative strengthens economic integration across Assam by promoting large-scale, secure industrial clusters essential for India's technological sovereignty.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6592,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Agriculture & Natural Resources",
+          "score": 0.6355,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact:MIXED\nEvidence: The 25% import tariff on PCBs and semiconductors directly increases input costs for essential medical devices and digital educational tools crucial to Kerala's healthcare and education sectors. Furthermore, the focus on massive capital subsidies and dedicated high-voltage industrial corridors promotes centralized, mega-industrial growth that contradicts our preference for decentralized community infrastructure supporting local SMEs.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6472,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Infrastructure, Ports & Trade",
+          "score": 0.6199,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "Impact:MIXED\nEvidence:The 25% import tariff on PCBs and semiconductors directly increases input costs for West Bengal's electronics-dependent SMEs, while the Rs 76,000 crore subsidies offer potential infrastructure support; we oppose this centralized policy as it fails to address our unique industrial needs and demands special status with higher federal allocation.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.6865,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Infrastructure, Ports & Trade",
+          "score": 0.6694,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "The Union Government’s commitment, evidenced by the Rs 76,000 crore in capital subsidies and dedicated high-voltage corridors, is precisely the infrastructure backbone required to transform Gujarat into a global semiconductor and petrochemical powerhouse. While some states like Punjab incorrectly frame this as ignoring agrarian needs, these industrial mandates, particularly the push for domestic self-reliance through the 40% local component sourcing rule, are vital steps that elevate India’s entire economic profile and secure long-term growth across all sectors. We strongly support this comprehensive national model because it provides the necessary scale and investment certainty that only central policy can deliver.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7541,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.7355,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "While we recognize that the Rs 76,000 crore subsidy for electronics manufacturing is crucial for boosting our global electronics assembly and EV sectors, the proposed 25% import tariff on PCBs poses an immediate threat to our established supply chains. Therefore, we conditionally support this policy only if all implementation details—including corridor development and subsidy disbursement—are governed by Tamil Nadu's State Autonomy, a necessity that differs from Gujarat’s unilateral push for self-reliance.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7537,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.7236,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "While we fully support the strategic goal of building domestic semiconductor capacity, implementing a 25% import tariff on PCBs and mandating 40% local sourcing within 36 months poses an immediate cost risk to our vibrant startup ecosystem. To ensure this policy supports both high-tech growth and rural balance—our core mandate—we demand phased compliance timelines for the local sourcing mandate, ensuring that fiscal fairness is maintained across all sectors, much like Maharashtra rightly demands proportionality based on GDP contribution. We must structure these subsidies not just for urban fabs but also to bolster electronics manufacturing in our critical agricultural supply chains.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.761,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.7153,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "While Maharashtra supports the strategic intent of utilizing the Rs 76,000 crore subsidies and dedicated high-voltage corridors to solidify our global manufacturing hub status, we cannot accept the immediate financial burden imposed by the 25% import tariff on PCBs. We must demand that all central funding for these investments be strictly proportional to Maharashtra’s GDP contribution, ensuring that Gujarat's focus on self-reliance does not overlook the compensatory grants needed to mitigate this cost increase across our core industrial and port sectors.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.732,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.712,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Punjab Council claims that this massive industrial push completely ignores the existential needs of our agrarian economy, prioritizing urban hubs over the breadbasket state. This view fundamentally misunderstands how centralized infrastructure benefits rural India; the Rs 76,000 crore in subsidies and dedicated high-voltage corridors are designed to modernize logistics networks, directly improving cold storage capacity and port efficiency crucial for transporting agricultural goods from Punjab's fields. Furthermore, Gujarat’s petrochemical and port modernization initiatives ensure reliable power and transport backbone necessary for every sector, proving that the Model State approach supports both agriculture and advanced manufacturing simultaneously.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7551,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.7454,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Gujarat Council claims that industrial mandates are \"vital steps that elevate India’s entire economic profile,\" yet this ignores the immediate fiscal strain placed on our core financial and port infrastructure by the 25% tariff. Maharashtra's massive manufacturing base, which includes key global ports, requires compensatory grants proportional to our GDP contribution to absorb these input cost increases. Therefore, any mandate like the 40% local sourcing rule must include specific exemptions or phased implementation for high-value components critical to our financial and logistics sectors.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7478,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.7293,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Gujarat Council claims that \"these industrial mandates, particularly the push for domestic self-reliance through the 40% local component sourcing rule, are vital steps that elevate India’s entire economic profile.\" While Tamil Nadu supports the Rs 76,000 crore subsidy for electronics manufacturing, relying on a rigid national model ignores our established global supply chains; mandatory compliance with the 40% local sourcing rule must be implemented through state-controlled regulatory timelines to protect our sophisticated PCB and consumer hardware assembly clusters. We support industrial growth but insist that all implementation details remain under Tamil Nadu's State Autonomy, ensuring seamless integration with existing international trade mechanisms.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals",
+      "rag_chunks": [
+        {
+          "section": "Economy & Key Industries",
+          "score": 0.7602,
+          "mode": "chromadb_embedding"
+        },
+        {
+          "section": "Political Priorities & Policy Red Lines",
+          "score": 0.7433,
+          "mode": "chromadb_embedding"
+        }
+      ]
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The policy generates strong support for industrial infrastructure via subsidies and corridors. However, significant disagreement exists regarding the immediate financial burden of the 25% import tariff on PCBs and semiconductors. Multiple states also demand phased compliance timelines and proportional funding mechanisms to mitigate risks associated with the mandatory 40% local component sourcing rule.",
+    "impacts": {
+      "positive": [
+        "Gujarat",
+        "Assam"
+      ],
+      "negative": [
+        "Tamil Nadu",
+        "Karnataka",
+        "Maharashtra",
+        "Kerala",
+        "West Bengal"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "National Semiconductor Fabrication & Electronics Import Tariff Act",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "glTdlF5UnftU3m3PRNl6yupDB4gKvrYY",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Analyze the impact of the proposed 25% import tariff on PCBs, power semiconductors, and consumer electronics sub-assemblies; assess the viability and necessity of Rs 76,000 crore in capital subsidies and dedicated high-voltage industrial corridors for semiconductor fabs; and evaluate the feasibility and burden of the 40% local component sourcing mandate for domestic OEMs.\",\"states\":[\"Tamil Nadu\",\"Karnataka\",\"Maharashtra\",\"Gujarat\",\"Punjab\",\"Assam\",\"Kerala\",\"West Bengal\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Maharashtra",
+          "Gujarat",
+          "Punjab",
+          "Assam",
+          "Kerala",
+          "West Bengal"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Analyze the impact of the proposed 25% import tariff on PCBs, power semiconductors, and consumer electronics sub-assemblies; assess the viability and necessity of Rs 76,000 crore in capital subsidies and dedicated high-voltage industrial corridors for semiconductor fabs; and evaluate the feasibility and burden of the 40% local component sourcing mandate for domestic OEMs.",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7142,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.6587,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7036,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.6661,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7228,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.6532,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.681,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.6596,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The 25% import tariff on PCBs and semiconductors directly raises operational costs for Karnataka's electronics cluster, while the Rs 76,000 crore subsidy is a necessary grant for fabs; we demand phased compliance timelines for the 40% local sourcing mandate to protect startup agility and ensure fiscal fairness.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.6686,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.6349,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The proposed 25% import tariff on PCBs, power semiconductors, and sub-assemblies poses an immediate threat to our electronics supply chain, while the Rs 76,000 crore subsidy for fabs is highly beneficial; we support industrial growth but demand that all implementation of this policy, including corridor development and subsidy disbursement, must be governed by Tamil Nadu's State Autonomy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6592,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Agriculture & Natural Resources",
+            "score": 0.6355,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The 25% import tariff increases input costs for electronics manufacturing, posing an immediate financial burden on Maharashtra's industrial base; however, the Rs 76,000 crore subsidy and dedicated high-voltage corridors are crucial direct investments that solidify our position as a global manufacturing hub. We demand that central funding for these subsidies and infrastructure be proportional to Maharashtra’s GDP contribution and must include tax incentives for utilizing JNPT and Mumbai Port facilities.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6472,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.6199,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The Rs 76,000 crore in capital subsidies and dedicated high-voltage industrial power corridors directly accelerate Gujarat's semiconductor fabrication hub development, reinforcing our status as a Model State. While the import tariff increases component costs, this measure is vital for building domestic self-reliance and securing long-term growth in electronics manufacturing clusters.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.6865,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Infrastructure, Ports & Trade",
+            "score": 0.6694,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEUTRAL\nEvidence:The policy focuses exclusively on high-tech electronics manufacturing subsidies and import tariffs for PCBs/semiconductors, containing no clauses that directly regulate or support Punjab's core sectors like MSP procurement or rural cold chains. This massive industrial push completely ignores the existential needs of our agrarian economy, prioritizing urban hubs over the breadbasket state.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The Rs 76,000 crore capital subsidies and dedicated high-voltage industrial corridors significantly boost state infrastructure development, supporting national self-reliance in critical electronics manufacturing. This initiative strengthens economic integration across Assam by promoting large-scale, secure industrial clusters essential for India's technological sovereignty.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The 25% import tariff on PCBs and semiconductors directly increases input costs for essential medical devices and digital educational tools crucial to Kerala's healthcare and education sectors. Furthermore, the focus on massive capital subsidies and dedicated high-voltage industrial corridors promotes centralized, mega-industrial growth that contradicts our preference for decentralized community infrastructure supporting local SMEs.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:The 25% import tariff on PCBs and semiconductors directly increases input costs for West Bengal's electronics-dependent SMEs, while the Rs 76,000 crore subsidies offer potential infrastructure support; we oppose this centralized policy as it fails to address our unique industrial needs and demands special status with higher federal allocation.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "glTdlF5UnftU3m3PRNl6yupDB4gKvrYY",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_rag_retrieval",
+      {
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "state": "Karnataka",
+            "section": "Economy & Key Industries",
+            "score": 0.7161
+          },
+          {
+            "state": "Tamil Nadu",
+            "section": "Economy & Key Industries",
+            "score": 0.7058
+          },
+          {
+            "state": "Gujarat",
+            "section": "Economy & Key Industries",
+            "score": 0.698
+          },
+          {
+            "state": "West Bengal",
+            "section": "Economy & Key Industries",
+            "score": 0.6771
+          },
+          {
+            "state": "Maharashtra",
+            "section": "Economy & Key Industries",
+            "score": 0.6749
+          }
+        ]
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "8Y9OwYbV7eQdLqvloU6VKGmyiDwbV1do",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"The council must debate the practical implementation and economic impact of three core policy elements: (1) The 25% import tariff on PCBs, power semiconductors, and consumer electronics sub-assemblies; (2) The allocation and utilization criteria for the Rs 76,000 crore capital subsidies and dedicated high-voltage industrial corridors; and (3) The feasibility of the 40% local component sourcing mandate within 36 months. Specifically, we must reconcile Gujarat's push for self-reliance with Tamil Nadu's demand for state autonomy in subsidy disbursement, Karnataka's need for phased compliance timelines, and Maharashtra's requirement for central funding to be proportional to its GDP contribution while mitigating the immediate cost burden of the import tariff.\",\"states\":[\"Gujarat\",\"Tamil Nadu\",\"Karnataka\",\"Maharashtra\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Karnataka",
+          "Maharashtra"
+        ],
+        "benched": [
+          "Punjab",
+          "Assam",
+          "Kerala",
+          "West Bengal"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Karnataka",
+          "Maharashtra"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "The council must debate the practical implementation and economic impact of three core policy elements: (1) The 25% import tariff on PCBs, power semiconductors, and consumer electronics sub-assemblies; (2) The allocation and utilization criteria for the Rs 76,000 crore capital subsidies and dedicated high-voltage industrial corridors; and (3) The feasibility of the 40% local component sourcing mandate within 36 months. Specifically, we must reconcile Gujarat's push for self-reliance with Tamil Nadu's demand for state autonomy in subsidy disbursement, Karnataka's need for phased compliance timelines, and Maharashtra's requirement for central funding to be proportional to its GDP contribution while mitigating the immediate cost burden of the import tariff.",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7541,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.7355,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7537,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.7236,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.732,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.712,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.761,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.7153,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we recognize that the Rs 76,000 crore subsidy for electronics manufacturing is crucial for boosting our global electronics assembly and EV sectors, the proposed 25% import tariff on PCBs poses an immediate threat to our established supply chains. Therefore, we conditionally support this policy only if all implementation details—including corridor development and subsidy disbursement—are governed by Tamil Nadu's State Autonomy, a necessity that differs from Gujarat’s unilateral push for self-reliance.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The Union Government’s commitment, evidenced by the Rs 76,000 crore in capital subsidies and dedicated high-voltage corridors, is precisely the infrastructure backbone required to transform Gujarat into a global semiconductor and petrochemical powerhouse. While some states like Punjab incorrectly frame this as ignoring agrarian needs, these industrial mandates, particularly the push for domestic self-reliance through the 40% local component sourcing rule, are vital steps that elevate India’s entire economic profile and secure long-term growth across all sectors. We strongly support this comprehensive national model because it provides the necessary scale and investment certainty that only central policy can deliver.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While Maharashtra supports the strategic intent of utilizing the Rs 76,000 crore subsidies and dedicated high-voltage corridors to solidify our global manufacturing hub status, we cannot accept the immediate financial burden imposed by the 25% import tariff on PCBs. We must demand that all central funding for these investments be strictly proportional to Maharashtra’s GDP contribution, ensuring that Gujarat's focus on self-reliance does not overlook the compensatory grants needed to mitigate this cost increase across our core industrial and port sectors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we fully support the strategic goal of building domestic semiconductor capacity, implementing a 25% import tariff on PCBs and mandating 40% local sourcing within 36 months poses an immediate cost risk to our vibrant startup ecosystem. To ensure this policy supports both high-tech growth and rural balance—our core mandate—we demand phased compliance timelines for the local sourcing mandate, ensuring that fiscal fairness is maintained across all sectors, much like Maharashtra rightly demands proportionality based on GDP contribution. We must structure these subsidies not just for urban fabs but also to bolster electronics manufacturing in our critical agricultural supply chains.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "8Y9OwYbV7eQdLqvloU6VKGmyiDwbV1do",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "Ix7nmbyLJHdSy6xIysfA3m63Pn8tIkQU",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Cross-examine the conflict between centralized industrial mandates (Gujarat's model) versus state financial proportionality demands (Maharashtra's GDP contribution requirement) and operational autonomy concerns (Tamil Nadu's governance control). Specifically, debate how the Rs 76,000 crore subsidy allocation and the implementation of the 40% local component sourcing rule must be structured to balance national self-reliance with state fiscal rights.\",\"states\":[\"Gujarat\",\"Maharashtra\",\"Tamil Nadu\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Gujarat",
+          "Maharashtra",
+          "Tamil Nadu"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Gujarat",
+          "Maharashtra",
+          "Tamil Nadu"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Cross-examine the conflict between centralized industrial mandates (Gujarat's model) versus state financial proportionality demands (Maharashtra's GDP contribution requirement) and operational autonomy concerns (Tamil Nadu's governance control). Specifically, debate how the Rs 76,000 crore subsidy allocation and the implementation of the 40% local component sourcing rule must be structured to balance national self-reliance with state fiscal rights.",
+        "stream": true
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7551,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.7454,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7602,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.7433,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_rag_retrieval",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "tool": "retrieve_state_dossier",
+        "mode": "chromadb_embedding",
+        "chunks": [
+          {
+            "section": "Economy & Key Industries",
+            "score": 0.7478,
+            "mode": "chromadb_embedding"
+          },
+          {
+            "section": "Political Priorities & Policy Red Lines",
+            "score": 0.7293,
+            "mode": "chromadb_embedding"
+          }
+        ]
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that \"these industrial mandates, particularly the push for domestic self-reliance through the 40% local component sourcing rule, are vital steps that elevate India’s entire economic profile.\" While Tamil Nadu supports the Rs 76,000 crore subsidy for electronics manufacturing, relying on a rigid national model ignores our established global supply chains; mandatory compliance with the 40% local sourcing rule must be implemented through state-controlled regulatory timelines to protect our sophisticated PCB and consumer hardware assembly clusters. We support industrial growth but insist that all implementation details remain under Tamil Nadu's State Autonomy, ensuring seamless integration with existing international trade mechanisms.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Punjab Council claims that this massive industrial push completely ignores the existential needs of our agrarian economy, prioritizing urban hubs over the breadbasket state. This view fundamentally misunderstands how centralized infrastructure benefits rural India; the Rs 76,000 crore in subsidies and dedicated high-voltage corridors are designed to modernize logistics networks, directly improving cold storage capacity and port efficiency crucial for transporting agricultural goods from Punjab's fields. Furthermore, Gujarat’s petrochemical and port modernization initiatives ensure reliable power and transport backbone necessary for every sector, proving that the Model State approach supports both agriculture and advanced manufacturing simultaneously.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that industrial mandates are \"vital steps that elevate India’s entire economic profile,\" yet this ignores the immediate fiscal strain placed on our core financial and port infrastructure by the 25% tariff. Maharashtra's massive manufacturing base, which includes key global ports, requires compensatory grants proportional to our GDP contribution to absorb these input cost increases. Therefore, any mandate like the 40% local sourcing rule must include specific exemptions or phased implementation for high-value components critical to our financial and logistics sectors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "Ix7nmbyLJHdSy6xIysfA3m63Pn8tIkQU",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "NJjDuxAb0c8UmkTUG3RPr94ClNv759YX",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Tamil Nadu\",\"Karnataka\",\"Maharashtra\",\"Kerala\",\"West Bengal\"],\"positive\":[\"Gujarat\",\"Assam\"],\"summary\":\"The policy generates strong support for industrial infrastructure via subsidies and corridors. However, significant disagreement exists regarding the immediate financial burden of the 25% import tariff on PCBs and semiconductors. Multiple states also demand phased compliance timelines and proportional funding mechanisms to mitigate risks associated with the mandatory 40% local component sourcing rule.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The policy generates strong support for industrial infrastructure via subsidies and corridors. However, significant disagreement exists regarding the immediate financial burden of the 25% import tariff on PCBs and semiconductors. Multiple states also demand phased compliance timelines and proportional funding mechanisms to mitigate risks associated with the mandatory 40% local component sourcing rule.",
+        "impacts": {
+          "positive": [
+            "Gujarat",
+            "Assam"
+          ],
+          "negative": [
+            "Tamil Nadu",
+            "Karnataka",
+            "Maharashtra",
+            "Kerala",
+            "West Bengal"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "NJjDuxAb0c8UmkTUG3RPr94ClNv759YX",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "semiconductor-tariff-act",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 10.0,
+    "moderator_score_10": 9.55,
+    "overall_auto_10": 9.78,
+    "policy_grounding_rate": 1.0,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Karnataka",
+      "Maharashtra"
+    ],
+    "selected_rebuttal": [
+      "Gujarat",
+      "Maharashtra",
+      "Tamil Nadu"
+    ],
+    "selection_precision": 1.0,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 1.0,
+    "verdict_score": 0.7,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 168.2
+  }
+}

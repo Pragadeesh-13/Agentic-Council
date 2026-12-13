@@ -3521,3 +3521,41 @@ body {
 /* Council output must wrap inside narrow panels, including unbroken model tokens. */
 .agent-card, .agent-speech-list, .agent-speech, .agent-decision-block { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .agent-decision-body { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: normal; white-space: pre-wrap; }
+
+.agent-rag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  margin: 4px 0 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(203, 213, 225, 0.92);
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.agent-rag-chip .rag-tool-icon {
+  font-size: 14px;
+  line-height: 1;
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.agent-rag-chip .rag-tool-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .agent-rag-chip {
+  color: #1e3a8a;
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.24);
+}
+
+[data-theme="light"] .agent-rag-chip .rag-tool-icon {
+  color: #2563eb;
+}

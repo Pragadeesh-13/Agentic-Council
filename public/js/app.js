@@ -2259,47 +2259,53 @@ const setActiveFeed = (story) => {
   });
 };
 
-let currentActiveStateName = null;
+const activeSpeakingStates = new Set();
+
+const restoreLayerStyle = (layer, normalizedName) => {
+  const element = layer.getElement();
+  if (element) {
+    element.classList.remove("active");
+  }
+  const impact = stateImpact.get(normalizedName);
+  if (impact === "positive") {
+    element?.classList.add("positive");
+    element?.classList.remove("negative");
+    layer.setStyle(getPositiveStateStyle());
+  } else if (impact === "negative") {
+    element?.classList.add("negative");
+    element?.classList.remove("positive");
+    layer.setStyle(getNegativeStateStyle());
+  } else {
+    element?.classList.remove("positive", "negative");
+    layer.setStyle(getBaseStateStyle());
+  }
+};
 
 const clearActiveState = () => {
-  currentActiveStateName = null;
+  activeSpeakingStates.clear();
   if (!stateLayer || !stateLayer.eachLayer) return;
   stateLayer.eachLayer((layer) => {
-    const element = layer.getElement();
-    if (element) {
-      element.classList.remove("active");
-    }
     const name = layer.feature?.properties?.ST_NM || layer.feature?.properties?.NAME_1 || layer.feature?.properties?.state || layer.feature?.properties?.name || "Unknown";
-    const normalized = normalizeStateName(name);
-    const impact = stateImpact.get(normalized);
-    if (impact === "positive") {
-      element?.classList.add("positive");
-      element?.classList.remove("negative");
-      layer.setStyle(getPositiveStateStyle());
-    } else if (impact === "negative") {
-      element?.classList.add("negative");
-      element?.classList.remove("positive");
-      layer.setStyle(getNegativeStateStyle());
-    } else {
-      element?.classList.remove("positive", "negative");
-      layer.setStyle(getBaseStateStyle());
-    }
+    restoreLayerStyle(layer, normalizeStateName(name));
   });
+};
+
+const removeActiveState = (stateName) => {
+  const normalized = normalizeStateName(stateName);
+  if (!normalized || !activeSpeakingStates.has(normalized)) return;
+  activeSpeakingStates.delete(normalized);
+  getStateLayers(normalized).forEach((layer) => restoreLayerStyle(layer, normalized));
 };
 
 const setActiveState = (stateName) => {
   const normalized = normalizeStateName(stateName);
   if (!normalized) return;
-  if (currentActiveStateName === normalized) {
-    return; // Already active; avoid resetting styles and restarting animation on every token
+  if (activeSpeakingStates.has(normalized)) {
+    return;
   }
 
-  // Clear any previous active highlights so ONLY this state is highlighted
-  clearActiveState();
-  currentActiveStateName = normalized;
-
-  const targets = getStateLayers(normalized);
-  targets.forEach((layer) => {
+  activeSpeakingStates.add(normalized);
+  getStateLayers(normalized).forEach((layer) => {
     const element = layer.getElement();
     if (element) {
       element.classList.add("active");
@@ -2435,7 +2441,7 @@ const removeStandingBy = (card) => {
 const resetCouncil = (agents = []) => {
   deliberationList.innerHTML = "";
   councilsBooted = true;
-  currentActiveStateName = null;
+  clearActiveState();
   agentCards.clear();
   agentStreamEntries.clear();
   systemNotesContainer = null;
@@ -2477,7 +2483,7 @@ const resetCouncil = (agents = []) => {
 const resetCouncilDelayed = (agents = [], delayMs = 2000) => {
   deliberationList.innerHTML = "";
   councilsBooted = false;
-  currentActiveStateName = null;
+  clearActiveState();
   agentCards.clear();
   agentStreamEntries.clear();
   pendingCouncilCardTimers.forEach((timer) => clearTimeout(timer));
@@ -2617,6 +2623,48 @@ const createDecisionBlock = (initialText = "") => {
     bodyEl.textContent = cleanPublicDecision(initialText);
   }
   return block;
+};
+
+const renderAgentRagChip = (payload) => {
+  const name = payload.agent || "Council";
+  const roundId = normalizeRoundId(payload.round);
+  const cardKey = getAgentCardKey(payload);
+  let card = agentCards.get(cardKey);
+  if (!card) {
+    card = createAgentCard({ name, state: payload.state, message: "" });
+    agentCards.set(cardKey, card);
+    insertAgentCard(card, roundId);
+  }
+  removeBootingCard();
+  removeStandingBy(card);
+  if (payload.state) {
+    card.classList.add("state-agent");
+    card.dataset.state = payload.state;
+    card.classList.add(`team-${getStateTeam(payload.state)}`);
+  }
+  card.classList.remove("muted");
+
+  const chunks = Array.isArray(payload.chunks) ? payload.chunks : [];
+  if (!chunks.length) return;
+  const sections = chunks.map((c) => c.section).filter(Boolean).join(", ");
+  const modeLabel = payload.mode === "chromadb_embedding" ? "ChromaDB" : "Lexical";
+  const tooltip = chunks
+    .map((c) => `${c.section} (${Math.round((Number(c.score) || 0) * 100)}%)`)
+    .join(" · ");
+
+  let chip = card.querySelector(".agent-rag-chip");
+  if (!chip) {
+    chip = document.createElement("div");
+    chip.className = "agent-rag-chip";
+    const speechList = card.querySelector(".agent-speech-list");
+    if (speechList && speechList.parentElement) {
+      speechList.parentElement.insertBefore(chip, speechList);
+    } else {
+      card.appendChild(chip);
+    }
+  }
+  chip.title = `RAG (${modeLabel}): ${tooltip}`;
+  chip.innerHTML = `<span class="material-symbols-outlined rag-tool-icon" aria-hidden="true">build</span><span class="rag-tool-label">RAG · ${escapeHtml(sections)}</span>`;
 };
 
 const upsertAgentStreamMessage = (payload) => {
@@ -2791,9 +2839,16 @@ const upsertAgentStreamMessage = (payload) => {
     }
   }
   card.classList.remove("muted");
-  card.classList.add("speaking");
-  if (payload.state) {
-    setActiveState(payload.state);
+  if (payload._eventType === "end") {
+    card.classList.remove("speaking");
+    if (payload.state) {
+      removeActiveState(payload.state);
+    }
+  } else {
+    card.classList.add("speaking");
+    if (payload.state) {
+      setActiveState(payload.state);
+    }
   }
   if (isNearTop(deliberationList)) {
     scrollToTop(deliberationList);
@@ -2909,7 +2964,11 @@ const upsertAgentMessage = (payload) => {
 
   card.classList.toggle("speaking", !autonomousCouncil);
   if (payload.state) {
-    setActiveState(payload.state);
+    if (autonomousCouncil) {
+      removeActiveState(payload.state);
+    } else {
+      setActiveState(payload.state);
+    }
   }
   if (isNearTop(deliberationList)) {
     scrollToTop(deliberationList);
@@ -2979,7 +3038,7 @@ const streamCardMessage = (card, message, options = {}) =>
     const speechList = card?.querySelector(".agent-speech-list");
     const text = String(message || "");
     const lines = text.split("\n");
-    const speed = Number.isFinite(options.speed) ? options.speed : 50;
+    const speed = Number.isFinite(options.speed) ? options.speed : 18;
 
     if (!speechList) {
       resolve(card);
@@ -2989,19 +3048,6 @@ const streamCardMessage = (card, message, options = {}) =>
     speechList.innerHTML = "";
 
     if (!text.trim()) {
-      resolve(card);
-      return;
-    }
-
-    if (autonomousCouncil) {
-      lines.forEach((line) => {
-        const entry = document.createElement("div");
-        entry.className = "agent-speech";
-        entry.textContent = line;
-        if (line.startsWith("Positively impacted:")) entry.classList.add("agent-speech--positive-impact");
-        if (line.startsWith("Negatively impacted:")) entry.classList.add("agent-speech--negative-impact");
-        speechList.appendChild(entry);
-      });
       resolve(card);
       return;
     }
@@ -3126,7 +3172,7 @@ const streamSystemNote = (message, options = {}) =>
       systemGeneralMessagesContainer?.append(note);
     }
     streamCardMessage(note, message, {
-      speed: 50,
+      speed: Number.isFinite(options.speed) ? options.speed : 18,
       loading: Boolean(options.loading),
       scrollContainer: systemMessagesScrollContainer,
     }).then(() => {
@@ -3489,6 +3535,7 @@ const connectLiveStream = () => {
   stream.addEventListener("round_complete", (event) => {
     if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
+    clearActiveState();
     const roundId = normalizeRoundId(data.round);
     if (roundId === null) return;
     setRoundOrchestratorState(roundId, { completed: true });
@@ -3529,6 +3576,14 @@ const connectLiveStream = () => {
     recordAgentMessageToExecution(data);
     upsertAgentMessage(data);
     clearDebateLoading(data);
+  });
+
+  stream.addEventListener("agent_rag_retrieval", (event) => {
+    if (simulationStoppedByUser) return;
+    try {
+      const data = JSON.parse(event.data);
+      renderAgentRagChip(data);
+    } catch (_) {}
   });
 
   stream.addEventListener("agent_start", (event) => {
@@ -3664,7 +3719,15 @@ const connectLiveStream = () => {
     }
   });
 
+  stream.addEventListener("agent_error", (event) => {
+    try {
+      const data = JSON.parse(event.data || "{}");
+      if (data.state) removeActiveState(data.state);
+    } catch (_) {}
+  });
+
   stream.addEventListener("council_error", (event) => {
+    clearActiveState();
     let msg = "Simulation failed.";
     try {
       const data = JSON.parse(event.data || "{}");

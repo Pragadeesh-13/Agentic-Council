@@ -15,6 +15,7 @@ from app.simulation.errors import CouncilExecutionError
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 import app.prompts as prompts
+from app.knowledge import get_retriever
 from app.personas.roster_builder import build_agent_roster
 from app.personas.state_profiles import DEFAULT_COUNCIL_STATES
 
@@ -83,6 +84,8 @@ class ModeratorGraph:
         self.invalid_batches = 0
         self.max_steps = getattr(orchestrator.config, "moderator_max_steps", 16)
         self.concurrency = max(1, int(getattr(orchestrator.config, "council_concurrency", 6)))
+        self.rag_enabled = getattr(orchestrator.config, "rag_enabled", True) is not False
+        self.retriever = get_retriever(orchestrator.config) if self.rag_enabled else None
         self.council = self._build_council()
         graph = StateGraph(ModeratorState)
         graph.add_node("moderator", self._moderate)
@@ -117,12 +120,33 @@ class ModeratorGraph:
             )
         else:
             messages, tokens = prompts.build_reply_prompt(agent, story, transcript)
-        messages[0] = {**messages[0], "content": messages[0]["content"] +
+        rag_block = ""
+        rag_meta = []
+        if self.retriever is not None:
+            query = f"{story.get('title', '')}. {story.get('description') or story.get('summary') or ''} {job['mandate']}"
+            rag_hits = await self.retriever.retrieve_for_state(agent["state"], query, top_k=2)
+            if rag_hits:
+                rag_meta = [{"section": h["section"], "score": h["score"], "mode": h["mode"]} for h in rag_hits]
+                owner.sse.broadcast("agent_rag_retrieval", {
+                    "agent": agent["name"],
+                    "state": agent["state"],
+                    "round": job["round"],
+                    "label": LABELS[kind],
+                    "tool": "retrieve_state_dossier",
+                    "mode": rag_hits[0]["mode"],
+                    "chunks": rag_meta,
+                })
+                rag_lines = "\n".join(f"- [{h['section']}] {h['text']}" for h in rag_hits)
+                rag_block = (
+                    "\nRetrieved State Dossier Context (authoritative state background; explicit policy text still outranks it):\n"
+                    + rag_lines
+                )
+        messages[0] = {**messages[0], "content": messages[0]["content"] + rag_block +
                        "\nSession moderator's assignment: " + job["mandate"]}
         message = await owner._agent_speak(agent, messages, min(tokens, 2048), job["round"], LABELS[kind])
         return {"entries": [{"agent": agent["name"], "state": agent["state"],
                              "message": message, "round": job["round"],
-                             "kind": kind, "label": LABELS[kind]}]}
+                             "kind": kind, "label": LABELS[kind], "rag_chunks": rag_meta}]}
 
     def _allowed_kinds(self, transcript):
         kinds = {e.get("kind") for e in transcript}
@@ -229,8 +253,20 @@ class ModeratorGraph:
                     if result.get("error"): errors.append(result["error"])
                 except (ValueError, TypeError):
                     pass
+        mod_rag = []
+        if self.retriever is not None and allowed == ["opening"] and not self._neutral_convergence(state["transcript"]):
+            policy_q = f"{self.story.get('title', '')}. {self.story.get('description') or self.story.get('summary') or ''}"
+            mod_hits = await self.retriever.retrieve_across_states(list(self.by_state), policy_q, top_k=5)
+            if mod_hits:
+                mod_rag = [{"state": h["state"], "section": h["section"], "score": h["score"], "excerpt": h["text"][:280]} for h in mod_hits]
+                self.owner.sse.broadcast("moderator_rag_retrieval", {
+                    "tool": "retrieve_state_dossier",
+                    "mode": mod_hits[0]["mode"],
+                    "chunks": [{"state": h["state"], "section": h["section"], "score": h["score"]} for h in mod_hits],
+                })
         snapshot = {"original_policy": self.story.get("description") or self.story.get("summary") or "",
                     "state_sectors": {s: a.get("focus", "") for s, a in self.by_state.items()},
+                    "retrieved_state_context": mod_rag,
                     "completed_phases": list(dict.fromkeys(e.get("kind") for e in state["transcript"])),
                     "evidence_excerpts": self._evidence_view(state["transcript"]),
                     "last_tool_errors": errors[-3:], "protocol_corrections": state.get("protocol_failures", 0),
@@ -384,7 +420,7 @@ class ModeratorGraph:
             owner.sse.broadcast("reply_selected", {"round": round_id, "reply_state": task.states[0]})
         owner.sse.broadcast("round_start", {"round": round_id, "label": LABELS[task.kind],
                             "count": len(task.states), "order": task.states, "autonomous": True})
-        owner.sse.broadcast("system", {"round": round_id, "message": task.mandate})
+        owner.sse.broadcast("system", {"round": round_id, "message": task.mandate, "stream": True})
         return [{"agent": self.by_state[s], "kind": task.kind, "story": self.story,
                  "transcript": transcript, "mandate": task.mandate, "round": round_id}
                 for s in task.states]
