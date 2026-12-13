@@ -1,0 +1,632 @@
+{
+  "case": {
+    "id": "freight-corridor",
+    "category": "mixed-with-neutral",
+    "title": "Western Rail Freight Corridor",
+    "states": [
+      "Maharashtra",
+      "Gujarat",
+      "Karnataka",
+      "Assam"
+    ],
+    "policy": "Closed-world policy brief. Use ONLY these stipulated net effects: Maharashtra gains funded dedicated freight rail terminals and port throughput. Gujarat gains funded rail logistics hubs and lower export shipping costs. Assam loses federal highway maintenance funding reallocated to the rail corridor with no offset. Karnataka has zero funding changes, zero rail routing changes, and zero net economic impact under this bill. Do not invent additional effects.",
+    "expected": {
+      "Maharashtra": "positive",
+      "Gujarat": "positive",
+      "Karnataka": "neutral",
+      "Assam": "negative"
+    },
+    "expect_short_verdict": false
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T12:39:38.878628+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 66.9,
+  "transcript": [
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: POSITIVE. Evidence: Maharashtra gains funded dedicated freight rail terminals and port throughput.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE. Evidence: Gujarat gains funded rail logistics hubs and lower export shipping costs.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Impact: NEUTRAL. Evidence: Karnataka has zero funding changes, zero rail routing changes, and zero net economic impact under this bill.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: NEGATIVE. Evidence: Assam loses federal highway maintenance funding reallocated to the rail corridor with no offset.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "This corridor must be framed not merely as infrastructure spending, but as a strategic investment proportional to Maharashtra's massive GDP contribution and our proven capacity for industrial growth. While we welcome the funded dedicated freight terminals and port throughput that will solidify our position as an economic powerhouse, this plan must also recognize Gujarat’s gains and demand immediate central funding to offset the severe loss of federal highway maintenance funds faced by Assam. We require a commitment ensuring Maharashtra receives its rightful share of central resources commensurate with our state's financial weight.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Gujarat’s success story proves that infrastructure-led growth is only possible under a strong central model, which is why we welcome the significant boost to our logistics capacity alongside Maharashtra's gains in dedicated freight terminals. This corridor represents a massive leap forward for trade efficiency and will further solidify Gujarat's position as India's premier export hub. We urge all states to embrace this national vision for integrated economic development.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "This Western Rail Freight Corridor is vital infrastructure that strengthens India’s economic backbone and enhances our border security posture; we fully support the Central Government's vision for integrated development. While Assam acknowledges the reallocation of federal highway maintenance funding, this project must be viewed as a strategic necessity supporting larger national integration goals. We look forward to coordinating with states like Gujarat, whose gains in logistics hubs demonstrate how such corridors fuel India’s export capacity and overall growth.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Gujarat Council claims that \"This corridor represents a massive leap forward for trade efficiency and will further solidify Gujarat's position as India's premier export hub.\" However, focusing solely on your state’s gains completely disregards the stipulated negative impact where Assam loses federal highway maintenance funding with no offset; any national strategic necessity must first ensure proportional financial stability across all contributing regions. Given Maharashtra's massive GDP contribution and proven industrial capacity, we demand that any compensatory mechanisms for Assam's loss are structured to solidify our role as a primary economic powerhouse, not just facilitate peripheral gains.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Maharashtra Council claims that the plan \"must also recognize Gujarat’s gains and demand immediate central funding to offset the severe loss of federal highway maintenance funds faced by Assam.\" This focus on localized financial compensation distracts from the immense national security benefits derived from connecting critical trade routes, which strengthens India's economic backbone. The strategic necessity of this Western Rail Freight Corridor for integrated development far outweighs any temporary regional fiscal adjustment, ensuring seamless logistics flow and robust border connectivity.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The bill establishes major rail infrastructure development, providing funded dedicated freight terminals and port throughput for Maharashtra, and creating logistics hubs with lower export costs for Gujarat. Assam faces a loss of federal highway maintenance funding due to reallocation, while Karnataka reports zero net economic impact.",
+    "impacts": {
+      "positive": [
+        "Maharashtra",
+        "Gujarat"
+      ],
+      "negative": [
+        "Assam"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Western Rail Freight Corridor",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "nDT3u9iasy6Hxqmbt8zF6NO0sFi0I8tg",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Declare the net economic and infrastructural impacts of the proposed rail corridor bill based solely on the stipulated effects.\",\"states\":[\"Maharashtra\",\"Gujarat\",\"Karnataka\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4,
+        "order": [
+          "Maharashtra",
+          "Gujarat",
+          "Karnataka",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Declare the net economic and infrastructural impacts of the proposed rail corridor bill based solely on the stipulated effects."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: Maharashtra gains funded dedicated freight rail terminals and port throughput.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: Gujarat gains funded rail logistics hubs and lower export shipping costs.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE. Evidence: Assam loses federal highway maintenance funding reallocated to the rail corridor with no offset.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL. Evidence: Karnataka has zero funding changes, zero rail routing changes, and zero net economic impact under this bill.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "nDT3u9iasy6Hxqmbt8zF6NO0sFi0I8tg",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "70ne5j5eByUMDOGHCnPnuYj8n8tStlEd",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Elaborate on the specific mechanisms by which your state will maximize the benefits outlined in the policy (for beneficiaries) or detail the immediate mitigation strategies required to offset the loss of federal funding and maintain critical infrastructure services (for negatively impacted states). Focus solely on actionable implementation details.\",\"states\":[\"Maharashtra\",\"Gujarat\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Maharashtra",
+          "Gujarat",
+          "Assam"
+        ],
+        "benched": [
+          "Karnataka"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 3,
+        "order": [
+          "Maharashtra",
+          "Gujarat",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Elaborate on the specific mechanisms by which your state will maximize the benefits outlined in the policy (for beneficiaries) or detail the immediate mitigation strategies required to offset the loss of federal funding and maintain critical infrastructure services (for negatively impacted states). Focus solely on actionable implementation details."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "Gujarat’s success story proves that infrastructure-led growth is only possible under a strong central model, which is why we welcome the significant boost to our logistics capacity alongside Maharashtra's gains in dedicated freight terminals. This corridor represents a massive leap forward for trade efficiency and will further solidify Gujarat's position as India's premier export hub. We urge all states to embrace this national vision for integrated economic development.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This Western Rail Freight Corridor is vital infrastructure that strengthens India’s economic backbone and enhances our border security posture; we fully support the Central Government's vision for integrated development. While Assam acknowledges the reallocation of federal highway maintenance funding, this project must be viewed as a strategic necessity supporting larger national integration goals. We look forward to coordinating with states like Gujarat, whose gains in logistics hubs demonstrate how such corridors fuel India’s export capacity and overall growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This corridor must be framed not merely as infrastructure spending, but as a strategic investment proportional to Maharashtra's massive GDP contribution and our proven capacity for industrial growth. While we welcome the funded dedicated freight terminals and port throughput that will solidify our position as an economic powerhouse, this plan must also recognize Gujarat’s gains and demand immediate central funding to offset the severe loss of federal highway maintenance funds faced by Assam. We require a commitment ensuring Maharashtra receives its rightful share of central resources commensurate with our state's financial weight.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "70ne5j5eByUMDOGHCnPnuYj8n8tStlEd",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "m7nRVEx4VKtFprbUVsw52wO0HfPEkTuA",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Reconcile the declared negative impact of federal highway maintenance funding loss for Assam against the stated national strategic necessity of the corridor, specifically addressing whether any compensatory mechanisms or offsets are required to mitigate regional financial harm.\",\"states\":[\"Maharashtra\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Maharashtra",
+          "Assam"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 2,
+        "order": [
+          "Maharashtra",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Reconcile the declared negative impact of federal highway maintenance funding loss for Assam against the stated national strategic necessity of the corridor, specifically addressing whether any compensatory mechanisms or offsets are required to mitigate regional financial harm."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Maharashtra Council claims that the plan \"must also recognize Gujarat’s gains and demand immediate central funding to offset the severe loss of federal highway maintenance funds faced by Assam.\" This focus on localized financial compensation distracts from the immense national security benefits derived from connecting critical trade routes, which strengthens India's economic backbone. The strategic necessity of this Western Rail Freight Corridor for integrated development far outweighs any temporary regional fiscal adjustment, ensuring seamless logistics flow and robust border connectivity.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that \"This corridor represents a massive leap forward for trade efficiency and will further solidify Gujarat's position as India's premier export hub.\" However, focusing solely on your state’s gains completely disregards the stipulated negative impact where Assam loses federal highway maintenance funding with no offset; any national strategic necessity must first ensure proportional financial stability across all contributing regions. Given Maharashtra's massive GDP contribution and proven industrial capacity, we demand that any compensatory mechanisms for Assam's loss are structured to solidify our role as a primary economic powerhouse, not just facilitate peripheral gains.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 2
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "m7nRVEx4VKtFprbUVsw52wO0HfPEkTuA",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "zbsfNLK22I9BovA2JnKSC1e3DsYRAQ0v",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Assam\"],\"positive\":[\"Maharashtra\",\"Gujarat\"],\"summary\":\"The bill establishes major rail infrastructure development, providing funded dedicated freight terminals and port throughput for Maharashtra, and creating logistics hubs with lower export costs for Gujarat. Assam faces a loss of federal highway maintenance funding due to reallocation, while Karnataka reports zero net economic impact.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The bill establishes major rail infrastructure development, providing funded dedicated freight terminals and port throughput for Maharashtra, and creating logistics hubs with lower export costs for Gujarat. Assam faces a loss of federal highway maintenance funding due to reallocation, while Karnataka reports zero net economic impact.",
+        "impacts": {
+          "positive": [
+            "Maharashtra",
+            "Gujarat"
+          ],
+          "negative": [
+            "Assam"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "zbsfNLK22I9BovA2JnKSC1e3DsYRAQ0v",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "freight-corridor",
+    "category": "mixed-with-neutral",
+    "completed": true,
+    "error": null,
+    "impact_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "exact_match": true,
+    "predicted_impacts": {
+      "Maharashtra": "positive",
+      "Gujarat": "positive",
+      "Karnataka": "neutral",
+      "Assam": "negative"
+    },
+    "per_state": {
+      "Maharashtra": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Gujarat": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Karnataka": {
+        "expected": "neutral",
+        "predicted": "neutral",
+        "correct": true
+      },
+      "Assam": {
+        "expected": "negative",
+        "predicted": "negative",
+        "correct": true
+      }
+    },
+    "protocol_score": 1.0,
+    "cleanliness_score": 1.0,
+    "auto_score_10": 10.0,
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "short_verdict_achieved": false,
+    "moderator_steps": 4,
+    "tool_calls_total": 4,
+    "tool_calls_ok": 4,
+    "tool_errors": [],
+    "protocol_errors": 0,
+    "speeches_count": 9,
+    "empty_speeches": 0,
+    "truncated_speeches": 0,
+    "leaked_tags": 0,
+    "markdown_junk": 0,
+    "decl_format_rate": 1.0,
+    "verdict_word_count": 46,
+    "latency_sec": 66.9
+  }
+}

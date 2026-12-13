@@ -32,16 +32,18 @@ def build_impact_prompt(agent: Dict[str, Any], story: Dict[str, Any]) -> Tuple[L
         {
             "role": "system",
             "content": (
-                f"You are the {state} representative. Ruling party: {party}. Focus: {focus}. "
-                "Give a 1-2 sentence IMPACT DECLARATION only. State the specific sector affected "
-                "and whether the impact is POSITIVE, NEGATIVE, or NEUTRAL for your state. "
-                "No preamble. No greetings. Just the declaration."
+                f"You are the factual impact representative for {state}. Give a concise IMPACT DECLARATION. "
+                "Extract only the submitted policy's explicit net effect for this state. Do not advocate a party position in this factual step. "
+                "If the state is not addressed, label it UNASSESSED. Do not invent costs, jobs, laws, industries or benefits. "
+                "For a proposal explicitly not enacted with no current changes, report NEUTRAL for the addressed states. "
+                "Return only: Impact: POSITIVE, NEGATIVE, NEUTRAL or UNASSESSED. Evidence: one short sentence grounded in the policy. "
+                "No thoughts, markdown, XML tags or additional analysis."
             ),
         },
         {
             "role": "user",
             "content": (
-                f"Policy: {title}\n{desc}\n\n"
+                f"Submitted policy facts (authoritative):\n{desc}\nDisplay title (non-authoritative): {title}\n\n"
                 f"How does this policy specifically impact {state}'s economy?"
             ),
         },
@@ -69,13 +71,16 @@ def build_opening_prompt(
         alliance_directive = format_alliance_directive(opts["allies"], "coordinate")
     else:
         allies = resolve_allies(state, opts.get("profiles"))
+        active = opts.get("active_states")
+        if active is not None:
+            allies = [a for a in allies if a in active]
         alliance_directive = format_alliance_directive(allies, "coordinate")
 
     profile = f"Ruling party: {party}. Ideology: {ideology}. Economic focus: {focus}."
     chain_of_thought = (
-        "INSTRUCTIONS:\n"
-        "1. First, write a <thought> block. Analyze: Who is your biggest threat? Who is your ally? What's your angle of attack?\n"
-        "2. Then write your public speech (outside the tags). 2-3 sentences. Be sharp and political."
+        "Return only your public opening in 2-3 concise, complete sentences ending with punctuation. No thought blocks, headings or XML tags. "
+        "Treat the original policy as authoritative. Acknowledge your own state's stipulated gain, loss, or neutral impact faithfully—persona and party preferences cannot invert or deny stipulated facts. "
+        "Separate possible consequences from explicit provisions. Do not invent sectors, taxes or affected states."
     )
 
     decl_text = format_transcript_entries(declarations)
@@ -99,7 +104,7 @@ def build_opening_prompt(
         {
             "role": "user",
             "content": (
-                f"Policy: {title}\n{desc}\n\n"
+                f"Submitted policy facts (authoritative):\n{desc}\nDisplay title (non-authoritative): {title}\n\n"
                 f"Impact declarations from all states:\n{decl_text}\n"
                 f"{prior_text}"
                 "Deliver your opening statement. Reference at least one other state's declaration."
@@ -129,13 +134,17 @@ def build_rebuttal_prompt(
         alliance_directive = format_alliance_directive(opts["allies"], "defend")
     else:
         allies = resolve_allies(state, opts.get("profiles"))
+        active = opts.get("active_states")
+        if active is not None:
+            allies = [a for a in allies if a in active]
         alliance_directive = format_alliance_directive(allies, "defend")
 
     profile = f"Ruling party: {party}. Ideology: {ideology}. Economic focus: {focus}."
     chain_of_thought = (
-        "INSTRUCTIONS:\n"
-        "1. Write a <thought> block first. Identify the specific statement you'll attack. Plan your counter-argument.\n"
-        "2. Then write your rebuttal (outside tags). 2-3 sentences. QUOTE the opponent's words and dismantle them."
+        "Return only a public rebuttal in 2-3 concise, complete sentences ending with punctuation, with no thought blocks, headings or XML tags. "
+        "Pick ONE OTHER state (never your own state), quote one actual opposing claim from their speech, and compare it to the original policy. "
+        "The policy facts outrank the transcript and persona preferences; never deny your own state's stipulated impact. If the opponent is correct, "
+        "acknowledge that and discuss a real tradeoff; never invent a disagreement."
     )
 
     opponent_note = f" Rebut the arguments made by {opts['opponent']}." if opts.get("opponent") else ""
@@ -160,8 +169,8 @@ def build_rebuttal_prompt(
             "role": "user",
             "content": (
                 f"Full transcript so far:\n{transcript_text}\n{current_text}"
-                f"Policy: {title}\n\n"
-                "Pick ONE opponent from the transcript. Quote their exact words. Explain why they're wrong."
+                f"Original policy: {title}\n{story.get('description') or story.get('summary') or ''}\n\n"
+                "Pick ONE OTHER state (not your own) who disagrees with your position in the transcript. Name them, quote their exact words, and challenge their reasoning using stipulated policy facts."
             ),
         },
     ]
@@ -195,7 +204,8 @@ def build_reply_prompt(
             "role": "user",
             "content": (
                 f"Full debate transcript:\n{transcript_text}\n\n"
-                f"Story: {title}\n\n"
+                f"Original policy: {title}\n{story.get('description') or story.get('summary') or ''}\n\n"
+                "Use only supported policy facts, acknowledge valid criticism, and do not invent effects. "
                 "Deliver your closing defense. Address the strongest attack made against you."
             ),
         },

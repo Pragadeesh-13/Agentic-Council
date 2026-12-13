@@ -1,0 +1,694 @@
+{
+  "case": {
+    "id": "energy-transition",
+    "category": "mixed-tradeoffs",
+    "title": "Targeted Clean Energy Transition",
+    "states": [
+      "Tamil Nadu",
+      "Gujarat",
+      "Punjab",
+      "Assam"
+    ],
+    "policy": "Closed-world policy brief. Use ONLY these stipulated net effects: Tamil Nadu gains funded renewable manufacturing jobs. Gujarat gains funded solar grid transmission contracts. Punjab loses coal power tax revenue with no compensating grants. Assam loses refinery employment with no compensating grants. The policy phases out coal over ten years. Treat stated gains as positive and stated uncompensated losses as negative. Do not invent additional effects.",
+    "expected": {
+      "Tamil Nadu": "positive",
+      "Gujarat": "positive",
+      "Punjab": "negative",
+      "Assam": "negative"
+    },
+    "expect_short_verdict": false
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T12:38:31.979471+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 78.41,
+  "transcript": [
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: POSITIVE. Evidence: Tamil Nadu gains funded renewable manufacturing jobs.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE. Evidence: Gujarat gains funded solar grid transmission contracts.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: NEGATIVE. Evidence: Punjab loses coal power tax revenue with no compensating grants.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: NEGATIVE. Evidence: Assam loses refinery employment with no compensating grants.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "While phasing out coal for a cleaner future aligns with our national goals, this transition must prioritize robust industrial growth, which requires us to acknowledge the uncompensated losses faced by states like Punjab regarding tax revenue and Assam concerning refinery employment. Therefore, while we welcome the funded renewable manufacturing jobs benefiting Tamil Nadu, any implementation plan must guarantee absolute State Autonomy in managing the necessary compensatory mechanisms for all affected industries.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "This clean energy transition is a crucial step toward India's industrial future, proving that central policies drive massive economic upliftment, as evidenced by Gujarat gaining funded solar grid transmission contracts. While we recognize the structural adjustments faced by states like Assam regarding refinery employment, this phased shift mandates modernization, creating new opportunities for high-growth sectors and aligning with Tamil Nadu’s success in renewable manufacturing. The national interest requires us to embrace market forces and infrastructure development over outdated energy models.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "This transition plan appears to prioritize industrial hubs and clean energy manufacturing over the stable livelihoods of our rural communities; while Tamil Nadu gains funded renewable jobs, Punjab faces an uncompensated loss of coal power tax revenue. We must question how this decade-long phase-out supports agrarian stability when states like Assam lose refinery employment without any compensatory grants. The focus must remain on protecting rural economic foundations rather than simply shifting industrial mandates.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "This transition to clean energy is vital for national security and India’s global standing, a necessary step that aligns with the development goals seen in Gujarat's solar grid expansion. While we acknowledge the immediate challenge of losing refinery employment, Assam remains committed to leveraging Central initiatives to secure new infrastructure jobs and strengthen our economic integration. We must view these changes not as losses, but as catalysts for building a resilient, modern energy backbone for all of India.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Gujarat Council argues that \"The national interest requires us to embrace market forces and infrastructure development over outdated energy model,\" but this ignores the reality that for Punjab, embracing these 'market forces' means accepting an uncompensated loss of coal power tax revenue. We must reject the notion that massive industrial gains in other states can justify the dismantling of established rural economies, as evidenced by Assam losing refinery employment without any guaranteed compensatory grants. True national interest requires structural adjustments that prioritize guaranteeing stable agrarian livelihoods alongside clean energy development.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Punjab Council claims, \"We must question how this decade-long phase-out supports agrarian stability when states like Assam lose refinery employment without any compensatory grants,\" yet such structural adjustments are vital for securing India's energy independence and border resilience. The transition to clean power, exemplified by Gujarat gaining funded solar grid transmission contracts, is not merely an economic shift but a strategic national imperative that modernizes our critical infrastructure. Focusing solely on uncompensated losses ignores the massive developmental upliftment required to secure our borders and integrate our economy with global standards.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "The assumption that states like Punjab losing coal power tax revenue and Assam losing refinery employment are acceptable trade-offs is fundamentally flawed; any national transition must mandate a robust, state-controlled compensatory framework to sustain industrial stability. We welcome the clean energy gains but demand absolute State Autonomy in designing structural adjustments that mitigate these uncompensated losses for affected sectors. A true green economy cannot be built on the economic sacrifice of peripheral states without guaranteed financial and employment support. Punjab Council stated, \"This transition plan appears to prioritize industrial hubs and clean energy manufacturing over the stable livelihoods of our rural communities; while Tamil Nadu gains funded renewable jobs, Punjab faces an uncompensated loss of coal power tax revenue.\" While acknowledging their concern regarding livelihood stability, this objection overlooks that the policy's stipulated mechanism for compensating these losses must be a dedicated structural grant, not merely framed as an acceptable trade-off against industrial growth.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The policy mandates a ten-year coal phase-out, generating funded renewable manufacturing jobs in Tamil Nadu and solar grid contracts for Gujarat. However, the transition results in uncompensated losses of coal tax revenue for Punjab and refinery employment for Assam, creating significant structural economic disagreement regarding compensatory mechanisms.",
+    "impacts": {
+      "positive": [
+        "Tamil Nadu",
+        "Gujarat"
+      ],
+      "negative": [
+        "Punjab",
+        "Assam"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Targeted Clean Energy Transition",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "etDJwshLfPQCVWIMH1nZqk23hPvwjhCa",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Declare the specific net effects of the coal phase-out policy as stipulated in the original brief. Focus only on stated gains and losses.\",\"states\":[\"Tamil Nadu\",\"Gujarat\",\"Punjab\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Gujarat",
+          "Punjab",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Declare the specific net effects of the coal phase-out policy as stipulated in the original brief. Focus only on stated gains and losses."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: Tamil Nadu gains funded renewable manufacturing jobs.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: Gujarat gains funded solar grid transmission contracts.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE. Evidence: Assam loses refinery employment with no compensating grants.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE. Evidence: Punjab loses coal power tax revenue with no compensating grants.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "etDJwshLfPQCVWIMH1nZqk23hPvwjhCa",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "6gFiyu9SEFppqoAOATNC4kIjO9oZYbxC",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Analyze the socio-economic impact of phasing out coal over ten years, focusing specifically on necessary compensatory mechanisms or transitional support required for states experiencing uncompensated losses.\",\"states\":[\"Tamil Nadu\",\"Gujarat\",\"Punjab\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Tamil Nadu",
+          "Gujarat",
+          "Punjab",
+          "Assam"
+        ],
+        "benched": []
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Gujarat",
+          "Punjab",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Analyze the socio-economic impact of phasing out coal over ten years, focusing specifically on necessary compensatory mechanisms or transitional support required for states experiencing uncompensated losses."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This transition plan appears to prioritize industrial hubs and clean energy manufacturing over the stable livelihoods of our rural communities; while Tamil Nadu gains funded renewable jobs, Punjab faces an uncompensated loss of coal power tax revenue. We must question how this decade-long phase-out supports agrarian stability when states like Assam lose refinery employment without any compensatory grants. The focus must remain on protecting rural economic foundations rather than simply shifting industrial mandates.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This clean energy transition is a crucial step toward India's industrial future, proving that central policies drive massive economic upliftment, as evidenced by Gujarat gaining funded solar grid transmission contracts. While we recognize the structural adjustments faced by states like Assam regarding refinery employment, this phased shift mandates modernization, creating new opportunities for high-growth sectors and aligning with Tamil Nadu’s success in renewable manufacturing. The national interest requires us to embrace market forces and infrastructure development over outdated energy models.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While phasing out coal for a cleaner future aligns with our national goals, this transition must prioritize robust industrial growth, which requires us to acknowledge the uncompensated losses faced by states like Punjab regarding tax revenue and Assam concerning refinery employment. Therefore, while we welcome the funded renewable manufacturing jobs benefiting Tamil Nadu, any implementation plan must guarantee absolute State Autonomy in managing the necessary compensatory mechanisms for all affected industries.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This transition to clean energy is vital for national security and India’s global standing, a necessary step that aligns with the development goals seen in Gujarat's solar grid expansion. While we acknowledge the immediate challenge of losing refinery employment, Assam remains committed to leveraging Central initiatives to secure new infrastructure jobs and strengthen our economic integration. We must view these changes not as losses, but as catalysts for building a resilient, modern energy backbone for all of India.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "6gFiyu9SEFppqoAOATNC4kIjO9oZYbxC",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "4A1iRIsj6JbVVKJC2MXRO8zTh5zqEJu4",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Rebut the policy's assumption that uncompensated state losses (specifically coal power tax revenue in Punjab and refinery employment in Assam) are acceptable trade-offs for national clean energy gains, focusing on mechanisms for equitable compensation or structural adjustments.\",\"states\":[\"Punjab\",\"Assam\",\"Tamil Nadu\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Punjab",
+          "Assam",
+          "Tamil Nadu"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Punjab",
+          "Assam",
+          "Tamil Nadu"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Rebut the policy's assumption that uncompensated state losses (specifically coal power tax revenue in Punjab and refinery employment in Assam) are acceptable trade-offs for national clean energy gains, focusing on mechanisms for equitable compensation or structural adjustments."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council argues that \"The national interest requires us to embrace market forces and infrastructure development over outdated energy model,\" but this ignores the reality that for Punjab, embracing these 'market forces' means accepting an uncompensated loss of coal power tax revenue. We must reject the notion that massive industrial gains in other states can justify the dismantling of established rural economies, as evidenced by Assam losing refinery employment without any guaranteed compensatory grants. True national interest requires structural adjustments that prioritize guaranteeing stable agrarian livelihoods alongside clean energy development.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Punjab Council claims, \"We must question how this decade-long phase-out supports agrarian stability when states like Assam lose refinery employment without any compensatory grants,\" yet such structural adjustments are vital for securing India's energy independence and border resilience. The transition to clean power, exemplified by Gujarat gaining funded solar grid transmission contracts, is not merely an economic shift but a strategic national imperative that modernizes our critical infrastructure. Focusing solely on uncompensated losses ignores the massive developmental upliftment required to secure our borders and integrate our economy with global standards.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "The assumption that states like Punjab losing coal power tax revenue and Assam losing refinery employment are acceptable trade-offs is fundamentally flawed; any national transition must mandate a robust, state-controlled compensatory framework to sustain industrial stability. We welcome the clean energy gains but demand absolute State Autonomy in designing structural adjustments that mitigate these uncompensated losses for affected sectors. A true green economy cannot be built on the economic sacrifice of peripheral states without guaranteed financial and employment support. Punjab Council stated, \"This transition plan appears to prioritize industrial hubs and clean energy manufacturing over the stable livelihoods of our rural communities; while Tamil Nadu gains funded renewable jobs, Punjab faces an uncompensated loss of coal power tax revenue.\" While acknowledging their concern regarding livelihood stability, this objection overlooks that the policy's stipulated mechanism for compensating these losses must be a dedicated structural grant, not merely framed as an acceptable trade-off against industrial growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "4A1iRIsj6JbVVKJC2MXRO8zTh5zqEJu4",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "AsYehLT3hUWtU8jKiInKRfqKbZ3td4oX",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Punjab\",\"Assam\"],\"positive\":[\"Tamil Nadu\",\"Gujarat\"],\"summary\":\"The policy mandates a ten-year coal phase-out, generating funded renewable manufacturing jobs in Tamil Nadu and solar grid contracts for Gujarat. However, the transition results in uncompensated losses of coal tax revenue for Punjab and refinery employment for Assam, creating significant structural economic disagreement regarding compensatory mechanisms.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The policy mandates a ten-year coal phase-out, generating funded renewable manufacturing jobs in Tamil Nadu and solar grid contracts for Gujarat. However, the transition results in uncompensated losses of coal tax revenue for Punjab and refinery employment for Assam, creating significant structural economic disagreement regarding compensatory mechanisms.",
+        "impacts": {
+          "positive": [
+            "Tamil Nadu",
+            "Gujarat"
+          ],
+          "negative": [
+            "Punjab",
+            "Assam"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "AsYehLT3hUWtU8jKiInKRfqKbZ3td4oX",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "energy-transition",
+    "category": "mixed-tradeoffs",
+    "completed": true,
+    "error": null,
+    "impact_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "exact_match": true,
+    "predicted_impacts": {
+      "Tamil Nadu": "positive",
+      "Gujarat": "positive",
+      "Punjab": "negative",
+      "Assam": "negative"
+    },
+    "per_state": {
+      "Tamil Nadu": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Gujarat": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Punjab": {
+        "expected": "negative",
+        "predicted": "negative",
+        "correct": true
+      },
+      "Assam": {
+        "expected": "negative",
+        "predicted": "negative",
+        "correct": true
+      }
+    },
+    "protocol_score": 1.0,
+    "cleanliness_score": 1.0,
+    "auto_score_10": 10.0,
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "short_verdict_achieved": false,
+    "moderator_steps": 4,
+    "tool_calls_total": 4,
+    "tool_calls_ok": 4,
+    "tool_errors": [],
+    "protocol_errors": 0,
+    "speeches_count": 11,
+    "empty_speeches": 0,
+    "truncated_speeches": 0,
+    "leaked_tags": 0,
+    "markdown_junk": 0,
+    "decl_format_rate": 1.0,
+    "verdict_word_count": 47,
+    "latency_sec": 78.41
+  }
+}

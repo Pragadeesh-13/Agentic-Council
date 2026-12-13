@@ -54,6 +54,14 @@ class Settings(BaseModel):
         default_factory=lambda: os.getenv("TRUST_PROXY_TLS", "false").lower() in ("true", "1", "yes")
     )
     allowed_origins: List[str] = Field(default_factory=parse_allowed_origins)
+    round_summaries: bool = Field(
+        default_factory=lambda: os.getenv("ROUND_SUMMARIES", "false").lower() in ("true", "1", "yes")
+    )
+    user_round_control: bool = Field(
+        default_factory=lambda: os.getenv("USER_ROUND_CONTROL", "true").lower() in ("true", "1", "yes")
+    )
+    moderator_max_steps: int = Field(default_factory=lambda: int(os.getenv("MODERATOR_MAX_STEPS", "16")), ge=2, le=64)
+    council_concurrency: int = Field(default_factory=lambda: int(os.getenv("COUNCIL_CONCURRENCY", "6")), ge=1, le=32)
     panel_size: int = Field(default_factory=lambda: int(os.getenv("PANEL_SIZE", "5")))
     rebuttal_size: int = Field(default_factory=lambda: int(os.getenv("REBUTTAL_SIZE", "3")))
     council_states: List[str] = Field(default_factory=parse_council_states)
