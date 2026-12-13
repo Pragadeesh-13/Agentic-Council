@@ -23,7 +23,11 @@ class CouncilTask(BaseModel):
     model_config = ConfigDict(extra="forbid")
     kind: Literal["declaration", "opening", "rebuttal", "reply"]
     states: list[str] = Field(min_length=1)
-    mandate: str = Field(min_length=1, max_length=2000)
+    mandate: str = Field(
+        min_length=1,
+        max_length=2000,
+        description="Policy-specific assignment naming exact policy clauses/figures and the specific state concerns or clashes surfaced in prior council messages.",
+    )
 
 
 class Verdict(BaseModel):
@@ -139,8 +143,8 @@ class ModeratorGraph:
     def _evidence_view(transcript):
         declarations = [e for e in transcript if e.get("kind") == "declaration"]
         debate = [e for e in transcript if e.get("kind") != "declaration"][-8:]
-        return [{**e, "message": e["message"][:300]} for e in declarations] + [
-            {**e, "message": e["message"][:600]} for e in debate]
+        return [{**e, "message": e["message"][:480]} for e in declarations] + [
+            {**e, "message": e["message"][:650]} for e in debate]
 
     def _neutral_convergence(self, transcript):
         declarations = [e for e in transcript if e.get("kind") == "declaration"]
@@ -181,9 +185,23 @@ class ModeratorGraph:
                     "Publish a concise no-material-impact verdict now using publish_verdict with positive=[] and negative=[], "
                     "unless concrete evidence is missing."
                 )
+            elif allowed == ["opening"]:
+                available_tools = available_tools[:1]
+                guidance = (
+                    f"Next phase: opening. Deeply analyze ALL state declarations AND state_sectors above. "
+                    f"Select at most {self._panel_limit('opening')} states whose CORE ECONOMIC SECTORS are DIRECTLY regulated, taxed, or subsidized by the policy's primary clauses. "
+                    "NEVER select a state that declared NEUTRAL or UNASSESSED when directly affected states exist, and bench states with only indirect/tangential exposure. "
+                    "Include a balanced clash of BOTH directly benefited supporters AND directly burdened/mixed-concern states so real debate occurs on the floor. "
+                    "Your mandate MUST cite exact policy clauses/figures AND explicitly name the selected states' clashing positions."
+                )
             else:
                 available_tools = available_tools[:1]
-                guidance = f"Next phase: {allowed[0]}. Choose at most {self._panel_limit(allowed[0])} relevant states, not the whole roster. Assign a focused evidence-based task. Do not repeat prior phases."
+                opening_states = [e["state"] for e in state["transcript"] if e.get("kind") == "opening"]
+                guidance = (
+                    f"Next phase: rebuttal. Deeply analyze the Opening Statements above and select at most {self._panel_limit('rebuttal')} states "
+                    f"FROM the opening panel ({json.dumps(opening_states)}) whose opening arguments directly clash on concrete policy trade-offs. "
+                    "Your mandate MUST name those specific opposing states and the exact policy clauses/figures they must cross-examine."
+                )
         else:
             guidance = "Debate is complete. Grant one concise reply if needed, otherwise publish_verdict now. Use exact configured state names and original policy facts."
             if not allowed or remaining == 1:
@@ -212,6 +230,7 @@ class ModeratorGraph:
                 except (ValueError, TypeError):
                     pass
         snapshot = {"original_policy": self.story.get("description") or self.story.get("summary") or "",
+                    "state_sectors": {s: a.get("focus", "") for s, a in self.by_state.items()},
                     "completed_phases": list(dict.fromkeys(e.get("kind") for e in state["transcript"])),
                     "evidence_excerpts": self._evidence_view(state["transcript"]),
                     "last_tool_errors": errors[-3:], "protocol_corrections": state.get("protocol_failures", 0),

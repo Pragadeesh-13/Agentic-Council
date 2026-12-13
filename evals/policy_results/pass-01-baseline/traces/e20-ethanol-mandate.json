@@ -1,0 +1,844 @@
+{
+  "case": {
+    "id": "e20-ethanol-mandate",
+    "title": "National E20 Ethanol Blending & Feedstock Mandate",
+    "policy": "The Ministry of Petroleum mandates 20% ethanol blending (E20) in all retail petrol nationwide within 24 months. The bill introduces guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock, offers interest subventions for new grain-based distilleries, and levies a Rs 2 per litre green compliance cess on legacy fossil-fuel refineries that miss quarterly blending targets.",
+    "states": [
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Gujarat",
+      "Assam",
+      "Tamil Nadu",
+      "Delhi",
+      "Kerala"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Gujarat",
+      "Assam"
+    ],
+    "low_exposure": [
+      "Delhi",
+      "Kerala"
+    ],
+    "policy_terms": [
+      "ethanol",
+      "e20",
+      "20%",
+      "blending",
+      "petrol",
+      "sugarcane",
+      "molasses",
+      "grain",
+      "distiller",
+      "refiner",
+      "cess",
+      "24 months",
+      "feedstock",
+      "procurement",
+      "subvention",
+      "fossil"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T13:52:00.319824+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 109.44,
+  "transcript": [
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "Impact: POSITIVE. Evidence: The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock benefit UP's primary agricultural commodity.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: POSITIVE. Evidence: The guaranteed federal distillery procurement prices and interest subventions support feedstock availability for distilleries in the state.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: POSITIVE. Evidence: The federal procurement price guarantee for molasses and surplus grain feedstock supports local distillery operations in the state.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE\nEvidence: The policy guarantees federal distillery procurement prices for sugarcane molasses and surplus grain feedstock while offering interest subventions for new distilleries.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: UNASSESSED. Evidence: The policy details describe nationwide mandates without specifying a distinct net effect for Assam.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: POSITIVE. Evidence: The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock support the state's sugar and agricultural industries.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact: NEUTRAL. Evidence: The submitted policy details national mandates and pricing structures but do not specify a direct change to Delhi's local economy or resource availability.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact: UNASSESSED. Evidence: The policy establishes nationwide mandates and federal incentives without detailing specific net effects for Kerala.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "The central government’s commitment to the E20 blending target is a monumental step towards energy security and industrial growth, perfectly aligning with Gujarat’s robust petrochemical and port infrastructure. The federal guarantee on feedstock prices, as highlighted by Uttar Pradesh, not only stabilizes local markets but also ensures that interest subventions facilitate massive expansion in our distillery capacity, helping us meet the E20 mandate efficiently. This coordinated national policy structure confirms that the Centre's vision is a proven economic engine, with Gujarat serving as the definitive blueprint for India’s future growth.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "This crucial E20 mandate and the guaranteed procurement prices are vital for strengthening our agricultural backbone and supporting MSME growth across Uttar Pradesh. While we welcome this federal support—mirroring the positive outlook declared by Gujarat regarding feedstock guarantees—we demand robust Centre coordination to ensure that local market stability is maintained as supply chains scale up to meet the E20 target. Given UP's immense population and primary agricultural output, the implementation plan must prioritize infrastructure upgrades and resource allocation proportional to our status as a national powerhouse.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "This crucial E20 mandate is vital for achieving energy self-reliance, a cornerstone of national security that requires seamless coordination across states like Gujarat and Uttar Pradesh. While our state's specific net impact remains unassessed by the policy details, we are prepared to ensure robust supply chains and stable local markets to support this central objective. We urge the Centre to provide clear guidelines on implementing these federal procurement prices while detailing how every region can maximize its capacity toward meeting the mandated E20 target efficiently.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "While the guaranteed federal procurement prices, as noted by Gujarat Council, are beneficial for boosting our sugar and agricultural industries, we must ensure that this E20 mandate is implemented without disrupting local market stability or existing supply chains in Tamil Nadu. We urge the Centre to provide technical support rather than merely mandates, allowing us full State Autonomy in managing feedstock procurement and ensuring our current ethanol capacity aligns efficiently with national goals. Industrial growth requires predictable policy implementation, not just federal pricing guarantees.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Uttar Pradesh Council argues that \"we welcome this federal support... we demand robust Centre coordination to ensure that local market stability is maintained as supply chains scale up to meet the E20 target.\" While the goal of scaling infrastructure for industrial growth is undeniable, relying solely on 'robust Centre coordination' overlooks the critical need for State Autonomy in managing resource allocation and feedstock procurement. The tradeoff here is clear: while national mandates like the Cess ensure revenue generation, only state-level control over implementation guidelines can prevent disruption to existing local supply chains.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "Tamil Nadu Council's argument that we should receive \"full State Autonomy in managing feedstock procurement\" fundamentally misunderstands the urgency of the E20 mandate, which is a non-negotiable national security imperative backed by federal pricing guarantees and the green compliance cess. The Centre cannot allow state reluctance to undermine energy self-reliance; instead of autonomy, resource allocation must be dictated by population size and agricultural output potential, ensuring that UP receives proportional infrastructure scaling funds immediately. This mandatory national push for E20 is not merely a suggestion but an economic necessity designed to stabilize the entire nation's energy corridor.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Tamil Nadu Council claims that \"Industrial growth requires predictable policy implementation, not just federal pricing guarantee,\" but this overlooks the critical role of national mandates in achieving energy security and integration. The E20 mandate, backed by mechanisms like the green compliance cess, ensures uniform resource allocation necessary for a cohesive national energy grid rather than allowing fragmented state autonomy. Central directives are essential to transform localized agricultural surpluses into a strategic national asset that strengthens India's self-reliance and border stability.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The policy mandates 20% ethanol blending nationwide and provides federal support through guaranteed feedstock prices and interest subventions for distilleries. While states like Uttar Pradesh, Maharashtra, Punjab, Gujarat, Tamil Nadu, and Assam anticipate positive economic growth from these guarantees, the deliberation highlighted a core conflict between achieving national energy security via central mandates (like the green compliance cess) and ensuring adequate state autonomy in resource management and implementation guidelines.",
+    "impacts": {
+      "positive": [
+        "Uttar Pradesh",
+        "Maharashtra",
+        "Punjab",
+        "Gujarat",
+        "Tamil Nadu",
+        "Assam"
+      ],
+      "negative": []
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "National E20 Ethanol Blending & Feedstock Mandate",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "E2f50AZELfimLej80UYqxtixyw3m1jgj",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Provide an initial assessment of the potential economic, agricultural, and industrial impacts of mandating E20 blending, guaranteed feedstock prices, distillery subsidies, and green compliance cess across your state. Focus on resource availability (sugarcane/grain), existing refinery capacity, and local employment sectors.\",\"states\":[\"Uttar Pradesh\",\"Maharashtra\",\"Punjab\",\"Gujarat\",\"Assam\",\"Tamil Nadu\",\"Delhi\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Uttar Pradesh",
+          "Maharashtra",
+          "Punjab",
+          "Gujarat",
+          "Assam",
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Provide an initial assessment of the potential economic, agricultural, and industrial impacts of mandating E20 blending, guaranteed feedstock prices, distillery subsidies, and green compliance cess across your state. Focus on resource availability (sugarcane/grain), existing refinery capacity, and local employment sectors."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The federal procurement price guarantee for molasses and surplus grain feedstock supports local distillery operations in the state.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The guaranteed federal distillery procurement prices and interest subventions support feedstock availability for distilleries in the state.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock benefit UP's primary agricultural commodity.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock support the state's sugar and agricultural industries.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL. Evidence: The submitted policy details national mandates and pricing structures but do not specify a direct change to Delhi's local economy or resource availability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The policy details describe nationwide mandates without specifying a distinct net effect for Assam.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The policy establishes nationwide mandates and federal incentives without detailing specific net effects for Kerala.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The policy guarantees federal distillery procurement prices for sugarcane molasses and surplus grain feedstock while offering interest subventions for new distilleries.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "E2f50AZELfimLej80UYqxtixyw3m1jgj",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "jPpgZc2e9OU4KjWSXF7yaIIdDPC8se6U",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Focus on the practical implementation challenges of the federal distillery procurement price guarantees for sugarcane molasses and surplus grain feedstock, particularly concerning local market stability and existing supply chain infrastructure in your state. Also, detail how your state's current ethanol production capacity aligns with the mandated E20 target.\",\"states\":[\"Gujarat\",\"Uttar Pradesh\",\"Assam\",\"Tamil Nadu\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Gujarat",
+          "Uttar Pradesh",
+          "Assam",
+          "Tamil Nadu"
+        ],
+        "benched": [
+          "Maharashtra",
+          "Punjab",
+          "Delhi",
+          "Kerala"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Gujarat",
+          "Uttar Pradesh",
+          "Assam",
+          "Tamil Nadu"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Focus on the practical implementation challenges of the federal distillery procurement price guarantees for sugarcane molasses and surplus grain feedstock, particularly concerning local market stability and existing supply chain infrastructure in your state. Also, detail how your state's current ethanol production capacity aligns with the mandated E20 target."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This crucial E20 mandate is vital for achieving energy self-reliance, a cornerstone of national security that requires seamless coordination across states like Gujarat and Uttar Pradesh. While our state's specific net impact remains unassessed by the policy details, we are prepared to ensure robust supply chains and stable local markets to support this central objective. We urge the Centre to provide clear guidelines on implementing these federal procurement prices while detailing how every region can maximize its capacity toward meeting the mandated E20 target efficiently.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This crucial E20 mandate and the guaranteed procurement prices are vital for strengthening our agricultural backbone and supporting MSME growth across Uttar Pradesh. While we welcome this federal support—mirroring the positive outlook declared by Gujarat regarding feedstock guarantees—we demand robust Centre coordination to ensure that local market stability is maintained as supply chains scale up to meet the E20 target. Given UP's immense population and primary agricultural output, the implementation plan must prioritize infrastructure upgrades and resource allocation proportional to our status as a national powerhouse.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While the guaranteed federal procurement prices, as noted by Gujarat Council, are beneficial for boosting our sugar and agricultural industries, we must ensure that this E20 mandate is implemented without disrupting local market stability or existing supply chains in Tamil Nadu. We urge the Centre to provide technical support rather than merely mandates, allowing us full State Autonomy in managing feedstock procurement and ensuring our current ethanol capacity aligns efficiently with national goals. Industrial growth requires predictable policy implementation, not just federal pricing guarantees.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The central government’s commitment to the E20 blending target is a monumental step towards energy security and industrial growth, perfectly aligning with Gujarat’s robust petrochemical and port infrastructure. The federal guarantee on feedstock prices, as highlighted by Uttar Pradesh, not only stabilizes local markets but also ensures that interest subventions facilitate massive expansion in our distillery capacity, helping us meet the E20 mandate efficiently. This coordinated national policy structure confirms that the Centre's vision is a proven economic engine, with Gujarat serving as the definitive blueprint for India’s future growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "jPpgZc2e9OU4KjWSXF7yaIIdDPC8se6U",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "T8lExknM3ltUnrZ2erkNn3QQnVaPKNYe",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Rebut the balance between mandatory national targets (E20 mandate, Cess) and state-level operational autonomy regarding feedstock procurement and infrastructure scaling. Focus on specific mechanisms for resource allocation and implementation guidelines.\",\"states\":[\"Tamil Nadu\",\"Uttar Pradesh\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Tamil Nadu",
+          "Uttar Pradesh",
+          "Assam"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Tamil Nadu",
+          "Uttar Pradesh",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Rebut the balance between mandatory national targets (E20 mandate, Cess) and state-level operational autonomy regarding feedstock procurement and infrastructure scaling. Focus on specific mechanisms for resource allocation and implementation guidelines."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Tamil Nadu Council claims that \"Industrial growth requires predictable policy implementation, not just federal pricing guarantee,\" but this overlooks the critical role of national mandates in achieving energy security and integration. The E20 mandate, backed by mechanisms like the green compliance cess, ensures uniform resource allocation necessary for a cohesive national energy grid rather than allowing fragmented state autonomy. Central directives are essential to transform localized agricultural surpluses into a strategic national asset that strengthens India's self-reliance and border stability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Tamil Nadu Council's argument that we should receive \"full State Autonomy in managing feedstock procurement\" fundamentally misunderstands the urgency of the E20 mandate, which is a non-negotiable national security imperative backed by federal pricing guarantees and the green compliance cess. The Centre cannot allow state reluctance to undermine energy self-reliance; instead of autonomy, resource allocation must be dictated by population size and agricultural output potential, ensuring that UP receives proportional infrastructure scaling funds immediately. This mandatory national push for E20 is not merely a suggestion but an economic necessity designed to stabilize the entire nation's energy corridor.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Uttar Pradesh Council argues that \"we welcome this federal support... we demand robust Centre coordination to ensure that local market stability is maintained as supply chains scale up to meet the E20 target.\" While the goal of scaling infrastructure for industrial growth is undeniable, relying solely on 'robust Centre coordination' overlooks the critical need for State Autonomy in managing resource allocation and feedstock procurement. The tradeoff here is clear: while national mandates like the Cess ensure revenue generation, only state-level control over implementation guidelines can prevent disruption to existing local supply chains.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "T8lExknM3ltUnrZ2erkNn3QQnVaPKNYe",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "FRO28rN7pwNu0a7kAANRlpQhCmTX5yTa",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[],\"positive\":[\"Uttar Pradesh\",\"Maharashtra\",\"Punjab\",\"Gujarat\",\"Tamil Nadu\",\"Assam\"],\"summary\":\"The policy mandates 20% ethanol blending nationwide and provides federal support through guaranteed feedstock prices and interest subventions for distilleries. While states like Uttar Pradesh, Maharashtra, Punjab, Gujarat, Tamil Nadu, and Assam anticipate positive economic growth from these guarantees, the deliberation highlighted a core conflict between achieving national energy security via central mandates (like the green compliance cess) and ensuring adequate state autonomy in resource management and implementation guidelines.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The policy mandates 20% ethanol blending nationwide and provides federal support through guaranteed feedstock prices and interest subventions for distilleries. While states like Uttar Pradesh, Maharashtra, Punjab, Gujarat, Tamil Nadu, and Assam anticipate positive economic growth from these guarantees, the deliberation highlighted a core conflict between achieving national energy security via central mandates (like the green compliance cess) and ensuring adequate state autonomy in resource management and implementation guidelines.",
+        "impacts": {
+          "positive": [
+            "Uttar Pradesh",
+            "Maharashtra",
+            "Punjab",
+            "Gujarat",
+            "Tamil Nadu",
+            "Assam"
+          ],
+          "negative": []
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "FRO28rN7pwNu0a7kAANRlpQhCmTX5yTa",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "e20-ethanol-mandate",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 8.37,
+    "moderator_score_10": 8.32,
+    "overall_auto_10": 8.34,
+    "policy_grounding_rate": 0.8,
+    "sector_specificity_rate": 0.7333,
+    "clear_stance_rate": 0.75,
+    "core_unassessed_rate": 0.2,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Gujarat",
+      "Uttar Pradesh",
+      "Assam",
+      "Tamil Nadu"
+    ],
+    "selected_rebuttal": [
+      "Tamil Nadu",
+      "Uttar Pradesh",
+      "Assam"
+    ],
+    "selection_precision": 0.75,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 0.6,
+    "verdict_score": 1.0,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 109.44
+  }
+}

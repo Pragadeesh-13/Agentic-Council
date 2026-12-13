@@ -1,0 +1,839 @@
+{
+  "case": {
+    "id": "digital-gig-labor-code",
+    "title": "National Platform & Gig Worker Social Security Code",
+    "policy": "The Labour Ministry proposes a binding Gig Worker Social Security Code requiring all ride-hailing, quick-commerce delivery, and IT-enabled platform firms to contribute 4% of gross booking revenue into a portable federal healthcare and pension fund. The bill caps algorithmic work shifts at 10 hours per day, mandates quarterly wage-algorithm transparency audits, and bars unilateral account deactivation without a 7-day appeal window.",
+    "states": [
+      "Karnataka",
+      "Delhi",
+      "Maharashtra",
+      "Kerala",
+      "Tamil Nadu",
+      "Punjab",
+      "Assam",
+      "Gujarat"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Karnataka",
+      "Delhi",
+      "Maharashtra",
+      "Kerala",
+      "Tamil Nadu"
+    ],
+    "low_exposure": [
+      "Punjab",
+      "Assam"
+    ],
+    "policy_terms": [
+      "gig",
+      "platform",
+      "4%",
+      "booking",
+      "social security",
+      "healthcare",
+      "pension",
+      "algorithm",
+      "10 hour",
+      "shift",
+      "wage",
+      "audit",
+      "deactivation",
+      "7-day",
+      "delivery",
+      "ride-hailing",
+      "portable"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T14:06:24.782699+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 152.74,
+  "transcript": [
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Impact: MIXED\nEvidence: The mandatory 4% contribution of gross booking revenue imposes a significant, unmitigated fiscal burden directly on Karnataka's core IT/tech and startup sectors. While algorithmic transparency is necessary for worker rights, the immediate federal levy risks stifling high-growth digital economies without providing adequate state-level exemptions or compensatory mechanisms.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact:MIXED\nEvidence: The 4% contribution of gross booking revenue imposes a direct financial burden on the services sector, necessitating careful fiscal management by urban governance. While the 10-hour shift cap and transparency audits improve worker stability crucial for Delhi's service economy, we must ensure these mandates do not disproportionately increase operational costs for local platforms.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact:MIXED\nEvidence:The mandatory 4% contribution of gross booking revenue and quarterly wage-algorithm transparency audits impose significant compliance costs on Maharashtra's major finance and IT sectors. We demand that this burden be offset by a proportional central grant mechanism, ensuring the policy does not undermine our state’s economic powerhouse status.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact: POSITIVE\nEvidence: The mandatory 4% contribution of gross booking revenue, the 10-hour shift cap, and wage-algorithm transparency audits directly strengthen labor protection and fund portable healthcare/pension for gig workers. This stabilizes our workforce, which is crucial for maintaining social welfare standards and supporting remittances.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: MIXED\nEvidence: The 4% contribution of gross booking revenue imposes a direct, mandatory cost on platform firms operating in Tamil Nadu's IT and electronics ecosystems, potentially slowing growth; while we support worker welfare mandates like the 10-hour shift cap, implementation must be governed by State Autonomy to protect our industrial momentum.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact:MIXED\nEvidence:The mandatory 4% contribution of gross booking revenue imposes a direct, non-negotiable fiscal burden on urban service platforms operating in Punjab. While labor protections are necessary, this policy fails to address the core financial needs of our agricultural sector or provide dedicated funding for MSP implementation.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: MIXED\nEvidence: The mandatory 4% contribution of gross booking revenue imposes a significant, immediate fiscal burden on platform operators, potentially diverting capital needed for critical infrastructure and tea/oil sector investment. While supporting social security is commendable, this levy must be structured to avoid hindering the rapid economic growth vital for national integration efforts.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: NEGATIVE\nEvidence: The mandate requiring 4% of gross booking revenue creates an immediate and substantial new operational tax/cost burden for platform services operating within our ports and industrial corridors. This regulatory overhead directly increases the logistical costs for Gujarat's core sectors, potentially undermining our status as a low-friction Model State.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "The mandatory 4% contribution of gross booking revenue represents an unacceptable increase in regulatory friction that directly undermines our status as a low-friction Model State, significantly raising logistical costs for Gujarat’s core petrochemical and port sectors. While we acknowledge the concerns raised by Maharashtra regarding compliance burdens, such sweeping levies fail to account for the capital intensity required for large-scale infrastructure development, which is central to India's growth narrative. To maintain our competitive edge in textiles and renewable energy, this policy must be structured as a consumption tax on luxury services rather than an operational overhead placed upon productive economic activity.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "The mandatory 4% contribution of gross booking revenue, coupled with quarterly wage-algorithm transparency audits, imposes significant compliance costs that threaten to undermine Maharashtra’s status as a financial and manufacturing powerhouse. We acknowledge Gujarat's valid concern regarding increased operational overhead, but merely imposing this levy without adequate fiscal support risks stifling the high-growth digital economies Karnataka rightly fears; therefore, we conditionally demand a proportional central grant mechanism to offset these burdens. This policy must be structured not as an additional tax burden on our core sectors, but as a centrally funded investment that safeguards Maharashtra's economic momentum while ensuring worker welfare.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "We conditionally support the principle of worker protection but oppose the current structure, as the mandatory 4% contribution of gross booking revenue risks stifling Karnataka's high-growth IT/tech sector without adequate fiscal mitigation. While we acknowledge Gujarat’s concern regarding increased operational costs, any levy must be balanced by state exemptions or central compensatory grants to protect our startups and digital economy. Furthermore, while labor stability is crucial, the policy must ensure that mechanisms like quarterly wage-algorithm transparency audits do not undermine dedicated funding streams necessary for our vital agricultural sector.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "The mandatory 4% contribution of gross booking revenue, coupled with the 10-hour shift cap, represents a vital step toward establishing portable social security that directly supports Kerala’s labor stability and remittance economy. While states like Gujarat focus solely on immediate operational costs, we must recognize that robust worker welfare is not an overhead but the foundational pillar for sustained economic activity. Therefore, we conditionally support this levy, provided it is coupled with enforceable state mechanisms that prioritize workers' rights over unchecked growth metrics.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Maharashtra Council stated: \"We acknowledge Gujarat's valid concern regarding increased operational overhead, but merely imposing this levy without adequate fiscal support risks stifling the high-growth digital economies Karnataka rightly fears; therefore, we conditionally demand a proportional central grant mechanism to offset these burdens.\" This flawed reasoning ignores that the 4% contribution is not simply an 'overhead,' but a dedicated funding stream for portable federal healthcare and pension funds, which stabilizes the workforce vital for Gujarat’s massive petrochemical complexes and port operations. The Centre's Model State status relies on uniform national policy implementation, making state-specific central grants unnecessary and undermining the integrity of this crucial social security code.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Gujarat Council claims that \"The mandatory 4% contribution of gross booking revenue represents an unacceptable increase in regulatory friction that directly undermines our status as a low-friction Model State, significantly raising logistical costs for Gujarat’s core petrochemical and port sectors.\" This perspective fails to account for Maharashtra's scale; maintaining the state's $X trillion GDP requires robust social infrastructure funding that this levy can contribute to. Instead of viewing it merely as friction, we demand proportional central grants to offset compliance costs, thereby protecting our finance and manufacturing powerhouse status while ensuring worker welfare.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Gujarat Council claims that the mandatory 4% contribution represents an unacceptable increase in regulatory friction that directly undermines its status as a low-friction Model State. This perspective mistakenly treats worker welfare as mere overhead when, in fact, funding portable healthcare and pensions stabilizes the workforce necessary for sustained remittance flows. A stable labor force, supported by the Code's provisions, is not a drag on growth but the essential foundation upon which Kerala’s social economy thrives.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The council debated balancing worker welfare against economic growth. While states like Kerala strongly support the mandatory 4% contribution for social security and labor protections, several major economies, including Gujarat, Maharashtra, and Karnataka, expressed deep concern that the levy imposes an unsustainable fiscal burden on high-growth IT and service sectors. Consensus is lacking regarding adequate central compensatory grants or exemptions.",
+    "impacts": {
+      "positive": [
+        "Kerala"
+      ],
+      "negative": [
+        "Gujarat"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "National Platform & Gig Worker Social Security Code",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "s86DqMoBXGiLOyhSinjnaky8zNEmDouc",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Declare state-specific impacts regarding the 4% contribution of gross booking revenue, the 10-hour shift cap, and mandatory wage-algorithm transparency audits for gig economy platforms operating within your jurisdiction.\",\"states\":[\"Karnataka\",\"Delhi\",\"Maharashtra\",\"Kerala\",\"Tamil Nadu\",\"Punjab\",\"Assam\",\"Gujarat\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Karnataka",
+          "Delhi",
+          "Maharashtra",
+          "Kerala",
+          "Tamil Nadu",
+          "Punjab",
+          "Assam",
+          "Gujarat"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Declare state-specific impacts regarding the 4% contribution of gross booking revenue, the 10-hour shift cap, and mandatory wage-algorithm transparency audits for gig economy platforms operating within your jurisdiction."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The mandatory 4% contribution of gross booking revenue, the 10-hour shift cap, and wage-algorithm transparency audits directly strengthen labor protection and fund portable healthcare/pension for gig workers. This stabilizes our workforce, which is crucial for maintaining social welfare standards and supporting remittances.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The mandatory 4% contribution of gross booking revenue imposes a significant, unmitigated fiscal burden directly on Karnataka's core IT/tech and startup sectors. While algorithmic transparency is necessary for worker rights, the immediate federal levy risks stifling high-growth digital economies without providing adequate state-level exemptions or compensatory mechanisms.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The 4% contribution of gross booking revenue imposes a direct financial burden on the services sector, necessitating careful fiscal management by urban governance. While the 10-hour shift cap and transparency audits improve worker stability crucial for Delhi's service economy, we must ensure these mandates do not disproportionately increase operational costs for local platforms.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:The mandatory 4% contribution of gross booking revenue and quarterly wage-algorithm transparency audits impose significant compliance costs on Maharashtra's major finance and IT sectors. We demand that this burden be offset by a proportional central grant mechanism, ensuring the policy does not undermine our state’s economic powerhouse status.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The 4% contribution of gross booking revenue imposes a direct, mandatory cost on platform firms operating in Tamil Nadu's IT and electronics ecosystems, potentially slowing growth; while we support worker welfare mandates like the 10-hour shift cap, implementation must be governed by State Autonomy to protect our industrial momentum.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The mandatory 4% contribution of gross booking revenue imposes a significant, immediate fiscal burden on platform operators, potentially diverting capital needed for critical infrastructure and tea/oil sector investment. While supporting social security is commendable, this levy must be structured to avoid hindering the rapid economic growth vital for national integration efforts.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:The mandatory 4% contribution of gross booking revenue imposes a direct, non-negotiable fiscal burden on urban service platforms operating in Punjab. While labor protections are necessary, this policy fails to address the core financial needs of our agricultural sector or provide dedicated funding for MSP implementation.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE\nEvidence: The mandate requiring 4% of gross booking revenue creates an immediate and substantial new operational tax/cost burden for platform services operating within our ports and industrial corridors. This regulatory overhead directly increases the logistical costs for Gujarat's core sectors, potentially undermining our status as a low-friction Model State.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "s86DqMoBXGiLOyhSinjnaky8zNEmDouc",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "igDdY1DkxwAvbIkUDuXluapOOhtEDyt5",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Focus deliberation on the fiscal impact and mitigation strategies related to the mandatory 4% contribution of gross booking revenue. Specifically, address Gujarat's concern regarding increased operational costs undermining its industrial status, Maharashtra's demand for proportional central grant offsets due to compliance burdens, and Karnataka's fear that the levy will stifle high-growth digital economies. Contrast these economic concerns with Kerala's emphasis on labor stability and portable social security funding derived from this contribution.\",\"states\":[\"Gujarat\",\"Maharashtra\",\"Karnataka\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Gujarat",
+          "Maharashtra",
+          "Karnataka",
+          "Kerala"
+        ],
+        "benched": [
+          "Delhi",
+          "Tamil Nadu",
+          "Punjab",
+          "Assam"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Gujarat",
+          "Maharashtra",
+          "Karnataka",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Focus deliberation on the fiscal impact and mitigation strategies related to the mandatory 4% contribution of gross booking revenue. Specifically, address Gujarat's concern regarding increased operational costs undermining its industrial status, Maharashtra's demand for proportional central grant offsets due to compliance burdens, and Karnataka's fear that the levy will stifle high-growth digital economies. Contrast these economic concerns with Kerala's emphasis on labor stability and portable social security funding derived from this contribution."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "We conditionally support the principle of worker protection but oppose the current structure, as the mandatory 4% contribution of gross booking revenue risks stifling Karnataka's high-growth IT/tech sector without adequate fiscal mitigation. While we acknowledge Gujarat’s concern regarding increased operational costs, any levy must be balanced by state exemptions or central compensatory grants to protect our startups and digital economy. Furthermore, while labor stability is crucial, the policy must ensure that mechanisms like quarterly wage-algorithm transparency audits do not undermine dedicated funding streams necessary for our vital agricultural sector.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory 4% contribution of gross booking revenue represents an unacceptable increase in regulatory friction that directly undermines our status as a low-friction Model State, significantly raising logistical costs for Gujarat’s core petrochemical and port sectors. While we acknowledge the concerns raised by Maharashtra regarding compliance burdens, such sweeping levies fail to account for the capital intensity required for large-scale infrastructure development, which is central to India's growth narrative. To maintain our competitive edge in textiles and renewable energy, this policy must be structured as a consumption tax on luxury services rather than an operational overhead placed upon productive economic activity.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory 4% contribution of gross booking revenue, coupled with the 10-hour shift cap, represents a vital step toward establishing portable social security that directly supports Kerala’s labor stability and remittance economy. While states like Gujarat focus solely on immediate operational costs, we must recognize that robust worker welfare is not an overhead but the foundational pillar for sustained economic activity. Therefore, we conditionally support this levy, provided it is coupled with enforceable state mechanisms that prioritize workers' rights over unchecked growth metrics.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory 4% contribution of gross booking revenue, coupled with quarterly wage-algorithm transparency audits, imposes significant compliance costs that threaten to undermine Maharashtra’s status as a financial and manufacturing powerhouse. We acknowledge Gujarat's valid concern regarding increased operational overhead, but merely imposing this levy without adequate fiscal support risks stifling the high-growth digital economies Karnataka rightly fears; therefore, we conditionally demand a proportional central grant mechanism to offset these burdens. This policy must be structured not as an additional tax burden on our core sectors, but as a centrally funded investment that safeguards Maharashtra's economic momentum while ensuring worker welfare.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "igDdY1DkxwAvbIkUDuXluapOOhtEDyt5",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "vSwLiD8PY5xEhsz3BXi3XWM7OvDrcxgf",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Clash over the mandatory 4% contribution of gross booking revenue: Specifically, whether this levy constitutes an unacceptable operational tax burden (as argued by Gujarat) or a necessary social investment requiring proportional central grants and state exemptions to protect high-growth sectors.\",\"states\":[\"Gujarat\",\"Maharashtra\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Gujarat",
+          "Maharashtra",
+          "Kerala"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Gujarat",
+          "Maharashtra",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Clash over the mandatory 4% contribution of gross booking revenue: Specifically, whether this levy constitutes an unacceptable operational tax burden (as argued by Gujarat) or a necessary social investment requiring proportional central grants and state exemptions to protect high-growth sectors."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that the mandatory 4% contribution represents an unacceptable increase in regulatory friction that directly undermines its status as a low-friction Model State. This perspective mistakenly treats worker welfare as mere overhead when, in fact, funding portable healthcare and pensions stabilizes the workforce necessary for sustained remittance flows. A stable labor force, supported by the Code's provisions, is not a drag on growth but the essential foundation upon which Kerala’s social economy thrives.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that \"The mandatory 4% contribution of gross booking revenue represents an unacceptable increase in regulatory friction that directly undermines our status as a low-friction Model State, significantly raising logistical costs for Gujarat’s core petrochemical and port sectors.\" This perspective fails to account for Maharashtra's scale; maintaining the state's $X trillion GDP requires robust social infrastructure funding that this levy can contribute to. Instead of viewing it merely as friction, we demand proportional central grants to offset compliance costs, thereby protecting our finance and manufacturing powerhouse status while ensuring worker welfare.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Maharashtra Council stated: \"We acknowledge Gujarat's valid concern regarding increased operational overhead, but merely imposing this levy without adequate fiscal support risks stifling the high-growth digital economies Karnataka rightly fears; therefore, we conditionally demand a proportional central grant mechanism to offset these burdens.\" This flawed reasoning ignores that the 4% contribution is not simply an 'overhead,' but a dedicated funding stream for portable federal healthcare and pension funds, which stabilizes the workforce vital for Gujarat’s massive petrochemical complexes and port operations. The Centre's Model State status relies on uniform national policy implementation, making state-specific central grants unnecessary and undermining the integrity of this crucial social security code.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "vSwLiD8PY5xEhsz3BXi3XWM7OvDrcxgf",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "MKmGGw2d9eT3TXSsunJzsKsEyWCNpyIm",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Gujarat\"],\"positive\":[\"Kerala\"],\"summary\":\"The council debated balancing worker welfare against economic growth. While states like Kerala strongly support the mandatory 4% contribution for social security and labor protections, several major economies, including Gujarat, Maharashtra, and Karnataka, expressed deep concern that the levy imposes an unsustainable fiscal burden on high-growth IT and service sectors. Consensus is lacking regarding adequate central compensatory grants or exemptions.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The council debated balancing worker welfare against economic growth. While states like Kerala strongly support the mandatory 4% contribution for social security and labor protections, several major economies, including Gujarat, Maharashtra, and Karnataka, expressed deep concern that the levy imposes an unsustainable fiscal burden on high-growth IT and service sectors. Consensus is lacking regarding adequate central compensatory grants or exemptions.",
+        "impacts": {
+          "positive": [
+            "Kerala"
+          ],
+          "negative": [
+            "Gujarat"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "MKmGGw2d9eT3TXSsunJzsKsEyWCNpyIm",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "digital-gig-labor-code",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 10.0,
+    "moderator_score_10": 9.12,
+    "overall_auto_10": 9.56,
+    "policy_grounding_rate": 1.0,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Gujarat",
+      "Maharashtra",
+      "Karnataka",
+      "Kerala"
+    ],
+    "selected_rebuttal": [
+      "Gujarat",
+      "Maharashtra",
+      "Kerala"
+    ],
+    "selection_precision": 0.75,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 1.0,
+    "verdict_score": 1.0,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 152.74
+  }
+}

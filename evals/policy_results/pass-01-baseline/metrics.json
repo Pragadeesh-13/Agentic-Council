@@ -1,0 +1,222 @@
+{
+  "pass": "pass-01-baseline",
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "notes": "Baseline on realistic 8-state national policies before tuning agent policy-depth and moderator selection",
+  "timestamp": "2026-12-13T13:57:11.746422+00:00",
+  "aggregate": {
+    "cases": 5,
+    "completion_rate": 1.0,
+    "mean_agent_score_10": 8.31,
+    "mean_moderator_score_10": 8.14,
+    "mean_overall_auto_10": 8.22,
+    "mean_policy_grounding": 0.84,
+    "mean_sector_specificity": 0.6933,
+    "mean_clear_stance": 0.725,
+    "mean_core_unassessed": 0.21,
+    "mean_cross_engagement": 0.9714,
+    "mean_selection_precision": 0.8,
+    "mean_mandate_specificity": 0.54,
+    "total_truncated_speeches": 0,
+    "total_tool_errors": 0,
+    "mean_latency_sec": 105.75
+  },
+  "cases": [
+    {
+      "case_id": "semiconductor-tariff-act",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 7.35,
+      "moderator_score_10": 9.2,
+      "overall_auto_10": 8.27,
+      "policy_grounding_rate": 0.8,
+      "sector_specificity_rate": 0.6,
+      "clear_stance_rate": 0.375,
+      "core_unassessed_rate": 0.25,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Tamil Nadu",
+        "Maharashtra",
+        "Gujarat",
+        "Karnataka"
+      ],
+      "selected_rebuttal": [
+        "Tamil Nadu",
+        "Maharashtra",
+        "Karnataka"
+      ],
+      "selection_precision": 1.0,
+      "low_exposure_avoidance": 1.0,
+      "mandate_specificity": 0.6,
+      "verdict_score": 1.0,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 107.89
+    },
+    {
+      "case_id": "e20-ethanol-mandate",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 8.37,
+      "moderator_score_10": 8.32,
+      "overall_auto_10": 8.34,
+      "policy_grounding_rate": 0.8,
+      "sector_specificity_rate": 0.7333,
+      "clear_stance_rate": 0.75,
+      "core_unassessed_rate": 0.2,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Gujarat",
+        "Uttar Pradesh",
+        "Assam",
+        "Tamil Nadu"
+      ],
+      "selected_rebuttal": [
+        "Tamil Nadu",
+        "Uttar Pradesh",
+        "Assam"
+      ],
+      "selection_precision": 0.75,
+      "low_exposure_avoidance": 1.0,
+      "mandate_specificity": 0.6,
+      "verdict_score": 1.0,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 109.44
+    },
+    {
+      "case_id": "digital-gig-labor-code",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 9.4,
+      "moderator_score_10": 8.6,
+      "overall_auto_10": 9.0,
+      "policy_grounding_rate": 0.9333,
+      "sector_specificity_rate": 0.8,
+      "clear_stance_rate": 1.0,
+      "core_unassessed_rate": 0.0,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Maharashtra",
+        "Delhi",
+        "Karnataka",
+        "Tamil Nadu"
+      ],
+      "selected_rebuttal": [
+        "Maharashtra",
+        "Tamil Nadu",
+        "Karnataka"
+      ],
+      "selection_precision": 1.0,
+      "low_exposure_avoidance": 1.0,
+      "mandate_specificity": 0.3,
+      "verdict_score": 1.0,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 101.28
+    },
+    {
+      "case_id": "coal-carbon-cess-reform",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 7.78,
+      "moderator_score_10": 7.95,
+      "overall_auto_10": 7.87,
+      "policy_grounding_rate": 0.7333,
+      "sector_specificity_rate": 0.6667,
+      "clear_stance_rate": 0.625,
+      "core_unassessed_rate": 0.4,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Gujarat",
+        "Tamil Nadu",
+        "Kerala",
+        "Maharashtra"
+      ],
+      "selected_rebuttal": [
+        "Maharashtra",
+        "Tamil Nadu",
+        "Kerala"
+      ],
+      "selection_precision": 0.75,
+      "low_exposure_avoidance": 0.75,
+      "mandate_specificity": 0.6,
+      "verdict_score": 1.0,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 97.69
+    },
+    {
+      "case_id": "agri-msp-export-bill",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 8.67,
+      "moderator_score_10": 6.62,
+      "overall_auto_10": 7.64,
+      "policy_grounding_rate": 0.9333,
+      "sector_specificity_rate": 0.6667,
+      "clear_stance_rate": 0.875,
+      "core_unassessed_rate": 0.2,
+      "cross_engagement_rate": 0.8571,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Karnataka",
+        "Punjab",
+        "Maharashtra",
+        "Gujarat"
+      ],
+      "selected_rebuttal": [
+        "Karnataka",
+        "Maharashtra",
+        "Punjab"
+      ],
+      "selection_precision": 0.5,
+      "low_exposure_avoidance": 0.75,
+      "mandate_specificity": 0.6,
+      "verdict_score": 0.7,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 112.45
+    }
+  ]
+}

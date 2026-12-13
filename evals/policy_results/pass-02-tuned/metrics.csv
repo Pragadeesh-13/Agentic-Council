@@ -1,0 +1,6 @@
+case_id,completed,agent_score_10,moderator_score_10,overall_auto_10,policy_grounding_rate,sector_specificity_rate,clear_stance_rate,core_unassessed_rate,cross_engagement_rate,completeness_rate,selection_precision,low_exposure_avoidance,mandate_specificity,verdict_score,protocol_score,truncated_speeches,latency_sec,error
+semiconductor-tariff-act,True,10.0,7.48,8.74,1.0,1.0,1.0,0.0,1.0,1.0,0.5,0.75,0.8,1.0,1.0,0,155.47,
+e20-ethanol-mandate,True,10.0,5.78,7.89,1.0,1.0,1.0,0.0,1.0,1.0,0.25,0.5,0.8,0.7,1.0,0,150.14,
+digital-gig-labor-code,True,10.0,9.12,9.56,1.0,1.0,1.0,0.0,1.0,1.0,0.75,1.0,1.0,1.0,1.0,0,152.74,
+coal-carbon-cess-reform,True,10.0,8.73,9.37,1.0,1.0,1.0,0.0,1.0,1.0,0.75,1.0,0.8,1.0,1.0,0,152.38,
+agri-msp-export-bill,True,9.6,7.88,8.74,0.8667,1.0,1.0,0.0,1.0,1.0,0.75,1.0,0.6,0.7,1.0,0,145.73,

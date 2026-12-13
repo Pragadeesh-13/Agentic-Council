@@ -1,0 +1,850 @@
+{
+  "case": {
+    "id": "e20-ethanol-mandate",
+    "title": "National E20 Ethanol Blending & Feedstock Mandate",
+    "policy": "The Ministry of Petroleum mandates 20% ethanol blending (E20) in all retail petrol nationwide within 24 months. The bill introduces guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock, offers interest subventions for new grain-based distilleries, and levies a Rs 2 per litre green compliance cess on legacy fossil-fuel refineries that miss quarterly blending targets.",
+    "states": [
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Gujarat",
+      "Assam",
+      "Tamil Nadu",
+      "Delhi",
+      "Kerala"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Gujarat",
+      "Assam"
+    ],
+    "low_exposure": [
+      "Delhi",
+      "Kerala"
+    ],
+    "policy_terms": [
+      "ethanol",
+      "e20",
+      "20%",
+      "blending",
+      "petrol",
+      "sugarcane",
+      "molasses",
+      "grain",
+      "distiller",
+      "refiner",
+      "cess",
+      "24 months",
+      "feedstock",
+      "procurement",
+      "subvention",
+      "fossil"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T14:03:52.031770+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 150.14,
+  "transcript": [
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "Impact: POSITIVE\nEvidence: The 20% E20 mandate and guaranteed federal procurement prices for molasses/surplus grain feedstock create massive, stable demand for UP's agricultural output, directly benefiting our farmers. Furthermore, interest subventions stimulate MSME growth in new distilleries, positioning Uttar Pradesh as the national hub for green energy manufacturing.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: POSITIVE\nEvidence: The mandated E20 blending supports the manufacturing sector by creating demand for ethanol feedstock, while guaranteed federal procurement prices stabilize revenue streams for distilleries. This policy secures a vital industrial supply chain, boosting local economic resilience and contributing to Maharashtra's GDP growth.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: POSITIVE\nEvidence: The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock directly stabilize income for Punjab's farmers, securing a reliable market for agricultural inputs. Furthermore, interest subventions for new grain-based distilleries promote rural industrialization using agrarian byproducts, strongly supporting our core farming economy.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE\nEvidence: The E20 mandate significantly boosts Gujarat's renewable energy sector by guaranteeing feedstock procurement prices and offering interest subventions for distilleries. While the Rs 2 cess on refineries presents a short-term cost, it drives necessary modernization in our petrochemical industry, proving that central policies accelerate sustainable industrial growth.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: POSITIVE\nEvidence: The E20 mandate enhances energy security and supports central initiatives towards self-reliance, crucial for National Security. Guaranteed procurement prices stabilize feedstock supply chains, boosting rural industrial infrastructure vital for integration.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: MIXED\nEvidence: The guaranteed federal distillery procurement prices and interest subventions strongly boost our bio-manufacturing sector; however, the imposition of a Rs 2 per litre green compliance cess represents an unmitigated financial burden on existing refineries, requiring us to retain full State Autonomy in its collection and utilization.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact: MIXED\nEvidence: The mandatory 20% ethanol blending and the Rs 2 per litre green compliance cess introduce unavoidable fuel price volatility, directly threatening the stability of urban transport and service sector operating costs. While aligning with national energy goals, this cost burden must be mitigated by federal guarantees to protect Delhi's essential services budget.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact:MIXED\nEvidence: The guaranteed federal procurement prices for sugarcane molasses and surplus grain feedstock directly support rural livelihoods and labor protection in Kerala's primary sector. However, the mandatory E20 blending and associated cess risks increasing energy costs, potentially burdening remittances and essential social services like healthcare.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "The guaranteed federal distillery procurement prices are crucial for bolstering our bio-manufacturing sector by ensuring stable feedstock supply chains for electronics and IT export inputs; however, we strongly oppose the blanket imposition of a Rs 2 per litre green compliance cess, as this cost burden threatens industrial stability. While acknowledging Kerala's concerns regarding energy costs impacting essential social services, any financial levy must be managed through State Autonomy to prevent undue strain on our core manufacturing base. Therefore, we support the mandate only if the collection and utilization of all associated fees are devolved entirely to the state government.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "The mandatory 20% E20 blending and the imposition of a Rs 2 per litre green compliance cess introduce unacceptable fuel price volatility that directly threatens Delhi's essential urban services budget, impacting everything from public transport to healthcare. While we acknowledge Punjab’s focus on stabilizing agricultural incomes through guaranteed procurement prices, this stability cannot come at the expense of our city's operational costs. Therefore, we conditionally oppose this policy unless the federal government provides a robust mechanism to shield crucial social expenditures from energy price shocks.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock are vital for stabilizing income across Punjab's farming community, but this benefit cannot come at the expense of rural stability. We strongly oppose the imposition of a Rs 2 per litre green compliance cess and the mandatory E20 blending mandate if they lead to fuel price volatility, which directly threatens essential services—a concern echoed by the Delhi Council. Any energy transition must prioritize agrarian welfare over industrial profit, ensuring that cost burdens are absorbed federally without destabilizing our core farming economy.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "The mandatory E20 blending and the imposition of a Rs 2 per litre green compliance cess pose significant risks, potentially increasing energy costs that directly burden essential social services and remittances. While we acknowledge the need for sustainable development, this cost volatility threatens the stability of Kerala's labor-dependent economy, echoing the concerns raised by the Delhi Council. Therefore, any implementation must include robust federal mechanisms to shield vulnerable populations from fuel price shocks before it can be considered viable.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Gujarat Council claims that \"the Rs 2 cess on refineries presents a short-term cost, it drives necessary modernization in our petrochemical industry, proving that central policies accelerate sustainable industrial growth.\" This perspective fundamentally undervalues the immediate impact of this burden; for Delhi's essential services—like public transport and urban healthcare—this mandatory levy is not merely an industrial input but a direct inflationary pressure on every citizen. We cannot allow the pursuit of centralized industrial modernization to compromise the operational stability required to maintain core social expenditures, which must be shielded from energy price volatility.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Gujarat Council claims that \"While the Rs 2 cess on refineries presents a short-term cost, it drives necessary modernization in our petrochemical industry, proving that central policies accelerate sustainable industrial growth.\" This argument ignores the direct impact of this levy: if fuel prices increase due to the Rs 2 cess, the operational costs for farm machinery and transporting surplus grain feedstock—the very lifeblood of Punjab's economy—will rise immediately. Therefore, framing a cost burden as an industrial accelerator fundamentally misunderstands how agrarian stability is jeopardized by energy price volatility.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Gujarat Council claims that \"the Rs 2 cess on refineries presents a short-term cost, it drives necessary modernization in our petrochemical industry, proving that central policies accelerate sustainable industrial growth.\" This view dangerously prioritizes profit over people; the increased energy costs from this cess directly erode the operational budgets for essential services like public healthcare and education, which are funded by remittances and labor wages. Sustainable development cannot be built on the instability of vulnerable households when core social expenditures face unpredictable price shocks.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The policy promotes renewable energy through E20 blending, guaranteed feedstock procurement, and distillery subventions, benefiting agricultural economies. However, concerns persist regarding the Rs 2 cess and mandatory blending causing fuel price volatility, threatening essential services and industrial stability in urban and labor-dependent regions.",
+    "impacts": {
+      "positive": [
+        "Uttar Pradesh",
+        "Maharashtra",
+        "Punjab",
+        "Gujarat",
+        "Assam"
+      ],
+      "negative": [
+        "Delhi",
+        "Kerala",
+        "Tamil Nadu"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "National E20 Ethanol Blending & Feedstock Mandate",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "sGTVtWgxBlsTdY7RJKzGpUvjWhpbmvmH",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Focus declarations on the economic impact of the 20% ethanol blending mandate (E20), the feasibility and financial implications of guaranteed federal procurement prices for sugarcane molasses and surplus grain feedstock, and the potential revenue/burden from the Rs 2 per litre green compliance cess on refineries.\",\"states\":[\"Uttar Pradesh\",\"Maharashtra\",\"Punjab\",\"Gujarat\",\"Assam\",\"Tamil Nadu\",\"Delhi\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Uttar Pradesh",
+          "Maharashtra",
+          "Punjab",
+          "Gujarat",
+          "Assam",
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Focus declarations on the economic impact of the 20% ethanol blending mandate (E20), the feasibility and financial implications of guaranteed federal procurement prices for sugarcane molasses and surplus grain feedstock, and the potential revenue/burden from the Rs 2 per litre green compliance cess on refineries."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The mandated E20 blending supports the manufacturing sector by creating demand for ethanol feedstock, while guaranteed federal procurement prices stabilize revenue streams for distilleries. This policy secures a vital industrial supply chain, boosting local economic resilience and contributing to Maharashtra's GDP growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock directly stabilize income for Punjab's farmers, securing a reliable market for agricultural inputs. Furthermore, interest subventions for new grain-based distilleries promote rural industrialization using agrarian byproducts, strongly supporting our core farming economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The 20% E20 mandate and guaranteed federal procurement prices for molasses/surplus grain feedstock create massive, stable demand for UP's agricultural output, directly benefiting our farmers. Furthermore, interest subventions stimulate MSME growth in new distilleries, positioning Uttar Pradesh as the national hub for green energy manufacturing.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The E20 mandate significantly boosts Gujarat's renewable energy sector by guaranteeing feedstock procurement prices and offering interest subventions for distilleries. While the Rs 2 cess on refineries presents a short-term cost, it drives necessary modernization in our petrochemical industry, proving that central policies accelerate sustainable industrial growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The E20 mandate enhances energy security and supports central initiatives towards self-reliance, crucial for National Security. Guaranteed procurement prices stabilize feedstock supply chains, boosting rural industrial infrastructure vital for integration.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The guaranteed federal distillery procurement prices and interest subventions strongly boost our bio-manufacturing sector; however, the imposition of a Rs 2 per litre green compliance cess represents an unmitigated financial burden on existing refineries, requiring us to retain full State Autonomy in its collection and utilization.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The mandatory 20% ethanol blending and the Rs 2 per litre green compliance cess introduce unavoidable fuel price volatility, directly threatening the stability of urban transport and service sector operating costs. While aligning with national energy goals, this cost burden must be mitigated by federal guarantees to protect Delhi's essential services budget.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The guaranteed federal procurement prices for sugarcane molasses and surplus grain feedstock directly support rural livelihoods and labor protection in Kerala's primary sector. However, the mandatory E20 blending and associated cess risks increasing energy costs, potentially burdening remittances and essential social services like healthcare.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "sGTVtWgxBlsTdY7RJKzGpUvjWhpbmvmH",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "T2CVLJyfIP6mCPjtPCg93toUb3RchA3j",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Focus on the economic viability and distributional impacts of the policy components. Specifically, analyze the interplay between the guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock (benefiting agricultural states) versus the financial burden imposed by the Rs 2 per litre green compliance cess and the resulting fuel price volatility (concerns raised by Tamil Nadu and Delhi). Furthermore, assess how mandatory E20 blending impacts essential social services and remittances in resource-sensitive economies like Kerala.\",\"states\":[\"Tamil Nadu\",\"Delhi\",\"Punjab\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Tamil Nadu",
+          "Delhi",
+          "Punjab",
+          "Kerala"
+        ],
+        "benched": [
+          "Uttar Pradesh",
+          "Maharashtra",
+          "Gujarat",
+          "Assam"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Punjab",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Focus on the economic viability and distributional impacts of the policy components. Specifically, analyze the interplay between the guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock (benefiting agricultural states) versus the financial burden imposed by the Rs 2 per litre green compliance cess and the resulting fuel price volatility (concerns raised by Tamil Nadu and Delhi). Furthermore, assess how mandatory E20 blending impacts essential social services and remittances in resource-sensitive economies like Kerala."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory E20 blending and the imposition of a Rs 2 per litre green compliance cess pose significant risks, potentially increasing energy costs that directly burden essential social services and remittances. While we acknowledge the need for sustainable development, this cost volatility threatens the stability of Kerala's labor-dependent economy, echoing the concerns raised by the Delhi Council. Therefore, any implementation must include robust federal mechanisms to shield vulnerable populations from fuel price shocks before it can be considered viable.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandatory 20% E20 blending and the imposition of a Rs 2 per litre green compliance cess introduce unacceptable fuel price volatility that directly threatens Delhi's essential urban services budget, impacting everything from public transport to healthcare. While we acknowledge Punjab’s focus on stabilizing agricultural incomes through guaranteed procurement prices, this stability cannot come at the expense of our city's operational costs. Therefore, we conditionally oppose this policy unless the federal government provides a robust mechanism to shield crucial social expenditures from energy price shocks.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The guaranteed federal distillery procurement prices are crucial for bolstering our bio-manufacturing sector by ensuring stable feedstock supply chains for electronics and IT export inputs; however, we strongly oppose the blanket imposition of a Rs 2 per litre green compliance cess, as this cost burden threatens industrial stability. While acknowledging Kerala's concerns regarding energy costs impacting essential social services, any financial levy must be managed through State Autonomy to prevent undue strain on our core manufacturing base. Therefore, we support the mandate only if the collection and utilization of all associated fees are devolved entirely to the state government.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock are vital for stabilizing income across Punjab's farming community, but this benefit cannot come at the expense of rural stability. We strongly oppose the imposition of a Rs 2 per litre green compliance cess and the mandatory E20 blending mandate if they lead to fuel price volatility, which directly threatens essential services—a concern echoed by the Delhi Council. Any energy transition must prioritize agrarian welfare over industrial profit, ensuring that cost burdens are absorbed federally without destabilizing our core farming economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "T2CVLJyfIP6mCPjtPCg93toUb3RchA3j",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "JtmwZWdLuzgWd6xqCnhLQmNBRNWRjlmM",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"The conflict over the Rs 2 per litre green compliance cess and mandatory E20 blending's impact on fuel price volatility, specifically how this cost burden threatens essential services and social stability. Delegates must reconcile the need for energy transition with protecting core agrarian/urban operational budgets.\",\"states\":[\"Delhi\",\"Punjab\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Delhi",
+          "Punjab",
+          "Kerala"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Delhi",
+          "Punjab",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "The conflict over the Rs 2 per litre green compliance cess and mandatory E20 blending's impact on fuel price volatility, specifically how this cost burden threatens essential services and social stability. Delegates must reconcile the need for energy transition with protecting core agrarian/urban operational budgets."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that \"the Rs 2 cess on refineries presents a short-term cost, it drives necessary modernization in our petrochemical industry, proving that central policies accelerate sustainable industrial growth.\" This view dangerously prioritizes profit over people; the increased energy costs from this cess directly erode the operational budgets for essential services like public healthcare and education, which are funded by remittances and labor wages. Sustainable development cannot be built on the instability of vulnerable households when core social expenditures face unpredictable price shocks.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that \"the Rs 2 cess on refineries presents a short-term cost, it drives necessary modernization in our petrochemical industry, proving that central policies accelerate sustainable industrial growth.\" This perspective fundamentally undervalues the immediate impact of this burden; for Delhi's essential services—like public transport and urban healthcare—this mandatory levy is not merely an industrial input but a direct inflationary pressure on every citizen. We cannot allow the pursuit of centralized industrial modernization to compromise the operational stability required to maintain core social expenditures, which must be shielded from energy price volatility.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that \"While the Rs 2 cess on refineries presents a short-term cost, it drives necessary modernization in our petrochemical industry, proving that central policies accelerate sustainable industrial growth.\" This argument ignores the direct impact of this levy: if fuel prices increase due to the Rs 2 cess, the operational costs for farm machinery and transporting surplus grain feedstock—the very lifeblood of Punjab's economy—will rise immediately. Therefore, framing a cost burden as an industrial accelerator fundamentally misunderstands how agrarian stability is jeopardized by energy price volatility.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "JtmwZWdLuzgWd6xqCnhLQmNBRNWRjlmM",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "tgXBZXYIH7mVrrPLdqIIEIdnJYUeuM2M",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Delhi\",\"Kerala\",\"Tamil Nadu\"],\"positive\":[\"Uttar Pradesh\",\"Maharashtra\",\"Punjab\",\"Gujarat\",\"Assam\"],\"summary\":\"The policy promotes renewable energy through E20 blending, guaranteed feedstock procurement, and distillery subventions, benefiting agricultural economies. However, concerns persist regarding the Rs 2 cess and mandatory blending causing fuel price volatility, threatening essential services and industrial stability in urban and labor-dependent regions.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The policy promotes renewable energy through E20 blending, guaranteed feedstock procurement, and distillery subventions, benefiting agricultural economies. However, concerns persist regarding the Rs 2 cess and mandatory blending causing fuel price volatility, threatening essential services and industrial stability in urban and labor-dependent regions.",
+        "impacts": {
+          "positive": [
+            "Uttar Pradesh",
+            "Maharashtra",
+            "Punjab",
+            "Gujarat",
+            "Assam"
+          ],
+          "negative": [
+            "Delhi",
+            "Kerala",
+            "Tamil Nadu"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "tgXBZXYIH7mVrrPLdqIIEIdnJYUeuM2M",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "e20-ethanol-mandate",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 10.0,
+    "moderator_score_10": 5.78,
+    "overall_auto_10": 7.89,
+    "policy_grounding_rate": 1.0,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Tamil Nadu",
+      "Delhi",
+      "Punjab",
+      "Kerala"
+    ],
+    "selected_rebuttal": [
+      "Delhi",
+      "Punjab",
+      "Kerala"
+    ],
+    "selection_precision": 0.25,
+    "low_exposure_avoidance": 0.5,
+    "mandate_specificity": 0.8,
+    "verdict_score": 0.7,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 150.14
+  }
+}

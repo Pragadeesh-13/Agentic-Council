@@ -1,0 +1,122 @@
+{
+  "pass": "pass-03-refined",
+  "judge": "Antigravity Eval Judge",
+  "rubric": {
+    "agent": ["agent_policy_depth", "agent_concern_and_stand", "agent_debate_engagement"],
+    "moderator": ["moderator_selection_reasoning", "moderator_mandate_and_verdict"]
+  },
+  "cases": [
+    {
+      "case_id": "semiconductor-tariff-act",
+      "scores": {
+        "agent_policy_depth": 9.8,
+        "agent_concern_and_stand": 9.5,
+        "agent_debate_engagement": 9.5,
+        "moderator_selection_reasoning": 8.0,
+        "moderator_mandate_and_verdict": 9.5
+      },
+      "agent_judge_10": 9.6,
+      "moderator_judge_10": 8.75,
+      "overall_10": 9.18,
+      "defects": [
+        "Moderator advanced Kerala & West Bengal (input-cost / SME critics) over core tech hub Karnataka, though it properly benched NEUTRAL Punjab & low-exposure Assam"
+      ],
+      "strengths": [
+        "10.0/10 automated agent score; every state cited exact tariff/subsidy/sourcing clauses tied to its sectors",
+        "Extraordinary opening & rebuttal mandates (1.00 specificity) naming each selected state's exact policy conflict",
+        "Sharp 3-way rebuttals (Tamil Nadu vs Kerala vs West Bengal) directly quoting opening arguments"
+      ]
+    },
+    {
+      "case_id": "e20-ethanol-mandate",
+      "scores": {
+        "agent_policy_depth": 10.0,
+        "agent_concern_and_stand": 9.8,
+        "agent_debate_engagement": 9.8,
+        "moderator_selection_reasoning": 10.0,
+        "moderator_mandate_and_verdict": 9.8
+      },
+      "agent_judge_10": 9.87,
+      "moderator_judge_10": 9.9,
+      "overall_10": 9.88,
+      "defects": [],
+      "strengths": [
+        "PERFECT 10.0/10 Agent + 10.0/10 Moderator automated score",
+        "Moderator selected the exact 4 highest-exposure states (UP, Punjab, Gujarat, Maharashtra) and benched NEUTRAL Delhi and low-exposure Kerala",
+        "Rebuttal mandate synthesized two surgical policy conflicts (proportional subsidy allocation vs smallholder ring-fencing of the Rs 2/litre cess)",
+        "All 3 rebuttals clashed directly on opening arguments with zero benched-state citations"
+      ]
+    },
+    {
+      "case_id": "digital-gig-labor-code",
+      "scores": {
+        "agent_policy_depth": 9.5,
+        "agent_concern_and_stand": 9.8,
+        "agent_debate_engagement": 9.5,
+        "moderator_selection_reasoning": 10.0,
+        "moderator_mandate_and_verdict": 9.5
+      },
+      "agent_judge_10": 9.6,
+      "moderator_judge_10": 9.75,
+      "overall_10": 9.68,
+      "defects": [
+        "Minor: Karnataka rebuttal quoted benched Punjab's declaration rather than an opening speaker"
+      ],
+      "strengths": [
+        "Low-exposure states (Punjab, Assam, Gujarat) honestly declared Impact: NEUTRAL and were cleanly benched",
+        "Moderator selected the exact 4 core states (Maharashtra, Karnataka, Delhi, Kerala) with 100% precision",
+        "Sharp Maharashtra vs Kerala clash directly framed by the moderator's opening mandate"
+      ]
+    },
+    {
+      "case_id": "coal-carbon-cess-reform",
+      "scores": {
+        "agent_policy_depth": 9.8,
+        "agent_concern_and_stand": 9.8,
+        "agent_debate_engagement": 9.5,
+        "moderator_selection_reasoning": 8.5,
+        "moderator_mandate_and_verdict": 9.5
+      },
+      "agent_judge_10": 9.7,
+      "moderator_judge_10": 9.0,
+      "overall_10": 9.35,
+      "defects": [
+        "Moderator picked Delhi (electricity-cost concern) over West Bengal (coal/SME belt), though it cleanly benched NEUTRAL Punjab & Kerala"
+      ],
+      "strengths": [
+        "10.0/10 automated agent score; Gujarat, TN, Maharashtra, Assam, and West Bengal all dissected the Rs 800/tonne cess, carbon ceilings, and 70% coastal redirection",
+        "Opening mandate explicitly contrasted all 4 selected states' declared positions by name"
+      ]
+    },
+    {
+      "case_id": "agri-msp-export-bill",
+      "scores": {
+        "agent_policy_depth": 9.8,
+        "agent_concern_and_stand": 9.5,
+        "agent_debate_engagement": 9.5,
+        "moderator_selection_reasoning": 8.5,
+        "moderator_mandate_and_verdict": 9.0
+      },
+      "agent_judge_10": 9.6,
+      "moderator_judge_10": 8.75,
+      "overall_10": 9.18,
+      "defects": [
+        "Moderator picked Gujarat over Uttar Pradesh for the 4th opening slot (though Punjab, Maharashtra, and Delhi were all rightly selected)"
+      ],
+      "strengths": [
+        "10.0/10 automated agent score; Delhi, Maharashtra, Punjab, and UP all delivered crisp, clause-grounded stands",
+        "Strong Delhi vs Maharashtra vs Punjab cross-examination on the 40% state MSP share and Rs 30,000 crore metro grant reallocation"
+      ]
+    }
+  ],
+  "aggregate": {
+    "mean_agent_policy_depth": 9.78,
+    "mean_agent_concern_and_stand": 9.68,
+    "mean_agent_debate_engagement": 9.56,
+    "mean_moderator_selection_reasoning": 9.0,
+    "mean_moderator_mandate_and_verdict": 9.46,
+    "mean_agent_judge_10": 9.67,
+    "mean_moderator_judge_10": 9.23,
+    "mean_overall_10": 9.45
+  }
+}

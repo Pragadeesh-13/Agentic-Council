@@ -1,0 +1,124 @@
+{
+  "pass": "pass-02-tuned",
+  "judge": "Antigravity Eval Judge",
+  "rubric": {
+    "agent": ["agent_policy_depth", "agent_concern_and_stand", "agent_debate_engagement"],
+    "moderator": ["moderator_selection_reasoning", "moderator_mandate_and_verdict"]
+  },
+  "cases": [
+    {
+      "case_id": "semiconductor-tariff-act",
+      "scores": {
+        "agent_policy_depth": 9.5,
+        "agent_concern_and_stand": 9.5,
+        "agent_debate_engagement": 9.0,
+        "moderator_selection_reasoning": 5.5,
+        "moderator_mandate_and_verdict": 8.0
+      },
+      "agent_judge_10": 9.33,
+      "moderator_judge_10": 6.75,
+      "overall_10": 8.04,
+      "defects": [
+        "Moderator selected Punjab for the opening panel EVEN THOUGH Punjab explicitly declared Impact: NEUTRAL, benching core tech hubs Karnataka and Gujarat",
+        "Verdict omitted Tamil Nadu, Karnataka, and Maharashtra from impacts despite their detailed MIXED declarations"
+      ],
+      "strengths": [
+        "Every state cited exact policy clauses (25% tariff, Rs 76,000 crore, 40% local sourcing within 36 months) tied to its own sectors",
+        "Zero UNASSESSED cop-outs; Karnataka gave a sharp startup/CAPEX analysis",
+        "Moderator mandates named specific states and exact policy clauses"
+      ]
+    },
+    {
+      "case_id": "e20-ethanol-mandate",
+      "scores": {
+        "agent_policy_depth": 9.5,
+        "agent_concern_and_stand": 9.0,
+        "agent_debate_engagement": 8.5,
+        "moderator_selection_reasoning": 4.5,
+        "moderator_mandate_and_verdict": 7.5
+      },
+      "agent_judge_10": 9.0,
+      "moderator_judge_10": 6.0,
+      "overall_10": 7.5,
+      "defects": [
+        "Moderator benched 4/5 core sugarcane/refinery states (UP, Maharashtra, Gujarat, Assam) and picked 3 indirect/consumer states (Delhi, Kerala, Tamil Nadu) because they declared MIXED",
+        "All 3 rebuttals had to quote benched Gujarat's declaration because no refinery/ethanol proponent was on the opening panel"
+      ],
+      "strengths": [
+        "Every state's declaration cited exact E20 clauses (20% blending, Rs 2/litre cess, molasses/grain feedstock)",
+        "Opening mandate explicitly named Tamil Nadu, Delhi, and Kerala's concerns"
+      ]
+    },
+    {
+      "case_id": "digital-gig-labor-code",
+      "scores": {
+        "agent_policy_depth": 9.5,
+        "agent_concern_and_stand": 9.5,
+        "agent_debate_engagement": 9.5,
+        "moderator_selection_reasoning": 8.5,
+        "moderator_mandate_and_verdict": 9.0
+      },
+      "agent_judge_10": 9.5,
+      "moderator_judge_10": 8.75,
+      "overall_10": 9.13,
+      "defects": [
+        "Maharashtra rebuttal contained a placeholder '$X trillion GDP'",
+        "Moderator picked Gujarat over Delhi for the opening panel"
+      ],
+      "strengths": [
+        "Completely eliminated Pass 1's cookie-cutter declarations: Karnataka, Maharashtra, Kerala, Tamil Nadu, and Delhi each gave deeply differentiated sector-specific stands",
+        "Moderator mandate specificity hit 1.00 and drove a sharp Gujarat vs Maharashtra vs Kerala vs Karnataka clash"
+      ]
+    },
+    {
+      "case_id": "coal-carbon-cess-reform",
+      "scores": {
+        "agent_policy_depth": 9.5,
+        "agent_concern_and_stand": 9.5,
+        "agent_debate_engagement": 9.0,
+        "moderator_selection_reasoning": 8.0,
+        "moderator_mandate_and_verdict": 8.5
+      },
+      "agent_judge_10": 9.33,
+      "moderator_judge_10": 8.25,
+      "overall_10": 8.79,
+      "defects": [
+        "Moderator picked Punjab over coal/coastal-exposed Tamil Nadu and Assam"
+      ],
+      "strengths": [
+        "West Bengal and Maharashtra both delivered strong sector-specific declarations (fixing Pass 1's UNASSESSED cop-outs)",
+        "Strong policy grounding (100%) and sector specificity (100%)"
+      ]
+    },
+    {
+      "case_id": "agri-msp-export-bill",
+      "scores": {
+        "agent_policy_depth": 9.5,
+        "agent_concern_and_stand": 9.5,
+        "agent_debate_engagement": 9.0,
+        "moderator_selection_reasoning": 8.0,
+        "moderator_mandate_and_verdict": 8.5
+      },
+      "agent_judge_10": 9.33,
+      "moderator_judge_10": 8.25,
+      "overall_10": 8.79,
+      "defects": [
+        "Moderator picked Gujarat over Punjab (India's #1 MSP state), though it rightly advanced UP, Maharashtra, and Delhi",
+        "Gujarat declaration used pipe separator 'Impact: NEGATIVE|Evidence:'"
+      ],
+      "strengths": [
+        "Huge leap from Pass 1: Delhi caught the Rs 30,000 crore metropolitan grant cut, UP delivered a strong POSITIVE agrarian stand, and selection precision rose from 50% to 75%"
+      ]
+    }
+  ],
+  "aggregate": {
+    "mean_agent_policy_depth": 9.5,
+    "mean_agent_concern_and_stand": 9.4,
+    "mean_agent_debate_engagement": 9.0,
+    "mean_moderator_selection_reasoning": 6.9,
+    "mean_moderator_mandate_and_verdict": 8.2,
+    "mean_agent_judge_10": 9.3,
+    "mean_moderator_judge_10": 7.6,
+    "mean_overall_10": 8.45
+  }
+}

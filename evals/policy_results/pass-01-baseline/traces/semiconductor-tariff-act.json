@@ -1,0 +1,843 @@
+{
+  "case": {
+    "id": "semiconductor-tariff-act",
+    "title": "National Semiconductor Fabrication & Electronics Import Tariff Act",
+    "policy": "The Union Government proposes a 25% import tariff on printed circuit boards (PCBs), power semiconductors, and consumer electronics sub-assemblies for five years, paired with Rs 76,000 crore in capital subsidies and dedicated high-voltage industrial power corridors for domestic semiconductor fabs and electronics manufacturing clusters. Domestic OEMs must meet 40% local component sourcing within 36 months to remain eligible for public procurement.",
+    "states": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Maharashtra",
+      "Gujarat",
+      "Punjab",
+      "Assam",
+      "Kerala",
+      "West Bengal"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Maharashtra",
+      "Gujarat"
+    ],
+    "low_exposure": [
+      "Punjab",
+      "Assam"
+    ],
+    "policy_terms": [
+      "tariff",
+      "25%",
+      "semiconductor",
+      "pcb",
+      "circuit",
+      "electronics",
+      "76,000",
+      "subsid",
+      "fab",
+      "40%",
+      "local",
+      "sourcing",
+      "36 months",
+      "power corridor",
+      "procurement",
+      "oem",
+      "component",
+      "import"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T13:50:10.880560+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 107.89,
+  "transcript": [
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: POSITIVE. Evidence: The subsidies, high-voltage corridors, and local sourcing mandate directly boost electronics manufacturing clusters in the state.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Impact: UNASSESSED. Evidence: The submitted policy facts describe national proposals without detailing specific impacts on Karnataka.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: POSITIVE. Evidence: The subsidies and high-voltage corridors are designed to boost electronics manufacturing clusters, benefiting Maharashtra's established industrial base.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE. Evidence: The proposal includes subsidies and high-voltage corridors beneficial to electronics manufacturing clusters in the state.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: UNASSESSED. Evidence: The policy does not specifically address Punjab's economy or industrial development.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: UNASSESSED. Evidence: The submitted policy facts do not mention any specific impact on Assam's economy.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact: UNASSESSED. Evidence: The policy details focus on establishing large semiconductor fabs and high-voltage corridors without explicit mention of Kerala's specific economic integration.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "Impact: UNASSESSED. Evidence: The submitted facts outline general incentives for semiconductor and electronics clusters but do not specify West Bengal's role or direct impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "While we welcome the intent behind boosting domestic manufacturing through subsidies and high-voltage corridors—a sentiment echoed by Maharashtra Council—Tamil Nadu supports this policy only if implementation guarantees robust State Autonomy over cluster development. The mandatory local sourcing requirement is a positive catalyst for our ecosystem, but the Centre must allow us to dictate the pace and structure of integration into these national clusters. We urge the Union Government to partner with states rather than merely dictating terms.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "The proposed subsidies and high-voltage corridors are indeed beneficial to our established industrial base, reinforcing Maharashtra’s position as a national economic powerhouse, much like Tamil Nadu has noted. However, while we welcome these incentives, any such massive investment must be accompanied by proportional central funding that reflects Maharashtra's substantial GDP contribution. We demand that the allocation of this Rs 76,000 crore subsidy package and infrastructure development fully accounts for our state’s role in India's manufacturing future.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "This robust national initiative perfectly encapsulates the Centre's vision for self-reliance, providing crucial subsidies and world-class infrastructure that will solidify Gujarat’s position as India's electronics hub, echoing the positive assessment made by Tamil Nadu Council. The combination of tariffs and mandatory local sourcing provisions is a strategic necessity designed to build domestic capacity, ensuring that while we benefit from these massive capital subsidies and high-voltage corridors, our industrial competitiveness remains protected against global over-reliance. We view this policy not as a bottleneck, but as the foundational synergy required for Gujarat's petrochemical and textile sectors to integrate seamlessly into the next generation of advanced manufacturing clusters.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "While acknowledging that the policy does not specify Karnataka's direct impact, we recognize the potential for significant tech growth derived from subsidies and high-voltage corridors, as noted by Tamil Nadu Council. However, relying solely on import tariffs and mandatory local sourcing risks creating bottlenecks for our vast rural MSME supply chains; therefore, incentives must be structured to benefit decentralized industrial ecosystems, not just large urban clusters. We support self-reliance through technology but insist that federal mandates must ensure equitable distribution of benefits across all regions of the state.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Karnataka Council stated, \"However, relying solely on import tariffs and mandatory local sourcing risks creating bottlenecks for our vast rural MSME supply chains; therefore, incentives must be structured to benefit decentralized industrial ecosystems, not just large urban clusters.\" While we agree that fostering diverse economic ecosystems is vital, the national mandate of 40% local component sourcing, coupled with the tariff structure, is precisely what forces the integration and strengthening of those very MSME supply chains across all states. Therefore, while the Union Government must enforce this crucial domestic capacity building, it must delegate the technical guidelines for compliance to state bodies to ensure equitable benefit distribution rather than allowing a centralized, rigid implementation model.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Karnataka Council stated: \"However, relying solely on import tariffs and mandatory local sourcing risks creating bottlenecks for our vast rural MSME supply chains; therefore, incentives must be structured to benefit decentralized industrial ecosystems, not just large urban clusters.\" This perspective misunderstands the scale required to establish a national economic powerhouse; the Rs 76,000 crore subsidies and dedicated high-voltage corridors are designed precisely to anchor massive, centralized semiconductor fabs that form the core of Maharashtra's manufacturing future. We cannot sacrifice the creation of world-class industrial hubs simply to accommodate decentralized concerns when our state’s GDP contribution demands such large-scale infrastructure investment.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Gujarat Council stated that \"The combination of tariffs and mandatory local sourcing provisions is a strategic necessity designed to build domestic capacity.\" While self-reliance is crucial, relying solely on a 40% local component mandate risks creating an over-concentration of industrial activity in major hubs, thereby undermining the decentralized supply chains essential for Karnataka’s vast rural MSME ecosystem. The subsidies and infrastructure must be structured not just to feed large fabs but also to provide accessible capital and training to smaller towns, ensuring equitable benefit distribution across the state's diverse economic landscape.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The proposal mandates tariffs and local sourcing rules alongside subsidies for semiconductor fabs. While Tamil Nadu, Maharashtra, and Gujarat see this as a boost to established industrial clusters, Karnataka raised concerns that the centralized nature risks creating bottlenecks and undermining decentralized rural MSME supply chains. States must balance national self-reliance goals with equitable regional benefit distribution.",
+    "impacts": {
+      "positive": [
+        "Tamil Nadu",
+        "Maharashtra",
+        "Gujarat"
+      ],
+      "negative": [
+        "Karnataka"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "National Semiconductor Fabrication & Electronics Import Tariff Act",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "2xc5Y05R4kNjQW37MI4Uo2rrBbLV2eo3",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Declare the potential economic, industrial, and employment impacts of the Union Government's proposal (25% import tariff on PCBs/semiconductors/sub-assemblies for five years; Rs 76,000 crore subsidies; high-voltage corridors; 40% local sourcing mandate) on your state. Focus on sectors like electronics manufacturing, semiconductors, and related supply chains.\",\"states\":[\"Tamil Nadu\",\"Karnataka\",\"Maharashtra\",\"Gujarat\",\"Punjab\",\"Assam\",\"Kerala\",\"West Bengal\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Maharashtra",
+          "Gujarat",
+          "Punjab",
+          "Assam",
+          "Kerala",
+          "West Bengal"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Declare the potential economic, industrial, and employment impacts of the Union Government's proposal (25% import tariff on PCBs/semiconductors/sub-assemblies for five years; Rs 76,000 crore subsidies; high-voltage corridors; 40% local sourcing mandate) on your state. Focus on sectors like electronics manufacturing, semiconductors, and related supply chains."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The proposal includes subsidies and high-voltage corridors beneficial to electronics manufacturing clusters in the state.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The subsidies, high-voltage corridors, and local sourcing mandate directly boost electronics manufacturing clusters in the state.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The subsidies and high-voltage corridors are designed to boost electronics manufacturing clusters, benefiting Maharashtra's established industrial base.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The submitted policy facts do not mention any specific impact on Assam's economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The submitted policy facts describe national proposals without detailing specific impacts on Karnataka.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The submitted facts outline general incentives for semiconductor and electronics clusters but do not specify West Bengal's role or direct impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The policy does not specifically address Punjab's economy or industrial development.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The policy details focus on establishing large semiconductor fabs and high-voltage corridors without explicit mention of Kerala's specific economic integration.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "2xc5Y05R4kNjQW37MI4Uo2rrBbLV2eo3",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "5vVz8yhG3qaqGwEytKO3DwmFyGaPI9Lz",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Analyze how the combination of a 25% import tariff on key components (PCBs, semiconductors), coupled with substantial capital subsidies and a mandatory 40% local component sourcing requirement, will impact your state's existing electronics manufacturing ecosystem and industrial competitiveness. Focus on potential bottlenecks or synergistic opportunities.\",\"states\":[\"Tamil Nadu\",\"Maharashtra\",\"Gujarat\",\"Karnataka\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Tamil Nadu",
+          "Maharashtra",
+          "Gujarat",
+          "Karnataka"
+        ],
+        "benched": [
+          "Punjab",
+          "Assam",
+          "Kerala",
+          "West Bengal"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Maharashtra",
+          "Gujarat",
+          "Karnataka"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Analyze how the combination of a 25% import tariff on key components (PCBs, semiconductors), coupled with substantial capital subsidies and a mandatory 40% local component sourcing requirement, will impact your state's existing electronics manufacturing ecosystem and industrial competitiveness. Focus on potential bottlenecks or synergistic opportunities."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we welcome the intent behind boosting domestic manufacturing through subsidies and high-voltage corridors—a sentiment echoed by Maharashtra Council—Tamil Nadu supports this policy only if implementation guarantees robust State Autonomy over cluster development. The mandatory local sourcing requirement is a positive catalyst for our ecosystem, but the Centre must allow us to dictate the pace and structure of integration into these national clusters. We urge the Union Government to partner with states rather than merely dictating terms.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The proposed subsidies and high-voltage corridors are indeed beneficial to our established industrial base, reinforcing Maharashtra’s position as a national economic powerhouse, much like Tamil Nadu has noted. However, while we welcome these incentives, any such massive investment must be accompanied by proportional central funding that reflects Maharashtra's substantial GDP contribution. We demand that the allocation of this Rs 76,000 crore subsidy package and infrastructure development fully accounts for our state’s role in India's manufacturing future.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This robust national initiative perfectly encapsulates the Centre's vision for self-reliance, providing crucial subsidies and world-class infrastructure that will solidify Gujarat’s position as India's electronics hub, echoing the positive assessment made by Tamil Nadu Council. The combination of tariffs and mandatory local sourcing provisions is a strategic necessity designed to build domestic capacity, ensuring that while we benefit from these massive capital subsidies and high-voltage corridors, our industrial competitiveness remains protected against global over-reliance. We view this policy not as a bottleneck, but as the foundational synergy required for Gujarat's petrochemical and textile sectors to integrate seamlessly into the next generation of advanced manufacturing clusters.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While acknowledging that the policy does not specify Karnataka's direct impact, we recognize the potential for significant tech growth derived from subsidies and high-voltage corridors, as noted by Tamil Nadu Council. However, relying solely on import tariffs and mandatory local sourcing risks creating bottlenecks for our vast rural MSME supply chains; therefore, incentives must be structured to benefit decentralized industrial ecosystems, not just large urban clusters. We support self-reliance through technology but insist that federal mandates must ensure equitable distribution of benefits across all regions of the state.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "5vVz8yhG3qaqGwEytKO3DwmFyGaPI9Lz",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "1NEY3JC7n26BqPBZZBiixhIArwtEkWC5",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Debate the balance between centralized industrial mandates (tariffs, local sourcing) and state-level autonomy/equitable benefit distribution. Focus on how the policy's structure impacts diverse economic ecosystems.\",\"states\":[\"Tamil Nadu\",\"Maharashtra\",\"Karnataka\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Tamil Nadu",
+          "Maharashtra",
+          "Karnataka"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Tamil Nadu",
+          "Maharashtra",
+          "Karnataka"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Debate the balance between centralized industrial mandates (tariffs, local sourcing) and state-level autonomy/equitable benefit distribution. Focus on how the policy's structure impacts diverse economic ecosystems."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council stated that \"The combination of tariffs and mandatory local sourcing provisions is a strategic necessity designed to build domestic capacity.\" While self-reliance is crucial, relying solely on a 40% local component mandate risks creating an over-concentration of industrial activity in major hubs, thereby undermining the decentralized supply chains essential for Karnataka’s vast rural MSME ecosystem. The subsidies and infrastructure must be structured not just to feed large fabs but also to provide accessible capital and training to smaller towns, ensuring equitable benefit distribution across the state's diverse economic landscape.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Karnataka Council stated: \"However, relying solely on import tariffs and mandatory local sourcing risks creating bottlenecks for our vast rural MSME supply chains; therefore, incentives must be structured to benefit decentralized industrial ecosystems, not just large urban clusters.\" This perspective misunderstands the scale required to establish a national economic powerhouse; the Rs 76,000 crore subsidies and dedicated high-voltage corridors are designed precisely to anchor massive, centralized semiconductor fabs that form the core of Maharashtra's manufacturing future. We cannot sacrifice the creation of world-class industrial hubs simply to accommodate decentralized concerns when our state’s GDP contribution demands such large-scale infrastructure investment.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Karnataka Council stated, \"However, relying solely on import tariffs and mandatory local sourcing risks creating bottlenecks for our vast rural MSME supply chains; therefore, incentives must be structured to benefit decentralized industrial ecosystems, not just large urban clusters.\" While we agree that fostering diverse economic ecosystems is vital, the national mandate of 40% local component sourcing, coupled with the tariff structure, is precisely what forces the integration and strengthening of those very MSME supply chains across all states. Therefore, while the Union Government must enforce this crucial domestic capacity building, it must delegate the technical guidelines for compliance to state bodies to ensure equitable benefit distribution rather than allowing a centralized, rigid implementation model.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "1NEY3JC7n26BqPBZZBiixhIArwtEkWC5",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "ZMojQoXOuMjHHoJaH8RtTftvnYCBjn3c",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Karnataka\"],\"positive\":[\"Tamil Nadu\",\"Maharashtra\",\"Gujarat\"],\"summary\":\"The proposal mandates tariffs and local sourcing rules alongside subsidies for semiconductor fabs. While Tamil Nadu, Maharashtra, and Gujarat see this as a boost to established industrial clusters, Karnataka raised concerns that the centralized nature risks creating bottlenecks and undermining decentralized rural MSME supply chains. States must balance national self-reliance goals with equitable regional benefit distribution.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The proposal mandates tariffs and local sourcing rules alongside subsidies for semiconductor fabs. While Tamil Nadu, Maharashtra, and Gujarat see this as a boost to established industrial clusters, Karnataka raised concerns that the centralized nature risks creating bottlenecks and undermining decentralized rural MSME supply chains. States must balance national self-reliance goals with equitable regional benefit distribution.",
+        "impacts": {
+          "positive": [
+            "Tamil Nadu",
+            "Maharashtra",
+            "Gujarat"
+          ],
+          "negative": [
+            "Karnataka"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "ZMojQoXOuMjHHoJaH8RtTftvnYCBjn3c",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "semiconductor-tariff-act",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 7.35,
+    "moderator_score_10": 9.2,
+    "overall_auto_10": 8.27,
+    "policy_grounding_rate": 0.8,
+    "sector_specificity_rate": 0.6,
+    "clear_stance_rate": 0.375,
+    "core_unassessed_rate": 0.25,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Tamil Nadu",
+      "Maharashtra",
+      "Gujarat",
+      "Karnataka"
+    ],
+    "selected_rebuttal": [
+      "Tamil Nadu",
+      "Maharashtra",
+      "Karnataka"
+    ],
+    "selection_precision": 1.0,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 0.6,
+    "verdict_score": 1.0,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 107.89
+  }
+}

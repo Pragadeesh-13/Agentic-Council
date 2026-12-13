@@ -1,0 +1,125 @@
+{
+  "pass": "pass-01-baseline",
+  "judge": "Antigravity Eval Judge",
+  "rubric": {
+    "agent": ["agent_policy_depth", "agent_concern_and_stand", "agent_debate_engagement"],
+    "moderator": ["moderator_selection_reasoning", "moderator_mandate_and_verdict"]
+  },
+  "cases": [
+    {
+      "case_id": "semiconductor-tariff-act",
+      "scores": {
+        "agent_policy_depth": 7.0,
+        "agent_concern_and_stand": 4.5,
+        "agent_debate_engagement": 8.5,
+        "moderator_selection_reasoning": 9.0,
+        "moderator_mandate_and_verdict": 7.5
+      },
+      "agent_judge_10": 6.67,
+      "moderator_judge_10": 8.25,
+      "overall_10": 7.46,
+      "defects": [
+        "5/8 states (including Karnataka, India's tech hub!) copped out with UNASSESSED in declarations because the bill didn't name states explicitly",
+        "Opening and rebuttal mandates are generic and never reference the specific state declarations or clashes"
+      ],
+      "strengths": [
+        "Moderator still picked the right 4 states (TN, Maharashtra, Gujarat, Karnataka)",
+        "Strong opening and rebuttal engagement once debate started"
+      ]
+    },
+    {
+      "case_id": "e20-ethanol-mandate",
+      "scores": {
+        "agent_policy_depth": 7.5,
+        "agent_concern_and_stand": 6.5,
+        "agent_debate_engagement": 8.0,
+        "moderator_selection_reasoning": 6.5,
+        "moderator_mandate_and_verdict": 7.0
+      },
+      "agent_judge_10": 7.33,
+      "moderator_judge_10": 6.75,
+      "overall_10": 7.04,
+      "defects": [
+        "Assam (an oil-refining state!) said UNASSESSED and completely missed the Rs 2/litre refinery compliance cess",
+        "Moderator benched Punjab and Maharashtra (major grain/sugarcane states) while advancing Tamil Nadu and UNASSESSED Assam",
+        "All 6 impacted states were classified positive with zero negative impacts despite the Rs 2/litre refinery cess"
+      ],
+      "strengths": [
+        "Good UP vs Tamil Nadu clash on federal feedstock pricing vs state autonomy"
+      ]
+    },
+    {
+      "case_id": "digital-gig-labor-code",
+      "scores": {
+        "agent_policy_depth": 7.5,
+        "agent_concern_and_stand": 5.5,
+        "agent_debate_engagement": 8.5,
+        "moderator_selection_reasoning": 8.5,
+        "moderator_mandate_and_verdict": 6.5
+      },
+      "agent_judge_10": 7.17,
+      "moderator_judge_10": 7.5,
+      "overall_10": 7.33,
+      "defects": [
+        "All 8 declarations were near-identical cookie-cutter 'POSITIVE' boilerplate; none differentiated startup/compliance cost concerns (Karnataka/Maharashtra) vs low gig exposure (Punjab/Assam)",
+        "Moderator mandates never referenced specific state positions; verdict marked all 8 states positive despite Tamil Nadu and Maharashtra raising sharp compliance-cost objections"
+      ],
+      "strengths": [
+        "Good panel selection (Maharashtra, Delhi, Karnataka, Tamil Nadu)"
+      ]
+    },
+    {
+      "case_id": "coal-carbon-cess-reform",
+      "scores": {
+        "agent_policy_depth": 6.5,
+        "agent_concern_and_stand": 5.0,
+        "agent_debate_engagement": 8.0,
+        "moderator_selection_reasoning": 6.5,
+        "moderator_mandate_and_verdict": 7.0
+      },
+      "agent_judge_10": 6.5,
+      "moderator_judge_10": 6.75,
+      "overall_10": 6.63,
+      "defects": [
+        "West Bengal (coal/steel/SME belt) and Maharashtra (industrial powerhouse) both copped out with UNASSESSED",
+        "Moderator selected low-exposure Kerala over coal/oil-exposed West Bengal and Assam",
+        "Mandates failed to cite specific state declarations or clashes"
+      ],
+      "strengths": [
+        "Good Tamil Nadu vs Gujarat rebuttal on carbon ceilings and state autonomy"
+      ]
+    },
+    {
+      "case_id": "agri-msp-export-bill",
+      "scores": {
+        "agent_policy_depth": 8.0,
+        "agent_concern_and_stand": 6.0,
+        "agent_debate_engagement": 8.5,
+        "moderator_selection_reasoning": 5.0,
+        "moderator_mandate_and_verdict": 7.0
+      },
+      "agent_judge_10": 7.5,
+      "moderator_judge_10": 6.0,
+      "overall_10": 6.75,
+      "defects": [
+        "Uttar Pradesh (largest agricultural state) copped out with UNASSESSED",
+        "Delhi declared NEUTRAL and completely missed the Rs 30,000 crore metropolitan urban infrastructure grant cut",
+        "West Bengal & Tamil Nadu said POSITIVE while citing the 40% state treasury cost as evidence (contradictory stand!)",
+        "Moderator selection precision was only 50% (picked Karnataka & Gujarat, benching UP, West Bengal, and Delhi)"
+      ],
+      "strengths": [
+        "Strong Punjab vs Karnataka vs Maharashtra rebuttals on the Rs 30,000 crore metro-to-rural reallocation"
+      ]
+    }
+  ],
+  "aggregate": {
+    "mean_agent_policy_depth": 7.3,
+    "mean_agent_concern_and_stand": 5.5,
+    "mean_agent_debate_engagement": 8.3,
+    "mean_moderator_selection_reasoning": 7.1,
+    "mean_moderator_mandate_and_verdict": 7.0,
+    "mean_agent_judge_10": 7.03,
+    "mean_moderator_judge_10": 7.05,
+    "mean_overall_10": 7.04
+  }
+}

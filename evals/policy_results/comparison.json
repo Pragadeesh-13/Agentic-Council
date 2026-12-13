@@ -1,0 +1,53 @@
+[
+  {
+    "pass": "pass-01-baseline",
+    "notes": "Baseline on realistic 8-state national policies before tuning agent policy-depth and moderator selection",
+    "completion_rate": 1.0,
+    "mean_agent_score_10": 8.31,
+    "mean_moderator_score_10": 8.14,
+    "mean_overall_auto_10": 8.22,
+    "mean_policy_grounding": 0.84,
+    "mean_clear_stance": 0.725,
+    "mean_core_unassessed": 0.21,
+    "mean_selection_precision": 0.8,
+    "mean_mandate_specificity": 0.54,
+    "judge_agent_10": 7.03,
+    "judge_moderator_10": 7.05,
+    "judge_overall_10": 7.04,
+    "mean_latency_sec": 105.75
+  },
+  {
+    "pass": "pass-02-tuned",
+    "notes": "Pass 2: inject state economic profiles into declaration prompt, require policy-clause grounding & clear stand (POSITIVE/NEGATIVE/MIXED/NEUTRAL), upgrade moderator deep-analysis selection & state-specific mandates, widen declaration excerpt view to 480 chars",
+    "completion_rate": 1.0,
+    "mean_agent_score_10": 9.92,
+    "mean_moderator_score_10": 7.8,
+    "mean_overall_auto_10": 8.86,
+    "mean_policy_grounding": 0.9733,
+    "mean_clear_stance": 1.0,
+    "mean_core_unassessed": 0.0,
+    "mean_selection_precision": 0.6,
+    "mean_mandate_specificity": 0.8,
+    "judge_agent_10": 9.3,
+    "judge_moderator_10": 7.6,
+    "judge_overall_10": 8.45,
+    "mean_latency_sec": 151.29
+  },
+  {
+    "pass": "pass-03-refined",
+    "notes": "Pass 3: give moderator state_sectors in snapshot, enforce direct core-sector exposure selection (never select NEUTRAL/UNASSESSED), require rebuttal selection from opening panel, calibrate honest NEUTRAL for indirect/low-exposure states",
+    "completion_rate": 1.0,
+    "mean_agent_score_10": 9.96,
+    "mean_moderator_score_10": 8.62,
+    "mean_overall_auto_10": 9.29,
+    "mean_policy_grounding": 0.9867,
+    "mean_clear_stance": 1.0,
+    "mean_core_unassessed": 0.0,
+    "mean_selection_precision": 0.8,
+    "mean_mandate_specificity": 0.84,
+    "judge_agent_10": 9.67,
+    "judge_moderator_10": 9.23,
+    "judge_overall_10": 9.45,
+    "mean_latency_sec": 156.53
+  }
+]

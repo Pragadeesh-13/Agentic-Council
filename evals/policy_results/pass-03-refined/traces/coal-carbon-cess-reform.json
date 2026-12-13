@@ -1,0 +1,848 @@
+{
+  "case": {
+    "id": "coal-carbon-cess-reform",
+    "title": "Industrial Carbon Levy & Coal Cess Restructuring Bill",
+    "policy": "The Finance Ministry proposes doubling the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne, introducing mandatory carbon-intensity ceilings for steel, cement, and petrochemical plants, and redirecting 70% of collected cess revenue into coastal solar-wind parks and green hydrogen export terminals, with 30% reserved for general federal grid upgrades.",
+    "states": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Assam",
+      "West Bengal",
+      "Punjab",
+      "Delhi",
+      "Kerala"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Assam",
+      "West Bengal"
+    ],
+    "low_exposure": [
+      "Delhi",
+      "Kerala"
+    ],
+    "policy_terms": [
+      "coal",
+      "carbon",
+      "cess",
+      "800",
+      "400",
+      "thermal",
+      "steel",
+      "cement",
+      "petrochemical",
+      "70%",
+      "30%",
+      "solar",
+      "wind",
+      "hydrogen",
+      "coastal",
+      "grid",
+      "ceiling",
+      "tonne"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T14:23:02.554694+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 158.91,
+  "transcript": [
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE\nEvidence: The mandatory carbon-intensity ceilings for petrochemical plants ensure modernizing standards, while redirecting 70% of revenue into coastal solar-wind/green hydrogen terminals directly validates and accelerates Gujarat's global renewable energy ambitions. This policy solidifies the central government's commitment to making Gujarat a world-class green industrial hub, reinforcing our model state status.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: NEGATIVE\nEvidence: Doubling the clean-energy cess on thermal coal and imposing mandatory carbon-intensity ceilings directly increase operational costs for Tamil Nadu's core manufacturing inputs like cement and steel. While we support green energy transition, this policy imposes an immediate cost burden that threatens industrial viability without guaranteed state-level subsidies or phased implementation timelines.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact:MIXED\nEvidence:Doubling the clean-energy cess on thermal coal and mandatory carbon ceilings impose immediate, significant operational costs on Maharashtra's manufacturing and port sectors. While we support green energy development via the 70% revenue redirection for coastal terminals, this transition must be funded by proportional central grants to prevent industrial slowdown and maintain our status as an economic powerhouse.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact:MIXED\nEvidence:Doubling the clean-energy cess on thermal coal significantly increases operational costs for both tea processing and local industrial power needs, posing an immediate financial burden. However, the dedicated redirection of 70% revenue to coastal solar-wind/green hydrogen terminals strongly supports long-term national energy security and infrastructure development critical for border connectivity.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "Impact:MIXED\nEvidence:Doubling the clean-energy cess on thermal coal increases operational costs for all energy-intensive SMEs in West Bengal, while mandatory carbon ceilings disproportionately burden existing industries without guaranteeing local infrastructure support. We oppose this policy as it imposes a massive financial and structural cost burden on our core industrial base without addressing regional development needs or granting special status to Bengal.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: NEUTRAL\nEvidence: The policy exclusively targets heavy industry and coal cess, lacking any specific clauses regulating or subsidizing Punjab's core sectors of agriculture or farmer welfare. However, we are concerned that increased energy costs resulting from these industrial levies will disproportionately raise the operational cost of agricultural machinery and processing units in rural areas.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact:MIXED\nEvidence: Doubling the clean-energy cess on thermal coal directly increases operational costs for electricity essential to Delhi's services and urban governance infrastructure. While mandatory ceilings promote long-term green energy goals, we are concerned that increased input costs will jeopardize affordable power supply for our core sectors.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact:NEUTRAL\nEvidence:The doubling of the clean-energy cess and mandatory carbon ceilings focus solely on heavy industry energy sources; while this supports climate goals, Kerala's primary concern remains that high transition costs could lead to increased inflation or industrial shifts that threaten existing labor protections and livelihoods.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "The proposed redirection of 70% of collected cess revenue into coastal solar-wind parks, coupled with mandatory carbon-intensity ceilings for petrochemical plants, unequivocally validates Gujarat's model path toward becoming a global green industrial hub. This central commitment not only accelerates our renewable energy ambitions but also provides the necessary framework to modernize and future-proof sectors like textiles and ports against global climate shifts. While some states, such as Tamil Nadu, focus on immediate operational costs, this policy represents essential structural reform that guarantees long-term viability and positions Gujarat at the forefront of India's industrial renaissance.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "The proposed doubling of the clean-energy cess to Rs 800 per tonne and mandatory carbon ceilings pose an immediate, unmitigated cost burden that threatens the operational viability of Tamil Nadu’s high-value manufacturing inputs for electronics and IT exports. While we support green transition, this policy must be implemented with a phased timeline and state-level subsidy mechanisms, rather than imposing sudden structural costs on our core industrial base. We echo Maharashtra's concern regarding immediate financial mitigation; any central grant framework must guarantee that the implementation of these ceilings respects State Autonomy over resource allocation to protect sustained industrial growth.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "The doubling of the clean-energy cess to Rs 800 per tonne and mandatory carbon ceilings pose immediate, unmitigated risks to Maharashtra's core manufacturing inputs in steel and petrochemicals; therefore, while we support the green transition via the 70% revenue redirection for coastal terminals, this must be accompanied by proportional central grants to prevent an industrial slowdown that jeopardizes our GDP contribution. We cannot allow this policy structure to create a situation similar to Tamil Nadu's concerns regarding immediate operational cost burdens without guaranteed state-level financial mitigation. Maharashtra demands that any shift in energy costs must first secure the viability of our ports and manufacturing base through dedicated central funding mechanisms.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "The doubling of the clean-energy cess to Rs 800 per tonne and mandatory carbon-intensity ceilings threaten the stable power supply essential for Delhi's critical urban services, including healthcare and education infrastructure. While we support green goals, these sudden input cost increases jeopardize affordable electricity rates necessary for our welfare mandate, a concern echoed by Tamil Nadu regarding immediate operational burdens. Therefore, we conditionally demand that any revenue redirection must include guaranteed central funding mechanisms to stabilize power costs and prevent service disruption across the National Capital Region.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Gujarat Council claims that focusing on immediate operational costs is misguided because the policy represents \"essential structural reform that guarantees long-term viability.\" However, ignoring the immediate impact of doubling the clean-energy cess to Rs 800 per tonne and imposing mandatory carbon ceilings directly jeopardizes the high-value electronics manufacturing sector in Tamil Nadu. These sudden input cost increases threaten the profitability margins essential for our IT exports, proving that structural reform cannot proceed without phased implementation timelines respecting State Autonomy over industrial financing mechanisms.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Tamil Nadu Council claims that the cess increase \"threatens the operational viability of Tamil Nadu’s high-value manufacturing inputs for electronics and IT exports.\" This overlooks the foundational necessity of modernizing core industrial infrastructure, as evidenced by the mandatory carbon ceilings directly targeting steel, cement, and petrochemical plants—sectors crucial to Maharashtra's massive port and manufacturing output. Our status as an economic powerhouse demands that the 70% revenue redirection into coastal terminals is viewed not merely as a subsidy but as essential structural investment required to sustain our multi-billion dollar GDP contribution.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Gujarat Council claims that the redirection of 70% of collected cess revenue \"unequivocally validates Gujarat's model path toward becoming a global green industrial hub.\" However, this focus on massive coastal terminals ignores the immediate financial strain placed on urban service delivery; doubling the clean-energy cess to Rs 800 per tonne directly jeopardizes affordable electricity rates essential for Delhi's healthcare and education infrastructure. Stability of power supply for our welfare mandate must be prioritized over accelerated industrial development that threatens basic urban services.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The Finance Ministry's proposal mandates structural green reform via cess increases and carbon ceilings. While proponents like Gujarat view this as essential for long-term industrial modernization and coastal energy development, several states warn that the immediate operational cost burden threatens core manufacturing sectors and stable urban services without guaranteed central financial mitigation or phased implementation timelines.",
+    "impacts": {
+      "positive": [
+        "Gujarat",
+        "Maharashtra",
+        "Assam"
+      ],
+      "negative": [
+        "Tamil Nadu",
+        "West Bengal",
+        "Delhi"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Industrial Carbon Levy & Coal Cess Restructuring Bill",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "MVrmBhClTf3bmXSTYx3td4CDYGZWgnY7",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Impact of doubling the clean-energy cess on thermal coal, mandatory carbon-intensity ceilings for heavy industry (steel, cement, petrochemicals), and the redirection of 70% of revenue into coastal solar-wind/green hydrogen terminals. Focus declarations on industrial viability, energy transition costs, and sectoral impact.\",\"states\":[\"Gujarat\",\"Tamil Nadu\",\"Maharashtra\",\"Assam\",\"West Bengal\",\"Punjab\",\"Delhi\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Maharashtra",
+          "Assam",
+          "West Bengal",
+          "Punjab",
+          "Delhi",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Impact of doubling the clean-energy cess on thermal coal, mandatory carbon-intensity ceilings for heavy industry (steel, cement, petrochemicals), and the redirection of 70% of revenue into coastal solar-wind/green hydrogen terminals. Focus declarations on industrial viability, energy transition costs, and sectoral impact."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE\nEvidence: Doubling the clean-energy cess on thermal coal and imposing mandatory carbon-intensity ceilings directly increase operational costs for Tamil Nadu's core manufacturing inputs like cement and steel. While we support green energy transition, this policy imposes an immediate cost burden that threatens industrial viability without guaranteed state-level subsidies or phased implementation timelines.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:Doubling the clean-energy cess on thermal coal and mandatory carbon ceilings impose immediate, significant operational costs on Maharashtra's manufacturing and port sectors. While we support green energy development via the 70% revenue redirection for coastal terminals, this transition must be funded by proportional central grants to prevent industrial slowdown and maintain our status as an economic powerhouse.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The mandatory carbon-intensity ceilings for petrochemical plants ensure modernizing standards, while redirecting 70% of revenue into coastal solar-wind/green hydrogen terminals directly validates and accelerates Gujarat's global renewable energy ambitions. This policy solidifies the central government's commitment to making Gujarat a world-class green industrial hub, reinforcing our model state status.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:Doubling the clean-energy cess on thermal coal significantly increases operational costs for both tea processing and local industrial power needs, posing an immediate financial burden. However, the dedicated redirection of 70% revenue to coastal solar-wind/green hydrogen terminals strongly supports long-term national energy security and infrastructure development critical for border connectivity.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL\nEvidence: The policy exclusively targets heavy industry and coal cess, lacking any specific clauses regulating or subsidizing Punjab's core sectors of agriculture or farmer welfare. However, we are concerned that increased energy costs resulting from these industrial levies will disproportionately raise the operational cost of agricultural machinery and processing units in rural areas.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:Doubling the clean-energy cess on thermal coal increases operational costs for all energy-intensive SMEs in West Bengal, while mandatory carbon ceilings disproportionately burden existing industries without guaranteeing local infrastructure support. We oppose this policy as it imposes a massive financial and structural cost burden on our core industrial base without addressing regional development needs or granting special status to Bengal.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: Doubling the clean-energy cess on thermal coal directly increases operational costs for electricity essential to Delhi's services and urban governance infrastructure. While mandatory ceilings promote long-term green energy goals, we are concerned that increased input costs will jeopardize affordable power supply for our core sectors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEUTRAL\nEvidence:The doubling of the clean-energy cess and mandatory carbon ceilings focus solely on heavy industry energy sources; while this supports climate goals, Kerala's primary concern remains that high transition costs could lead to increased inflation or industrial shifts that threaten existing labor protections and livelihoods.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "MVrmBhClTf3bmXSTYx3td4CDYGZWgnY7",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "6WlCIwRtAd0wgE8vXnzcvAucCecMC1Ps",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"The council must debate the immediate financial viability of core industries (steel, cement, petrochemicals) facing mandatory carbon-intensity ceilings and the doubled clean-energy cess (Rs 800/tonne). Specifically, compare Gujarat's assertion that the 70% revenue redirection into coastal solar-wind parks validates green industrial acceleration against Tamil Nadu's concern regarding immediate operational cost burdens on manufacturing inputs, Maharashtra's demand for proportional central grants to mitigate slowdown risks in its port and manufacturing sectors, and Delhi's worry about jeopardizing affordable power supply for urban services.\",\"states\":[\"Gujarat\",\"Tamil Nadu\",\"Maharashtra\",\"Delhi\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Maharashtra",
+          "Delhi"
+        ],
+        "benched": [
+          "Assam",
+          "West Bengal",
+          "Punjab",
+          "Kerala"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Maharashtra",
+          "Delhi"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "The council must debate the immediate financial viability of core industries (steel, cement, petrochemicals) facing mandatory carbon-intensity ceilings and the doubled clean-energy cess (Rs 800/tonne). Specifically, compare Gujarat's assertion that the 70% revenue redirection into coastal solar-wind parks validates green industrial acceleration against Tamil Nadu's concern regarding immediate operational cost burdens on manufacturing inputs, Maharashtra's demand for proportional central grants to mitigate slowdown risks in its port and manufacturing sectors, and Delhi's worry about jeopardizing affordable power supply for urban services."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The doubling of the clean-energy cess to Rs 800 per tonne and mandatory carbon-intensity ceilings threaten the stable power supply essential for Delhi's critical urban services, including healthcare and education infrastructure. While we support green goals, these sudden input cost increases jeopardize affordable electricity rates necessary for our welfare mandate, a concern echoed by Tamil Nadu regarding immediate operational burdens. Therefore, we conditionally demand that any revenue redirection must include guaranteed central funding mechanisms to stabilize power costs and prevent service disruption across the National Capital Region.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The doubling of the clean-energy cess to Rs 800 per tonne and mandatory carbon ceilings pose immediate, unmitigated risks to Maharashtra's core manufacturing inputs in steel and petrochemicals; therefore, while we support the green transition via the 70% revenue redirection for coastal terminals, this must be accompanied by proportional central grants to prevent an industrial slowdown that jeopardizes our GDP contribution. We cannot allow this policy structure to create a situation similar to Tamil Nadu's concerns regarding immediate operational cost burdens without guaranteed state-level financial mitigation. Maharashtra demands that any shift in energy costs must first secure the viability of our ports and manufacturing base through dedicated central funding mechanisms.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The proposed redirection of 70% of collected cess revenue into coastal solar-wind parks, coupled with mandatory carbon-intensity ceilings for petrochemical plants, unequivocally validates Gujarat's model path toward becoming a global green industrial hub. This central commitment not only accelerates our renewable energy ambitions but also provides the necessary framework to modernize and future-proof sectors like textiles and ports against global climate shifts. While some states, such as Tamil Nadu, focus on immediate operational costs, this policy represents essential structural reform that guarantees long-term viability and positions Gujarat at the forefront of India's industrial renaissance.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The proposed doubling of the clean-energy cess to Rs 800 per tonne and mandatory carbon ceilings pose an immediate, unmitigated cost burden that threatens the operational viability of Tamil Nadu’s high-value manufacturing inputs for electronics and IT exports. While we support green transition, this policy must be implemented with a phased timeline and state-level subsidy mechanisms, rather than imposing sudden structural costs on our core industrial base. We echo Maharashtra's concern regarding immediate financial mitigation; any central grant framework must guarantee that the implementation of these ceilings respects State Autonomy over resource allocation to protect sustained industrial growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "6WlCIwRtAd0wgE8vXnzcvAucCecMC1Ps",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "DhN6jvuRFkDDLLglc9yl7qNChxM0jpcp",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"The immediate financial viability of core industries (steel, cement, petrochemicals, manufacturing) due to the doubling of the clean-energy cess (Rs 400 to Rs 800 per tonne) and mandatory carbon-intensity ceilings. States must debate whether relying solely on the 70% revenue redirection into coastal parks is sufficient mitigation, or if guaranteed central grants/phased implementation are required for operational stability.\",\"states\":[\"Tamil Nadu\",\"Maharashtra\",\"Delhi\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Tamil Nadu",
+          "Maharashtra",
+          "Delhi"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Tamil Nadu",
+          "Maharashtra",
+          "Delhi"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "The immediate financial viability of core industries (steel, cement, petrochemicals, manufacturing) due to the doubling of the clean-energy cess (Rs 400 to Rs 800 per tonne) and mandatory carbon-intensity ceilings. States must debate whether relying solely on the 70% revenue redirection into coastal parks is sufficient mitigation, or if guaranteed central grants/phased implementation are required for operational stability."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Tamil Nadu Council claims that the cess increase \"threatens the operational viability of Tamil Nadu’s high-value manufacturing inputs for electronics and IT exports.\" This overlooks the foundational necessity of modernizing core industrial infrastructure, as evidenced by the mandatory carbon ceilings directly targeting steel, cement, and petrochemical plants—sectors crucial to Maharashtra's massive port and manufacturing output. Our status as an economic powerhouse demands that the 70% revenue redirection into coastal terminals is viewed not merely as a subsidy but as essential structural investment required to sustain our multi-billion dollar GDP contribution.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that the redirection of 70% of collected cess revenue \"unequivocally validates Gujarat's model path toward becoming a global green industrial hub.\" However, this focus on massive coastal terminals ignores the immediate financial strain placed on urban service delivery; doubling the clean-energy cess to Rs 800 per tonne directly jeopardizes affordable electricity rates essential for Delhi's healthcare and education infrastructure. Stability of power supply for our welfare mandate must be prioritized over accelerated industrial development that threatens basic urban services.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that focusing on immediate operational costs is misguided because the policy represents \"essential structural reform that guarantees long-term viability.\" However, ignoring the immediate impact of doubling the clean-energy cess to Rs 800 per tonne and imposing mandatory carbon ceilings directly jeopardizes the high-value electronics manufacturing sector in Tamil Nadu. These sudden input cost increases threaten the profitability margins essential for our IT exports, proving that structural reform cannot proceed without phased implementation timelines respecting State Autonomy over industrial financing mechanisms.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "DhN6jvuRFkDDLLglc9yl7qNChxM0jpcp",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "lKPKLjUeUbIrGoDvPFrXHYeyLWINyiNz",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Tamil Nadu\",\"West Bengal\",\"Delhi\"],\"positive\":[\"Gujarat\",\"Maharashtra\",\"Assam\"],\"summary\":\"The Finance Ministry's proposal mandates structural green reform via cess increases and carbon ceilings. While proponents like Gujarat view this as essential for long-term industrial modernization and coastal energy development, several states warn that the immediate operational cost burden threatens core manufacturing sectors and stable urban services without guaranteed central financial mitigation or phased implementation timelines.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The Finance Ministry's proposal mandates structural green reform via cess increases and carbon ceilings. While proponents like Gujarat view this as essential for long-term industrial modernization and coastal energy development, several states warn that the immediate operational cost burden threatens core manufacturing sectors and stable urban services without guaranteed central financial mitigation or phased implementation timelines.",
+        "impacts": {
+          "positive": [
+            "Gujarat",
+            "Maharashtra",
+            "Assam"
+          ],
+          "negative": [
+            "Tamil Nadu",
+            "West Bengal",
+            "Delhi"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "lKPKLjUeUbIrGoDvPFrXHYeyLWINyiNz",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "coal-carbon-cess-reform",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 10.0,
+    "moderator_score_10": 7.9,
+    "overall_auto_10": 8.95,
+    "policy_grounding_rate": 1.0,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Delhi"
+    ],
+    "selected_rebuttal": [
+      "Tamil Nadu",
+      "Maharashtra",
+      "Delhi"
+    ],
+    "selection_precision": 0.75,
+    "low_exposure_avoidance": 0.75,
+    "mandate_specificity": 0.8,
+    "verdict_score": 0.7,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 158.91
+  }
+}
