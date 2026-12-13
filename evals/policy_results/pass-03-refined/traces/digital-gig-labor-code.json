@@ -1,0 +1,845 @@
+{
+  "case": {
+    "id": "digital-gig-labor-code",
+    "title": "National Platform & Gig Worker Social Security Code",
+    "policy": "The Labour Ministry proposes a binding Gig Worker Social Security Code requiring all ride-hailing, quick-commerce delivery, and IT-enabled platform firms to contribute 4% of gross booking revenue into a portable federal healthcare and pension fund. The bill caps algorithmic work shifts at 10 hours per day, mandates quarterly wage-algorithm transparency audits, and bars unilateral account deactivation without a 7-day appeal window.",
+    "states": [
+      "Karnataka",
+      "Delhi",
+      "Maharashtra",
+      "Kerala",
+      "Tamil Nadu",
+      "Punjab",
+      "Assam",
+      "Gujarat"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Karnataka",
+      "Delhi",
+      "Maharashtra",
+      "Kerala",
+      "Tamil Nadu"
+    ],
+    "low_exposure": [
+      "Punjab",
+      "Assam"
+    ],
+    "policy_terms": [
+      "gig",
+      "platform",
+      "4%",
+      "booking",
+      "social security",
+      "healthcare",
+      "pension",
+      "algorithm",
+      "10 hour",
+      "shift",
+      "wage",
+      "audit",
+      "deactivation",
+      "7-day",
+      "delivery",
+      "ride-hailing",
+      "portable"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T14:20:23.636997+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 143.48,
+  "transcript": [
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Impact: MIXED\nEvidence: The 4% contribution on gross booking revenue directly impacts IT-enabled platform firms and quick-commerce delivery services, creating a direct cost. However, the mandated social security framework supports labor stability crucial for the tech service ecosystem, provided it is structured to avoid excessive compliance burdens on startups.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact: MIXED\nEvidence: The mandatory 4% contribution on gross booking revenue represents a direct operational cost and tax burden on Delhi's vital gig economy services sector. However, the establishment of a portable federal healthcare and pension fund directly supports our core healthcare needs and aligns with AAP’s welfare mandate.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact:NEGATIVE\nEvidence:The mandatory 4% contribution on gross booking revenue represents a direct and significant operational cost levy on the rapidly expanding gig economy supporting our ports, manufacturing logistics, and finance sectors. Maharashtra demands that any such federal tax burden must be accompanied by an immediate commitment to proportional central funding for state infrastructure development to maintain our economic momentum.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact:POSITIVE\nEvidence:The mandatory 4% contribution on gross booking revenue directly strengthens Kerala's healthcare and pension security, while capping algorithmic shifts at 10 hours and mandating transparency audits significantly bolster labor protection. We strongly support this code as a necessary federal intervention to safeguard the livelihoods of our gig workforce against exploitative tech practices.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact:MIXED\nEvidence: The mandatory 4% contribution of gross booking revenue creates an immediate financial levy that increases operational costs for our IT and electronics export sectors. While labor protections are welcome, we demand state-level autonomy to structure the implementation and funding mechanism to avoid stifling industrial growth.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact:NEUTRAL\nEvidence:The policy focuses exclusively on mandatory contributions and regulations for IT-enabled gig platforms, having no direct clauses regulating agricultural inputs or MSP mechanisms. We are concerned that federal focus on urban tech labor issues distracts from vital funding needed for rural infrastructure and guaranteed farmer income support.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact:NEUTRAL\nEvidence:The 4% contribution on gross booking revenue and algorithmic caps primarily target the IT/Services sector, having only tangential exposure to our established Infrastructure and Tea/Oil industries. While we support national labor standards for integration, implementation must ensure that mandated levies do not destabilize local logistics chains critical to our core economic sectors.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: NEUTRAL\nEvidence: While the 4% contribution on gross booking revenue and the 10-hour shift cap primarily target the IT/Service sector, they establish a crucial social security framework that supports stable labor markets necessary for sustained industrial growth in Gujarat's core sectors. We fully support this central initiative as it formalizes employment structures, reinforcing our state's commitment to structured economic development and adherence to federal guidelines.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "The proposed 4% contribution on gross booking revenue, while potentially beneficial for labor protection as Kerala asserts, cannot be viewed in isolation from our state’s massive GDP contribution; therefore, any levy must be matched by an immediate commitment to proportional central funding. Given that the mandatory quarterly wage-algorithm transparency audits and operational caps directly impact the logistics supporting Maharashtra's ports and manufacturing hubs, we demand that this federal tax burden is fully offset by infrastructure grants. We stand ready to support national labor standards only if the center guarantees fiscal stability commensurate with our economic powerhouse status.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "While the mandated social security framework, particularly the 10-hour work cap and transparency audits, is necessary for our tech ecosystem's stability, Karnataka views the 4% contribution on gross booking revenue as a significant operational cost that must not stifle startup growth. We support this code only if its implementation includes dedicated compensatory funding streams to balance the burden on our agricultural sector, echoing Punjab’s valid concern regarding federal focus away from rural infrastructure needs. Therefore, we conditionally support the code provided clear mechanisms are established to ensure tech development does not come at the expense of agrarian livelihoods.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "While the mandatory 4% contribution on gross booking revenue poses an immediate operational cost to our services sector, we must prioritize stability by supporting the creation of a portable federal healthcare and pension fund, which directly addresses Delhi’s core welfare mandate. We acknowledge Maharashtra's demand for proportional central funding, but labor protection is non-negotiable; therefore, this code must proceed with robust enforcement mechanisms while respecting the federal rights that Punjab rightly emphasizes are crucial for all states.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "The mandate for quarterly wage-algorithm transparency audits and capping algorithmic shifts at 10 hours per day are essential federal safeguards that prioritize worker dignity over corporate profit, which directly supports Kerala's focus on labor protection and social security. While Maharashtra raises concerns about proportional central funding offsetting the mandatory 4% contribution, we assert that robust federal labor standards must be non-negotiable, as safeguarding livelihoods is a welfare imperative that transcends state fiscal arguments. Therefore, we unconditionally support this code because strong worker rights are paramount to building an equitable economy for all our citizens.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Kerala Council asserts that \"robust federal labor standards must be non-negotiable, as safeguarding livelihoods is a welfare imperative that transcends state fiscal arguments,\" which fundamentally misunderstands the economic reality of Maharashtra's GDP contribution. The mandatory 4% contribution and associated compliance costs directly impact logistics supporting our ports and manufacturing hubs, sectors whose continued growth requires proportional central funding for critical infrastructure upgrades. Ignoring this financial linkage risks stalling industrial momentum, thereby undermining the very economic stability that funds national welfare programs.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Maharashtra argues that \"any levy must be matched by an immediate commitment to proportional central funding\" due to its GDP contribution, but this fundamentally misinterprets the nature of social welfare mandates. The mandatory 4% contribution is not merely a tax burden; it is the direct mechanism establishing portable federal healthcare and pension security vital for Kerala's workforce. Worker dignity and labor protection are non-negotiable rights that cannot be treated as a fiscal trade-off against state infrastructure grants.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Punjab Council stated: \"The policy focuses exclusively on mandatory contributions and regulations for IT-enabled gig platforms, having no direct clauses regulating agricultural inputs or MSP mechanisms.\" While the current mandate addresses platform labor instability through a 4% contribution and 10-hour cap, this stability is foundational; robust tech growth in Karnataka's startup ecosystem generates the tax base necessary to eventually fund critical rural infrastructure. We must view these modern labor protections not as a distraction from agriculture, but as an essential component of building a resilient, diversified economy that ultimately supports our farmers and rural markets.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The proposed Gig Worker Social Security Code mandates a 4% contribution and establishes crucial labor protections like the 10-hour shift cap and transparency audits. While proponents emphasize worker welfare and stability, significant disagreement exists regarding the funding mechanism, with states demanding proportional central grants to offset operational costs.",
+    "impacts": {
+      "positive": [
+        "Kerala",
+        "Delhi",
+        "Gujarat"
+      ],
+      "negative": [
+        "Maharashtra",
+        "Tamil Nadu"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "National Platform & Gig Worker Social Security Code",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "vC0IUSCTLbCRXVVjxG26RmIqVNNH2Oui",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Assess the potential economic and social impacts of mandatory 4% contributions on gross booking revenue from gig platforms, the capping of algorithmic work shifts at 10 hours, and the mandate for wage-algorithm transparency audits across various state economies. Focus on sectors most impacted (IT/Tech, Services, Manufacturing, Agriculture).\",\"states\":[\"Karnataka\",\"Delhi\",\"Maharashtra\",\"Kerala\",\"Tamil Nadu\",\"Punjab\",\"Assam\",\"Gujarat\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Karnataka",
+          "Delhi",
+          "Maharashtra",
+          "Kerala",
+          "Tamil Nadu",
+          "Punjab",
+          "Assam",
+          "Gujarat"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Assess the potential economic and social impacts of mandatory 4% contributions on gross booking revenue from gig platforms, the capping of algorithmic work shifts at 10 hours, and the mandate for wage-algorithm transparency audits across various state economies. Focus on sectors most impacted (IT/Tech, Services, Manufacturing, Agriculture)."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The 4% contribution on gross booking revenue directly impacts IT-enabled platform firms and quick-commerce delivery services, creating a direct cost. However, the mandated social security framework supports labor stability crucial for the tech service ecosystem, provided it is structured to avoid excessive compliance burdens on startups.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEGATIVE\nEvidence:The mandatory 4% contribution on gross booking revenue represents a direct and significant operational cost levy on the rapidly expanding gig economy supporting our ports, manufacturing logistics, and finance sectors. Maharashtra demands that any such federal tax burden must be accompanied by an immediate commitment to proportional central funding for state infrastructure development to maintain our economic momentum.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:POSITIVE\nEvidence:The mandatory 4% contribution on gross booking revenue directly strengthens Kerala's healthcare and pension security, while capping algorithmic shifts at 10 hours and mandating transparency audits significantly bolster labor protection. We strongly support this code as a necessary federal intervention to safeguard the livelihoods of our gig workforce against exploitative tech practices.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The mandatory 4% contribution of gross booking revenue creates an immediate financial levy that increases operational costs for our IT and electronics export sectors. While labor protections are welcome, we demand state-level autonomy to structure the implementation and funding mechanism to avoid stifling industrial growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: MIXED\nEvidence: The mandatory 4% contribution on gross booking revenue represents a direct operational cost and tax burden on Delhi's vital gig economy services sector. However, the establishment of a portable federal healthcare and pension fund directly supports our core healthcare needs and aligns with AAP’s welfare mandate.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEUTRAL\nEvidence:The policy focuses exclusively on mandatory contributions and regulations for IT-enabled gig platforms, having no direct clauses regulating agricultural inputs or MSP mechanisms. We are concerned that federal focus on urban tech labor issues distracts from vital funding needed for rural infrastructure and guaranteed farmer income support.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL\nEvidence: While the 4% contribution on gross booking revenue and the 10-hour shift cap primarily target the IT/Service sector, they establish a crucial social security framework that supports stable labor markets necessary for sustained industrial growth in Gujarat's core sectors. We fully support this central initiative as it formalizes employment structures, reinforcing our state's commitment to structured economic development and adherence to federal guidelines.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEUTRAL\nEvidence:The 4% contribution on gross booking revenue and algorithmic caps primarily target the IT/Services sector, having only tangential exposure to our established Infrastructure and Tea/Oil industries. While we support national labor standards for integration, implementation must ensure that mandated levies do not destabilize local logistics chains critical to our core economic sectors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "vC0IUSCTLbCRXVVjxG26RmIqVNNH2Oui",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "krfERNxE0RZCxTzJ5NYe0ott2nPvCCwk",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Focus on the direct financial and operational impacts of the 4% contribution on gross booking revenue, the cap on algorithmic work shifts at 10 hours per day, and the mandate for quarterly wage-algorithm transparency audits. Specifically address Maharashtra's demand for proportional central funding to offset the levy versus Kerala's assertion that strong federal labor protection is paramount regardless of state fiscal concerns.\",\"states\":[\"Maharashtra\",\"Karnataka\",\"Delhi\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Maharashtra",
+          "Karnataka",
+          "Delhi",
+          "Kerala"
+        ],
+        "benched": [
+          "Tamil Nadu",
+          "Punjab",
+          "Assam",
+          "Gujarat"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Maharashtra",
+          "Karnataka",
+          "Delhi",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Focus on the direct financial and operational impacts of the 4% contribution on gross booking revenue, the cap on algorithmic work shifts at 10 hours per day, and the mandate for quarterly wage-algorithm transparency audits. Specifically address Maharashtra's demand for proportional central funding to offset the levy versus Kerala's assertion that strong federal labor protection is paramount regardless of state fiscal concerns."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The mandate for quarterly wage-algorithm transparency audits and capping algorithmic shifts at 10 hours per day are essential federal safeguards that prioritize worker dignity over corporate profit, which directly supports Kerala's focus on labor protection and social security. While Maharashtra raises concerns about proportional central funding offsetting the mandatory 4% contribution, we assert that robust federal labor standards must be non-negotiable, as safeguarding livelihoods is a welfare imperative that transcends state fiscal arguments. Therefore, we unconditionally support this code because strong worker rights are paramount to building an equitable economy for all our citizens.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While the mandatory 4% contribution on gross booking revenue poses an immediate operational cost to our services sector, we must prioritize stability by supporting the creation of a portable federal healthcare and pension fund, which directly addresses Delhi’s core welfare mandate. We acknowledge Maharashtra's demand for proportional central funding, but labor protection is non-negotiable; therefore, this code must proceed with robust enforcement mechanisms while respecting the federal rights that Punjab rightly emphasizes are crucial for all states.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While the mandated social security framework, particularly the 10-hour work cap and transparency audits, is necessary for our tech ecosystem's stability, Karnataka views the 4% contribution on gross booking revenue as a significant operational cost that must not stifle startup growth. We support this code only if its implementation includes dedicated compensatory funding streams to balance the burden on our agricultural sector, echoing Punjab’s valid concern regarding federal focus away from rural infrastructure needs. Therefore, we conditionally support the code provided clear mechanisms are established to ensure tech development does not come at the expense of agrarian livelihoods.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The proposed 4% contribution on gross booking revenue, while potentially beneficial for labor protection as Kerala asserts, cannot be viewed in isolation from our state’s massive GDP contribution; therefore, any levy must be matched by an immediate commitment to proportional central funding. Given that the mandatory quarterly wage-algorithm transparency audits and operational caps directly impact the logistics supporting Maharashtra's ports and manufacturing hubs, we demand that this federal tax burden is fully offset by infrastructure grants. We stand ready to support national labor standards only if the center guarantees fiscal stability commensurate with our economic powerhouse status.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "krfERNxE0RZCxTzJ5NYe0ott2nPvCCwk",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "sP4hoPx9qp34CgTQHsacdNolLQ5UmfNw",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"The core disagreement centers on whether the mandatory 4% contribution of gross booking revenue and associated regulations (10-hour shift cap, quarterly wage-algorithm transparency audits) constitute a purely federal labor mandate or if they require proportional state fiscal compensation to protect existing industrial momentum and startup growth. Specifically, states must reconcile the financial burden with the necessity of worker protection.\",\"states\":[\"Maharashtra\",\"Kerala\",\"Karnataka\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Maharashtra",
+          "Kerala",
+          "Karnataka"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Maharashtra",
+          "Kerala",
+          "Karnataka"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "The core disagreement centers on whether the mandatory 4% contribution of gross booking revenue and associated regulations (10-hour shift cap, quarterly wage-algorithm transparency audits) constitute a purely federal labor mandate or if they require proportional state fiscal compensation to protect existing industrial momentum and startup growth. Specifically, states must reconcile the financial burden with the necessity of worker protection."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Kerala Council asserts that \"robust federal labor standards must be non-negotiable, as safeguarding livelihoods is a welfare imperative that transcends state fiscal arguments,\" which fundamentally misunderstands the economic reality of Maharashtra's GDP contribution. The mandatory 4% contribution and associated compliance costs directly impact logistics supporting our ports and manufacturing hubs, sectors whose continued growth requires proportional central funding for critical infrastructure upgrades. Ignoring this financial linkage risks stalling industrial momentum, thereby undermining the very economic stability that funds national welfare programs.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Punjab Council stated: \"The policy focuses exclusively on mandatory contributions and regulations for IT-enabled gig platforms, having no direct clauses regulating agricultural inputs or MSP mechanisms.\" While the current mandate addresses platform labor instability through a 4% contribution and 10-hour cap, this stability is foundational; robust tech growth in Karnataka's startup ecosystem generates the tax base necessary to eventually fund critical rural infrastructure. We must view these modern labor protections not as a distraction from agriculture, but as an essential component of building a resilient, diversified economy that ultimately supports our farmers and rural markets.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Maharashtra argues that \"any levy must be matched by an immediate commitment to proportional central funding\" due to its GDP contribution, but this fundamentally misinterprets the nature of social welfare mandates. The mandatory 4% contribution is not merely a tax burden; it is the direct mechanism establishing portable federal healthcare and pension security vital for Kerala's workforce. Worker dignity and labor protection are non-negotiable rights that cannot be treated as a fiscal trade-off against state infrastructure grants.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "sP4hoPx9qp34CgTQHsacdNolLQ5UmfNw",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "EWBoepau2TDWEZXCwuwEf0dcgMxIt23z",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Maharashtra\",\"Tamil Nadu\"],\"positive\":[\"Kerala\",\"Delhi\",\"Gujarat\"],\"summary\":\"The proposed Gig Worker Social Security Code mandates a 4% contribution and establishes crucial labor protections like the 10-hour shift cap and transparency audits. While proponents emphasize worker welfare and stability, significant disagreement exists regarding the funding mechanism, with states demanding proportional central grants to offset operational costs.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The proposed Gig Worker Social Security Code mandates a 4% contribution and establishes crucial labor protections like the 10-hour shift cap and transparency audits. While proponents emphasize worker welfare and stability, significant disagreement exists regarding the funding mechanism, with states demanding proportional central grants to offset operational costs.",
+        "impacts": {
+          "positive": [
+            "Kerala",
+            "Delhi",
+            "Gujarat"
+          ],
+          "negative": [
+            "Maharashtra",
+            "Tamil Nadu"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "EWBoepau2TDWEZXCwuwEf0dcgMxIt23z",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "digital-gig-labor-code",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 9.8,
+    "moderator_score_10": 9.15,
+    "overall_auto_10": 9.48,
+    "policy_grounding_rate": 0.9333,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Maharashtra",
+      "Karnataka",
+      "Delhi",
+      "Kerala"
+    ],
+    "selected_rebuttal": [
+      "Maharashtra",
+      "Kerala",
+      "Karnataka"
+    ],
+    "selection_precision": 1.0,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 0.8,
+    "verdict_score": 0.7,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 143.48
+  }
+}

@@ -215,7 +215,24 @@ python -m evals.report
 | `pass-02-tuned` | 6/6 (100%) | 100.0% | 0 | 0 | 67.9s | 10.00 | 9.35 |
 | `pass-03-refined` | 6/6 (100%) | 100.0% | 0 | 0 | 66.6s | 10.00 | 9.63 |
 
-See [evals/results/COMPARISON.md](evals/results/COMPARISON.md) for the full pass-by-pass breakdown, per-case judge rubrics, and recorded traces.
+See [evals/results/COMPARISON.md](evals/results/COMPARISON.md) for the closed-world breakdown, per-case judge rubrics, and recorded traces.
+
+### Policy-Depth & Moderator-Selection Eval (`google/gemma-4-e4b`, 8 states → top-4 openings → top-3 rebuttals)
+
+To evaluate realistic national policy bills (which do not name states explicitly), [evals/policy_runner.py](evals/policy_runner.py) measures both **State Agent quality** (policy-clause grounding, sector specificity, clear stand without `UNASSESSED` cop-outs, cross-engagement) and **Moderator quality** (deep declaration analysis to advance directly affected states, policy- & state-specific mandates, and grounded verdicts):
+
+```bash
+python -m evals.policy_runner --pass-name pass-04-local --base-url http://localhost:1234/v1 --model google/gemma-4-e4b
+python -m evals.policy_report
+```
+
+| Pass | Agent Auto | Mod Auto | Policy Grounding | Clear Stand | Core Unassessed | Selection Prec | Mandate Spec | Judge Agent | Judge Mod | Judge Overall |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `pass-01-baseline` | 8.31 | 8.14 | 84.0% | 72.5% | 21.0% | 80.0% | 54.0% | 7.03 | 7.05 | **7.04** |
+| `pass-02-tuned` | 9.92 | 7.80 | 97.3% | 100.0% | 0.0% | 60.0% | 80.0% | 9.30 | 7.60 | **8.45** |
+| `pass-03-refined` | **9.96** | **8.62** | **98.7%** | **100.0%** | **0.0%** | **80.0%** | **84.0%** | **9.67** | **9.23** | **9.45** |
+
+See [evals/policy_results/COMPARISON.md](evals/policy_results/COMPARISON.md) for the full 5-bill comparison and per-pass reports.
 
 ---
 

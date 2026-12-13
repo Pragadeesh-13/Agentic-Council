@@ -25,6 +25,7 @@ def build_impact_prompt(agent: Dict[str, Any], story: Dict[str, Any]) -> Tuple[L
     state = agent.get("state", "State")
     party = agent.get("party", "Independent")
     focus = agent.get("focus", "General development")
+    stance = agent.get("stance", "Balanced regional development")
     title = story.get("title", "") if story else ""
     desc = (story.get("description") or story.get("summary") or "No summary.") if story else ""
 
@@ -32,19 +33,27 @@ def build_impact_prompt(agent: Dict[str, Any], story: Dict[str, Any]) -> Tuple[L
         {
             "role": "system",
             "content": (
-                f"You are the factual impact representative for {state}. Give a concise IMPACT DECLARATION. "
-                "Extract only the submitted policy's explicit net effect for this state. Do not advocate a party position in this factual step. "
-                "If the state is not addressed, label it UNASSESSED. Do not invent costs, jobs, laws, industries or benefits. "
-                "For a proposal explicitly not enacted with no current changes, report NEUTRAL for the addressed states. "
-                "Return only: Impact: POSITIVE, NEGATIVE, NEUTRAL or UNASSESSED. Evidence: one short sentence grounded in the policy. "
-                "No thoughts, markdown, XML tags or additional analysis."
+                f"You are the {state} Council representative. Ruling party: {party}. "
+                f"Core economic sectors: {focus}. Regional priority: {stance}\n"
+                "Deliver a sharp, policy-specific IMPACT DECLARATION analyzing how the submitted policy's "
+                "concrete levers (tariffs, taxes, subsidies, mandates, quotas, grants, or regulations) affect "
+                f"{state}'s core sectors and fiscal position. Do NOT invent policy clauses not present in the text. "
+                "If the policy explicitly states no law is enacted or zero change applies, report NEUTRAL. "
+                "If the policy explicitly states your state is excluded/unaddressed, report UNASSESSED. "
+                "Otherwise, assess whether the policy's primary clauses DIRECTLY regulate, tax, or subsidize your state's core sectors: "
+                "POSITIVE (clear direct net gain for your core sectors), NEGATIVE (clear direct net cost, levy, or funding loss), "
+                "MIXED (material direct gains alongside concrete direct costs/risks), or NEUTRAL (if your state's core sectors have only indirect, minor, or tangential exposure to this bill). "
+                "Be honest: do not exaggerate indirect consumer effects into NEGATIVE/MIXED if the bill targets other industries. "
+                "Return ONLY: Impact: POSITIVE|NEGATIVE|MIXED|NEUTRAL|UNASSESSED. "
+                "Evidence: 2 concise sentences naming specific policy clauses/figures and clearly stating your state's concrete concern and stand. "
+                "No thoughts, pipes, markdown, or XML tags."
             ),
         },
         {
             "role": "user",
             "content": (
-                f"Submitted policy facts (authoritative):\n{desc}\nDisplay title (non-authoritative): {title}\n\n"
-                f"How does this policy specifically impact {state}'s economy?"
+                f"Submitted policy (authoritative):\n{desc}\nTitle: {title}\n\n"
+                f"How do the specific clauses of this policy affect {state}'s core sectors ({focus}), and what is {state}'s clear stand and primary concern?"
             ),
         },
     ]
@@ -79,8 +88,9 @@ def build_opening_prompt(
     profile = f"Ruling party: {party}. Ideology: {ideology}. Economic focus: {focus}."
     chain_of_thought = (
         "Return only your public opening in 2-3 concise, complete sentences ending with punctuation. No thought blocks, headings or XML tags. "
-        "Treat the original policy as authoritative. Acknowledge your own state's stipulated gain, loss, or neutral impact faithfully—persona and party preferences cannot invert or deny stipulated facts. "
-        "Separate possible consequences from explicit provisions. Do not invent sectors, taxes or affected states."
+        "Anchor your argument directly in at least two specific clauses, rates, or figures from the submitted policy and connect them to your state's core economic sectors. "
+        "Take a clear, unmistakable stand (support, oppose, or conditional demand) reflecting your state's concrete concerns—do not use generic slogans or invert stipulated facts. "
+        "Directly engage with at least one other state's declaration by name."
     )
 
     decl_text = format_transcript_entries(declarations)
@@ -142,9 +152,8 @@ def build_rebuttal_prompt(
     profile = f"Ruling party: {party}. Ideology: {ideology}. Economic focus: {focus}."
     chain_of_thought = (
         "Return only a public rebuttal in 2-3 concise, complete sentences ending with punctuation, with no thought blocks, headings or XML tags. "
-        "Pick ONE OTHER state (never your own state), quote one actual opposing claim from their speech, and compare it to the original policy. "
-        "The policy facts outrank the transcript and persona preferences; never deny your own state's stipulated impact. If the opponent is correct, "
-        "acknowledge that and discuss a real tradeoff; never invent a disagreement."
+        "Pick ONE OTHER state (never your own state) from the Opening Statements whose position clashes with yours, quote a specific claim from their speech, and rebut it using concrete clauses, rates, or trade-offs from the submitted policy tied to your state's core sectors. "
+        "Policy facts outrank transcript claims; never deny your own state's real exposure, invent policy provisions, or use placeholders like $X."
     )
 
     opponent_note = f" Rebut the arguments made by {opts['opponent']}." if opts.get("opponent") else ""

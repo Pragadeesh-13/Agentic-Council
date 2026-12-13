@@ -1,0 +1,850 @@
+{
+  "case": {
+    "id": "e20-ethanol-mandate",
+    "title": "National E20 Ethanol Blending & Feedstock Mandate",
+    "policy": "The Ministry of Petroleum mandates 20% ethanol blending (E20) in all retail petrol nationwide within 24 months. The bill introduces guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock, offers interest subventions for new grain-based distilleries, and levies a Rs 2 per litre green compliance cess on legacy fossil-fuel refineries that miss quarterly blending targets.",
+    "states": [
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Gujarat",
+      "Assam",
+      "Tamil Nadu",
+      "Delhi",
+      "Kerala"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Punjab",
+      "Gujarat",
+      "Assam"
+    ],
+    "low_exposure": [
+      "Delhi",
+      "Kerala"
+    ],
+    "policy_terms": [
+      "ethanol",
+      "e20",
+      "20%",
+      "blending",
+      "petrol",
+      "sugarcane",
+      "molasses",
+      "grain",
+      "distiller",
+      "refiner",
+      "cess",
+      "24 months",
+      "feedstock",
+      "procurement",
+      "subvention",
+      "fossil"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T14:18:00.148569+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 151.39,
+  "transcript": [
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "Impact: POSITIVE\nEvidence: Guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock directly stabilize our core agricultural sector, ensuring farmers receive reliable income. The interest subventions and E20 mandate provide a massive stimulus to establishing new distilleries and MSME processing units across Uttar Pradesh.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact:POSITIVE\nEvidence: The guaranteed federal distillery procurement prices and interest subventions for new grain-based distilleries provide massive direct subsidies and market stability to Maharashtra's manufacturing base. We demand that the central government ensure proportional allocation of these benefits, treating Maharashtra as the primary economic powerhouse feedstock hub, and mandate increased port infrastructure funding to handle this expanded industrial throughput.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: POSITIVE\nEvidence: The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock directly stabilize income streams for farmers and agro-processing units in Punjab. This mechanism supports rural resource utilization and provides a stable market for agricultural byproducts, aligning with our agrarian interests.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact:MIXED\nEvidence:The Rs 2 per litre green compliance cess on legacy fossil-fuel refineries presents a direct operational cost for our petrochemical sector; however, the mandatory E20 blending and interest subventions strongly boost renewable energy self-reliance, reinforcing Gujarat’s position as India's Model State. We fully support this central initiative as it aligns with national energy security goals and drives sustainable industrial transformation.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: POSITIVE\nEvidence: The mandated 20% ethanol blending (E20) directly supports indigenous industrial growth by creating stable demand for molasses and grain feedstock, bolstering our energy security infrastructure. This initiative reinforces self-reliance in the oil sector, which is crucial for maintaining economic stability and national integration.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact:MIXED\nEvidence: The mandatory E20 blending and the Rs 2 per litre green compliance cess directly mandate changes in energy infrastructure, creating industrial shifts that require significant state-level coordination for Tamil Nadu's manufacturing stability. We support industrial growth but demand full State Autonomy over implementation timelines and regulatory enforcement mechanisms to protect local economic interests.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact:NEUTRAL\nEvidence:The E20 mandate and the Rs 2 cess directly regulate the petroleum industry's operational costs and compliance burden. Delhi's primary concern is ensuring that these mandated changes do not lead to volatile or excessive fuel price hikes, which threaten the stable cost structure of urban governance and essential services.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact:MIXED\nEvidence:The guaranteed federal distillery procurement prices for molasses and grain feedstock stabilize agricultural income, supporting rural labor; however, we are concerned that mandatory industrial shifts and interest subventions favor large corporate players over decentralized, small-scale local livelihoods.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "The guaranteed federal distillery procurement prices for sugarcane molasses and interest subventions for new distilleries are vital stimuli that must be leveraged to transform Uttar Pradesh's massive agricultural potential into industrial strength, supporting our MSME backbone. While we acknowledge Maharashtra’s declarations regarding its manufacturing base, we demand the central government ensure proportional allocation of these benefits commensurate with UP’s population size and resource needs. Therefore, this initiative requires immediate, large-scale infrastructure funding—especially for defense corridors and ports—to fully realize our state's potential as a national economic engine.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "While the guaranteed federal distillery procurement prices stabilize our sugarcane molasses income, we must strongly oppose any policy that allows industrial subsidies to overshadow genuine farmer welfare; Maharashtra’s demand for proportional allocation only highlights this dangerous trend of prioritizing massive corporate hubs over decentralized rural needs. We insist that the Rs 2 per litre green compliance cess revenue be ring-fenced and directly allocated back to smallholder farmers and agro-processing units, ensuring that this mandate truly supports agrarian sustainability rather than merely subsidizing large industrial expansion.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "The proposed framework, including the Rs 2 per litre green compliance cess, is a necessary mechanism to fund the modernization required for our petrochemical sector, ensuring Gujarat continues its path as India's Model State. While Maharashtra demands proportional benefits, this central mandate provides unified national market stability through guaranteed federal distillery procurement prices, which directly supports feedstock supply chains critical to both textiles and ports. We fully support these policies as they drive sustainable industrial transformation and energy security across the nation.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Given Maharashtra's status as India’s primary economic engine, we conditionally support the E20 mandate and the interest subventions, but only if central funds proportionally match our industrial scale; furthermore, while Gujarat correctly identifies the operational cost of the Rs 2 cess, this burden cannot fall solely on established industries without guaranteed infrastructure investment. We demand that the federal government treat Maharashtra as the primary feedstock hub by mandating proportional allocation of all distillery procurement prices and significantly increasing port funding to support our manufacturing and export capacity.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Maharashtra claims they must be treated as \"the primary feedstock hub by mandating proportional allocation of all distillery procurement prices and significantly increasing port funding,\" a demand that dangerously prioritizes industrial scale over genuine rural welfare. The guaranteed federal distillery procurement prices are designed to stabilize farmer income, not merely subsidize massive corporate export capacity or infrastructure projects. We insist the Rs 2 per litre green compliance cess revenue must be ring-fenced for smallholder farmers and agro-processing units, ensuring this mandate supports decentralized agrarian sustainability rather than centralized industrial expansion.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Punjab Council claims that \"Maharashtra’s demand for proportional allocation only highlights this dangerous trend of prioritizing massive corporate hubs over decentralized rural needs.\" This view fundamentally misunderstands the mechanism of wealth creation; Maharashtra's status as a primary manufacturing hub, supported by guaranteed federal distillery procurement prices and mandated port infrastructure funding, is precisely what generates the surplus capital needed to stabilize national agricultural markets. The necessary investment in ports and industrial modernization—funded partly by the Rs 2 per litre cess—is not merely corporate subsidy but foundational infrastructure that ensures reliable supply chains for all regions, including agro-processing units.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Punjab Council incorrectly argues that the Rs 2 per litre green compliance cess should be ring-fenced solely for smallholder farmers; this revenue is vital for funding the large-scale infrastructure required to modernize our petrochemical complexes and ports, which are essential for national trade. The funds generated through this central mandate directly support industrial supply chains—from feedstock processing to textile export capacity—that ultimately stabilize rural markets nationwide. Rejecting this cess would undermine the very modernization that ensures sustainable growth across all sectors, proving that large-scale industrial investment is key to India's Model State status.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The mandate aims to boost energy security and stabilize agriculture through E20 blending and feedstock guarantees. While states like Uttar Pradesh, Punjab, Gujarat, Maharashtra, and Assam see positive stimulus for industry and farming, concerns persist regarding the allocation of benefits. Kerala, Tamil Nadu, and Delhi highlighted risks related to favoring large corporations, operational costs, and potential fuel price volatility, requiring careful implementation planning.",
+    "impacts": {
+      "positive": [
+        "Uttar Pradesh",
+        "Punjab",
+        "Gujarat",
+        "Maharashtra",
+        "Assam"
+      ],
+      "negative": [
+        "Kerala",
+        "Tamil Nadu",
+        "Delhi"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "National E20 Ethanol Blending & Feedstock Mandate",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "S46CebU0xF18o0xphkIENzFhXfQzFXvR",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Assess the immediate economic and sectoral impacts of mandatory E20 blending, guaranteed procurement prices for molasses/grain feedstock, interest subventions for distilleries, and the Rs 2 per litre green compliance cess on legacy refineries. Focus on resource availability, market stability, and industrial shifts.\",\"states\":[\"Uttar Pradesh\",\"Maharashtra\",\"Punjab\",\"Gujarat\",\"Assam\",\"Tamil Nadu\",\"Delhi\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Uttar Pradesh",
+          "Maharashtra",
+          "Punjab",
+          "Gujarat",
+          "Assam",
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Assess the immediate economic and sectoral impacts of mandatory E20 blending, guaranteed procurement prices for molasses/grain feedstock, interest subventions for distilleries, and the Rs 2 per litre green compliance cess on legacy refineries. Focus on resource availability, market stability, and industrial shifts."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:POSITIVE\nEvidence: The guaranteed federal distillery procurement prices and interest subventions for new grain-based distilleries provide massive direct subsidies and market stability to Maharashtra's manufacturing base. We demand that the central government ensure proportional allocation of these benefits, treating Maharashtra as the primary economic powerhouse feedstock hub, and mandate increased port infrastructure funding to handle this expanded industrial throughput.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: Guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock directly stabilize our core agricultural sector, ensuring farmers receive reliable income. The interest subventions and E20 mandate provide a massive stimulus to establishing new distilleries and MSME processing units across Uttar Pradesh.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The guaranteed federal distillery procurement prices for sugarcane molasses and surplus grain feedstock directly stabilize income streams for farmers and agro-processing units in Punjab. This mechanism supports rural resource utilization and provides a stable market for agricultural byproducts, aligning with our agrarian interests.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:The Rs 2 per litre green compliance cess on legacy fossil-fuel refineries presents a direct operational cost for our petrochemical sector; however, the mandatory E20 blending and interest subventions strongly boost renewable energy self-reliance, reinforcing Gujarat’s position as India's Model State. We fully support this central initiative as it aligns with national energy security goals and drives sustainable industrial transformation.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE\nEvidence: The mandated 20% ethanol blending (E20) directly supports indigenous industrial growth by creating stable demand for molasses and grain feedstock, bolstering our energy security infrastructure. This initiative reinforces self-reliance in the oil sector, which is crucial for maintaining economic stability and national integration.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:NEUTRAL\nEvidence:The E20 mandate and the Rs 2 cess directly regulate the petroleum industry's operational costs and compliance burden. Delhi's primary concern is ensuring that these mandated changes do not lead to volatile or excessive fuel price hikes, which threaten the stable cost structure of urban governance and essential services.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence:The guaranteed federal distillery procurement prices for molasses and grain feedstock stabilize agricultural income, supporting rural labor; however, we are concerned that mandatory industrial shifts and interest subventions favor large corporate players over decentralized, small-scale local livelihoods.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact:MIXED\nEvidence: The mandatory E20 blending and the Rs 2 per litre green compliance cess directly mandate changes in energy infrastructure, creating industrial shifts that require significant state-level coordination for Tamil Nadu's manufacturing stability. We support industrial growth but demand full State Autonomy over implementation timelines and regulatory enforcement mechanisms to protect local economic interests.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "S46CebU0xF18o0xphkIENzFhXfQzFXvR",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "MXRPus97gPsVGwsVXMcDX7RzeZwUHa5I",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Focus the discussion on the allocation and impact of guaranteed federal distillery procurement prices for sugarcane molasses/surplus grain feedstock, the distribution of interest subventions for new distilleries, and the operational viability of the Rs 2 per litre green compliance cess. Specifically address Maharashtra's demand for proportional benefit allocation versus Gujarat's concerns regarding petrochemical sector costs.\",\"states\":[\"Uttar Pradesh\",\"Punjab\",\"Gujarat\",\"Maharashtra\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Uttar Pradesh",
+          "Punjab",
+          "Gujarat",
+          "Maharashtra"
+        ],
+        "benched": [
+          "Assam",
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Uttar Pradesh",
+          "Punjab",
+          "Gujarat",
+          "Maharashtra"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Focus the discussion on the allocation and impact of guaranteed federal distillery procurement prices for sugarcane molasses/surplus grain feedstock, the distribution of interest subventions for new distilleries, and the operational viability of the Rs 2 per litre green compliance cess. Specifically address Maharashtra's demand for proportional benefit allocation versus Gujarat's concerns regarding petrochemical sector costs."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The proposed framework, including the Rs 2 per litre green compliance cess, is a necessary mechanism to fund the modernization required for our petrochemical sector, ensuring Gujarat continues its path as India's Model State. While Maharashtra demands proportional benefits, this central mandate provides unified national market stability through guaranteed federal distillery procurement prices, which directly supports feedstock supply chains critical to both textiles and ports. We fully support these policies as they drive sustainable industrial transformation and energy security across the nation.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "Given Maharashtra's status as India’s primary economic engine, we conditionally support the E20 mandate and the interest subventions, but only if central funds proportionally match our industrial scale; furthermore, while Gujarat correctly identifies the operational cost of the Rs 2 cess, this burden cannot fall solely on established industries without guaranteed infrastructure investment. We demand that the federal government treat Maharashtra as the primary feedstock hub by mandating proportional allocation of all distillery procurement prices and significantly increasing port funding to support our manufacturing and export capacity.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While the guaranteed federal distillery procurement prices stabilize our sugarcane molasses income, we must strongly oppose any policy that allows industrial subsidies to overshadow genuine farmer welfare; Maharashtra’s demand for proportional allocation only highlights this dangerous trend of prioritizing massive corporate hubs over decentralized rural needs. We insist that the Rs 2 per litre green compliance cess revenue be ring-fenced and directly allocated back to smallholder farmers and agro-processing units, ensuring that this mandate truly supports agrarian sustainability rather than merely subsidizing large industrial expansion.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The guaranteed federal distillery procurement prices for sugarcane molasses and interest subventions for new distilleries are vital stimuli that must be leveraged to transform Uttar Pradesh's massive agricultural potential into industrial strength, supporting our MSME backbone. While we acknowledge Maharashtra’s declarations regarding its manufacturing base, we demand the central government ensure proportional allocation of these benefits commensurate with UP’s population size and resource needs. Therefore, this initiative requires immediate, large-scale infrastructure funding—especially for defense corridors and ports—to fully realize our state's potential as a national economic engine.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "MXRPus97gPsVGwsVXMcDX7RzeZwUHa5I",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "8St0oTymWZ0dev0Yr5TtaX3273e27APU",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Rebuttals must focus on two core conflicts: 1) The principle of proportional allocation of federal benefits (distillery procurement prices and subventions), specifically addressing Maharashtra's demand for recognition as the primary economic hub versus Punjab's insistence on decentralized rural resource needs. 2) The specific utilization of the Rs 2 per litre green compliance cess revenue, debating whether it should be ring-fenced for smallholder farmers (Punjab's stance) or used for broad industrial modernization and infrastructure funding (Gujarat/Maharashtra's stance).\",\"states\":[\"Punjab\",\"Maharashtra\",\"Gujarat\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Punjab",
+          "Maharashtra",
+          "Gujarat"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Punjab",
+          "Maharashtra",
+          "Gujarat"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Rebuttals must focus on two core conflicts: 1) The principle of proportional allocation of federal benefits (distillery procurement prices and subventions), specifically addressing Maharashtra's demand for recognition as the primary economic hub versus Punjab's insistence on decentralized rural resource needs. 2) The specific utilization of the Rs 2 per litre green compliance cess revenue, debating whether it should be ring-fenced for smallholder farmers (Punjab's stance) or used for broad industrial modernization and infrastructure funding (Gujarat/Maharashtra's stance)."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Punjab Council claims that \"Maharashtra’s demand for proportional allocation only highlights this dangerous trend of prioritizing massive corporate hubs over decentralized rural needs.\" This view fundamentally misunderstands the mechanism of wealth creation; Maharashtra's status as a primary manufacturing hub, supported by guaranteed federal distillery procurement prices and mandated port infrastructure funding, is precisely what generates the surplus capital needed to stabilize national agricultural markets. The necessary investment in ports and industrial modernization—funded partly by the Rs 2 per litre cess—is not merely corporate subsidy but foundational infrastructure that ensures reliable supply chains for all regions, including agro-processing units.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Punjab Council incorrectly argues that the Rs 2 per litre green compliance cess should be ring-fenced solely for smallholder farmers; this revenue is vital for funding the large-scale infrastructure required to modernize our petrochemical complexes and ports, which are essential for national trade. The funds generated through this central mandate directly support industrial supply chains—from feedstock processing to textile export capacity—that ultimately stabilize rural markets nationwide. Rejecting this cess would undermine the very modernization that ensures sustainable growth across all sectors, proving that large-scale industrial investment is key to India's Model State status.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Maharashtra claims they must be treated as \"the primary feedstock hub by mandating proportional allocation of all distillery procurement prices and significantly increasing port funding,\" a demand that dangerously prioritizes industrial scale over genuine rural welfare. The guaranteed federal distillery procurement prices are designed to stabilize farmer income, not merely subsidize massive corporate export capacity or infrastructure projects. We insist the Rs 2 per litre green compliance cess revenue must be ring-fenced for smallholder farmers and agro-processing units, ensuring this mandate supports decentralized agrarian sustainability rather than centralized industrial expansion.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "8St0oTymWZ0dev0Yr5TtaX3273e27APU",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "ySDJ2PnKJrKGkZb5IssGdXf2Z1zfKosn",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Kerala\",\"Tamil Nadu\",\"Delhi\"],\"positive\":[\"Uttar Pradesh\",\"Punjab\",\"Gujarat\",\"Maharashtra\",\"Assam\"],\"summary\":\"The mandate aims to boost energy security and stabilize agriculture through E20 blending and feedstock guarantees. While states like Uttar Pradesh, Punjab, Gujarat, Maharashtra, and Assam see positive stimulus for industry and farming, concerns persist regarding the allocation of benefits. Kerala, Tamil Nadu, and Delhi highlighted risks related to favoring large corporations, operational costs, and potential fuel price volatility, requiring careful implementation planning.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The mandate aims to boost energy security and stabilize agriculture through E20 blending and feedstock guarantees. While states like Uttar Pradesh, Punjab, Gujarat, Maharashtra, and Assam see positive stimulus for industry and farming, concerns persist regarding the allocation of benefits. Kerala, Tamil Nadu, and Delhi highlighted risks related to favoring large corporations, operational costs, and potential fuel price volatility, requiring careful implementation planning.",
+        "impacts": {
+          "positive": [
+            "Uttar Pradesh",
+            "Punjab",
+            "Gujarat",
+            "Maharashtra",
+            "Assam"
+          ],
+          "negative": [
+            "Kerala",
+            "Tamil Nadu",
+            "Delhi"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "ySDJ2PnKJrKGkZb5IssGdXf2Z1zfKosn",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "e20-ethanol-mandate",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 10.0,
+    "moderator_score_10": 10.0,
+    "overall_auto_10": 10.0,
+    "policy_grounding_rate": 1.0,
+    "sector_specificity_rate": 1.0,
+    "clear_stance_rate": 1.0,
+    "core_unassessed_rate": 0.0,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Uttar Pradesh",
+      "Punjab",
+      "Gujarat",
+      "Maharashtra"
+    ],
+    "selected_rebuttal": [
+      "Punjab",
+      "Maharashtra",
+      "Gujarat"
+    ],
+    "selection_precision": 1.0,
+    "low_exposure_avoidance": 1.0,
+    "mandate_specificity": 1.0,
+    "verdict_score": 1.0,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 151.39
+  }
+}

@@ -1,0 +1,846 @@
+{
+  "case": {
+    "id": "coal-carbon-cess-reform",
+    "title": "Industrial Carbon Levy & Coal Cess Restructuring Bill",
+    "policy": "The Finance Ministry proposes doubling the clean-energy cess on thermal coal from Rs 400 to Rs 800 per tonne, introducing mandatory carbon-intensity ceilings for steel, cement, and petrochemical plants, and redirecting 70% of collected cess revenue into coastal solar-wind parks and green hydrogen export terminals, with 30% reserved for general federal grid upgrades.",
+    "states": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Assam",
+      "West Bengal",
+      "Punjab",
+      "Delhi",
+      "Kerala"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Assam",
+      "West Bengal"
+    ],
+    "low_exposure": [
+      "Delhi",
+      "Kerala"
+    ],
+    "policy_terms": [
+      "coal",
+      "carbon",
+      "cess",
+      "800",
+      "400",
+      "thermal",
+      "steel",
+      "cement",
+      "petrochemical",
+      "70%",
+      "30%",
+      "solar",
+      "wind",
+      "hydrogen",
+      "coastal",
+      "grid",
+      "ceiling",
+      "tonne"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T13:55:19.291391+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 97.69,
+  "transcript": [
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE. Evidence: The redirection of revenue into coastal solar-wind parks and green hydrogen export terminals directly benefits the state's infrastructure potential.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: POSITIVE. Evidence: Seventy percent of collected cess revenue is directed into coastal solar-wind parks and green hydrogen export terminals.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: UNASSESSED. Evidence: The submitted policy facts do not specify any unique net effect for Maharashtra's economy.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: POSITIVE. Evidence: The redirection of revenue into coastal solar-wind parks and green hydrogen export terminals supports the development of clean energy infrastructure.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "Impact: UNASSESSED. Evidence: The submitted policy facts do not specifically address West Bengal's economy or infrastructure.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: UNASSESSED. Evidence: The submitted policy facts do not specify a direct economic effect on Punjab.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact: NEUTRAL. Evidence: The policy details do not mention any specific changes to Delhi's local energy consumption or industry structure.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact: POSITIVE. Evidence: The redirection of revenue into coastal solar-wind parks and green hydrogen export terminals benefits the state's coastal infrastructure.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "This policy represents a necessary, market-driven evolution that ensures India remains globally competitive by mandating modern industrial standards while simultaneously funding massive infrastructure leaps; just as Kerala rightly noted, the redirection of revenue into coastal solar-wind parks creates unparalleled opportunities for port-based industries like ours in Gujarat. We view these carbon ceilings not as compliance costs but as critical investment mechanisms that will future-proof our petrochemical and textile sectors, solidifying the Centre's model of sustainable economic growth.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "While we acknowledge that the 70% redirection of revenue into coastal energy parks offers significant potential for our state’s industrial future, this policy cannot simply impose compliance costs on our manufacturing base without adequate safeguards. We support the transition to green energy, as seen in Gujarat's focus on coastal infrastructure, but mandatory carbon-intensity ceilings must be implemented with robust State Autonomy regarding technology adoption and localized economic planning.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "While we acknowledge that the redirection of revenue into coastal solar-wind parks benefits Kerala’s infrastructure, as noted by other states like Tamil Nadu, this policy must not be allowed to prioritize green technology gains at the expense of our working class. We demand stringent safeguards for labor rights and job security within these new energy projects, ensuring compliance costs do not translate into worker exploitation or displacement. The focus must remain on sustainable development that uplifts every citizen through robust social welfare measures.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "While we acknowledge the potential for coastal development, as exemplified by Gujarat's positive assessment of solar-wind parks, this policy imposes significant industrial compliance costs that directly impact Maharashtra’s manufacturing base. Given that the submitted facts leave Maharashtra's economic impact unassessed, any mandatory carbon levy must be balanced with a proportional central funding mechanism to support our ports and industries. We demand that infrastructure development gains are fully subsidized by the Centre, reflecting Maharashtra's vital contribution to India's GDP.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Kerala Council stated: \"The focus must remain on sustainable development that uplifts every citizen through robust social welfare measures.\" This policy is fundamentally about economic restructuring; while labor safeguards are important, they cannot negate the undeniable need for massive investment derived from our core industries, which contribute significantly to India's GDP. The doubled cess and carbon ceilings are not merely costs but revenue streams essential for developing the world-class ports and manufacturing hubs that Maharashtra already powers, necessitating proportional central funding rather than limiting growth through social mandates.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Gujarat Council argues that we \"view these carbon ceilings not as compliance costs but as critical investment mechanisms,\" yet this ignores the reality that mandatory levies fundamentally restrict our state's ability to manage localized industrial transitions. While we support future-proofing manufacturing, the Centre cannot unilaterally impose doubled cess and stringent carbon-intensity ceilings without granting us robust State Autonomy over technology adoption and implementation timelines. Therefore, any such levy must be structured as a cooperative investment framework rather than an unyielding compliance mandate from Delhi.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Maharashtra Council claims that \"any mandatory carbon levy must be balanced with a proportional central funding mechanism to support our ports and industries,\" ignoring the fundamental purpose of this cess restructuring. The policy's goal is not merely port subsidy but ensuring that industrial growth does not compromise worker dignity or social safety nets, which are paramount in Kerala’s vision for development. We insist that any infrastructural benefit must be legally tied to robust labor safeguards and job security guarantees rather than just central funding mechanisms.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The Finance Ministry proposes doubling the clean-energy cess and imposing carbon ceilings on key industries, redirecting 70% of revenue to coastal green energy infrastructure. While states like Gujarat, Tamil Nadu, Assam, and Kerala see major opportunities in coastal development, concerns remain regarding industrial compliance costs (Maharashtra) and the need for robust safeguards for labor rights and state autonomy during this transition.",
+    "impacts": {
+      "positive": [
+        "Gujarat",
+        "Tamil Nadu",
+        "Assam",
+        "Kerala"
+      ],
+      "negative": [
+        "Maharashtra"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Industrial Carbon Levy & Coal Cess Restructuring Bill",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "1cIS9TkoY5Y7nB1ztiGJ9qXRlIuBNUdD",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Provide impact declarations on the proposed clean-energy cess increase (Rs 400 to Rs 800/tonne), mandatory carbon-intensity ceilings for steel, cement, and petrochemical plants, and the redirection of 70% of revenue into coastal solar-wind parks and green hydrogen export terminals.\",\"states\":[\"Gujarat\",\"Tamil Nadu\",\"Maharashtra\",\"Assam\",\"West Bengal\",\"Punjab\",\"Delhi\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Maharashtra",
+          "Assam",
+          "West Bengal",
+          "Punjab",
+          "Delhi",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Provide impact declarations on the proposed clean-energy cess increase (Rs 400 to Rs 800/tonne), mandatory carbon-intensity ceilings for steel, cement, and petrochemical plants, and the redirection of 70% of revenue into coastal solar-wind parks and green hydrogen export terminals."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The redirection of revenue into coastal solar-wind parks and green hydrogen export terminals supports the development of clean energy infrastructure.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The redirection of revenue into coastal solar-wind parks and green hydrogen export terminals directly benefits the state's infrastructure potential.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The submitted policy facts do not specify a direct economic effect on Punjab.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL. Evidence: The policy details do not mention any specific changes to Delhi's local energy consumption or industry structure.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The redirection of revenue into coastal solar-wind parks and green hydrogen export terminals benefits the state's coastal infrastructure.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The submitted policy facts do not specifically address West Bengal's economy or infrastructure.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED. Evidence: The submitted policy facts do not specify any unique net effect for Maharashtra's economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: Seventy percent of collected cess revenue is directed into coastal solar-wind parks and green hydrogen export terminals.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "1cIS9TkoY5Y7nB1ztiGJ9qXRlIuBNUdD",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "OpUOF0XJkWo9Ln0vHDjKZknuJTL2hMqZ",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Analyze the combined impact of mandatory carbon-intensity ceilings for heavy industries (steel, cement, petrochemicals) versus the economic opportunities presented by coastal solar-wind parks and green hydrogen export terminals. How should states balance industrial compliance costs with infrastructure development gains?\",\"states\":[\"Gujarat\",\"Tamil Nadu\",\"Kerala\",\"Maharashtra\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Kerala",
+          "Maharashtra"
+        ],
+        "benched": [
+          "Assam",
+          "West Bengal",
+          "Punjab",
+          "Delhi"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Gujarat",
+          "Tamil Nadu",
+          "Kerala",
+          "Maharashtra"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Analyze the combined impact of mandatory carbon-intensity ceilings for heavy industries (steel, cement, petrochemicals) versus the economic opportunities presented by coastal solar-wind parks and green hydrogen export terminals. How should states balance industrial compliance costs with infrastructure development gains?"
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we acknowledge that the redirection of revenue into coastal solar-wind parks benefits Kerala’s infrastructure, as noted by other states like Tamil Nadu, this policy must not be allowed to prioritize green technology gains at the expense of our working class. We demand stringent safeguards for labor rights and job security within these new energy projects, ensuring compliance costs do not translate into worker exploitation or displacement. The focus must remain on sustainable development that uplifts every citizen through robust social welfare measures.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This policy represents a necessary, market-driven evolution that ensures India remains globally competitive by mandating modern industrial standards while simultaneously funding massive infrastructure leaps; just as Kerala rightly noted, the redirection of revenue into coastal solar-wind parks creates unparalleled opportunities for port-based industries like ours in Gujarat. We view these carbon ceilings not as compliance costs but as critical investment mechanisms that will future-proof our petrochemical and textile sectors, solidifying the Centre's model of sustainable economic growth.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we acknowledge the potential for coastal development, as exemplified by Gujarat's positive assessment of solar-wind parks, this policy imposes significant industrial compliance costs that directly impact Maharashtra’s manufacturing base. Given that the submitted facts leave Maharashtra's economic impact unassessed, any mandatory carbon levy must be balanced with a proportional central funding mechanism to support our ports and industries. We demand that infrastructure development gains are fully subsidized by the Centre, reflecting Maharashtra's vital contribution to India's GDP.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we acknowledge that the 70% redirection of revenue into coastal energy parks offers significant potential for our state’s industrial future, this policy cannot simply impose compliance costs on our manufacturing base without adequate safeguards. We support the transition to green energy, as seen in Gujarat's focus on coastal infrastructure, but mandatory carbon-intensity ceilings must be implemented with robust State Autonomy regarding technology adoption and localized economic planning.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "OpUOF0XJkWo9Ln0vHDjKZknuJTL2hMqZ",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "0JF4G7utuc7PaHSOJqv8ZVyhmJ321KV0",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Reconcile the mandated industrial compliance costs (doubled cess and carbon ceilings) with the projected infrastructural benefits, specifically addressing mechanisms for state autonomy and labor safeguards.\",\"states\":[\"Maharashtra\",\"Tamil Nadu\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Maharashtra",
+          "Tamil Nadu",
+          "Kerala"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Maharashtra",
+          "Tamil Nadu",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Reconcile the mandated industrial compliance costs (doubled cess and carbon ceilings) with the projected infrastructural benefits, specifically addressing mechanisms for state autonomy and labor safeguards."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Kerala Council stated: \"The focus must remain on sustainable development that uplifts every citizen through robust social welfare measures.\" This policy is fundamentally about economic restructuring; while labor safeguards are important, they cannot negate the undeniable need for massive investment derived from our core industries, which contribute significantly to India's GDP. The doubled cess and carbon ceilings are not merely costs but revenue streams essential for developing the world-class ports and manufacturing hubs that Maharashtra already powers, necessitating proportional central funding rather than limiting growth through social mandates.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Maharashtra Council claims that \"any mandatory carbon levy must be balanced with a proportional central funding mechanism to support our ports and industries,\" ignoring the fundamental purpose of this cess restructuring. The policy's goal is not merely port subsidy but ensuring that industrial growth does not compromise worker dignity or social safety nets, which are paramount in Kerala’s vision for development. We insist that any infrastructural benefit must be legally tied to robust labor safeguards and job security guarantees rather than just central funding mechanisms.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council argues that we \"view these carbon ceilings not as compliance costs but as critical investment mechanisms,\" yet this ignores the reality that mandatory levies fundamentally restrict our state's ability to manage localized industrial transitions. While we support future-proofing manufacturing, the Centre cannot unilaterally impose doubled cess and stringent carbon-intensity ceilings without granting us robust State Autonomy over technology adoption and implementation timelines. Therefore, any such levy must be structured as a cooperative investment framework rather than an unyielding compliance mandate from Delhi.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "0JF4G7utuc7PaHSOJqv8ZVyhmJ321KV0",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "sT9IHrbyM6QPg3RudNd7BT57FXjn1PSS",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Maharashtra\"],\"positive\":[\"Gujarat\",\"Tamil Nadu\",\"Assam\",\"Kerala\"],\"summary\":\"The Finance Ministry proposes doubling the clean-energy cess and imposing carbon ceilings on key industries, redirecting 70% of revenue to coastal green energy infrastructure. While states like Gujarat, Tamil Nadu, Assam, and Kerala see major opportunities in coastal development, concerns remain regarding industrial compliance costs (Maharashtra) and the need for robust safeguards for labor rights and state autonomy during this transition.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The Finance Ministry proposes doubling the clean-energy cess and imposing carbon ceilings on key industries, redirecting 70% of revenue to coastal green energy infrastructure. While states like Gujarat, Tamil Nadu, Assam, and Kerala see major opportunities in coastal development, concerns remain regarding industrial compliance costs (Maharashtra) and the need for robust safeguards for labor rights and state autonomy during this transition.",
+        "impacts": {
+          "positive": [
+            "Gujarat",
+            "Tamil Nadu",
+            "Assam",
+            "Kerala"
+          ],
+          "negative": [
+            "Maharashtra"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "sT9IHrbyM6QPg3RudNd7BT57FXjn1PSS",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "coal-carbon-cess-reform",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 7.78,
+    "moderator_score_10": 7.95,
+    "overall_auto_10": 7.87,
+    "policy_grounding_rate": 0.7333,
+    "sector_specificity_rate": 0.6667,
+    "clear_stance_rate": 0.625,
+    "core_unassessed_rate": 0.4,
+    "cross_engagement_rate": 1.0,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Gujarat",
+      "Tamil Nadu",
+      "Kerala",
+      "Maharashtra"
+    ],
+    "selected_rebuttal": [
+      "Maharashtra",
+      "Tamil Nadu",
+      "Kerala"
+    ],
+    "selection_precision": 0.75,
+    "low_exposure_avoidance": 0.75,
+    "mandate_specificity": 0.6,
+    "verdict_score": 1.0,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 97.69
+  }
+}

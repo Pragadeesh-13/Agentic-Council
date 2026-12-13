@@ -1,0 +1,846 @@
+{
+  "case": {
+    "id": "agri-msp-export-bill",
+    "title": "Unified Crop MSP Guarantee & Agri-Export Quota Act",
+    "policy": "The Agriculture Ministry proposes a statutory Minimum Support Price (MSP) guarantee across 23 notified crops funded 60% by the Union Government and 40% by state treasuries. Whenever retail food inflation exceeds 6%, automatic export quotas will restrict grain and sugar shipments. To finance rural cold-chain storage, the bill reallocates Rs 30,000 crore from metropolitan urban infrastructure grants.",
+    "states": [
+      "Punjab",
+      "Uttar Pradesh",
+      "West Bengal",
+      "Maharashtra",
+      "Delhi",
+      "Karnataka",
+      "Gujarat",
+      "Tamil Nadu"
+    ],
+    "panel_size": 4,
+    "rebuttal_size": 3,
+    "core_affected": [
+      "Punjab",
+      "Uttar Pradesh",
+      "West Bengal",
+      "Maharashtra",
+      "Delhi"
+    ],
+    "low_exposure": [
+      "Karnataka",
+      "Tamil Nadu"
+    ],
+    "policy_terms": [
+      "msp",
+      "minimum support price",
+      "23",
+      "60%",
+      "40%",
+      "treasur",
+      "export quota",
+      "inflation",
+      "6%",
+      "30,000",
+      "cold-chain",
+      "urban",
+      "infrastructure",
+      "grain",
+      "sugar",
+      "procurement"
+    ]
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T13:57:11.740269+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 112.45,
+  "transcript": [
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: POSITIVE. Evidence: The policy establishes a statutory Minimum Support Price (MSP) guarantee across 23 crops, benefiting agricultural stability in Punjab.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Uttar Pradesh Council",
+      "state": "Uttar Pradesh",
+      "message": "Impact: UNASSESSED\nEvidence: The submitted policy facts describe national schemes without detailing a specific net effect for Uttar Pradesh.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "West Bengal Council",
+      "state": "West Bengal",
+      "message": "Impact: POSITIVE. Evidence: The state treasury is required to contribute 40% of the funding for the statutory Minimum Support Price guarantee.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: POSITIVE. Evidence: The state treasury must contribute 40% of the funding for the statutory Minimum Support Price guarantee, benefiting agricultural stability.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Delhi Council",
+      "state": "Delhi",
+      "message": "Impact: NEUTRAL. Evidence: The policy is a general federal and state funding mechanism for agriculture, with no specific provisions or changes directed at Delhi's local economy or infrastructure.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Impact: NEGATIVE\nEvidence: State treasuries must contribute 40% of the funding for the statutory Minimum Support Price guarantee across 23 notified crops.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: POSITIVE. Evidence: The policy allocates funds for rural cold-chain storage, which benefits agricultural logistics across the state.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: POSITIVE. Evidence: The state contributes 40% of the funding for the statutory Minimum Support Price guarantee across 23 crops.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "While we acknowledge that contributing 40% of the Minimum Support Price funding poses a significant fiscal challenge to our state treasury, Congress supports robust rural welfare initiatives. We support the reallocation toward cold-chain storage, as noted by Gujarat Council, but caution that this cannot come at the expense of vital metropolitan infrastructure necessary for Karnataka's tech and startup ecosystem. Therefore, any federal scheme must guarantee adequate funding mechanisms without unduly straining state finances or compromising urban development goals.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "The statutory MSP guarantee is crucial for the stability of our farmers, confirming Punjab's agricultural interests just as Maharashtra has noted regarding state contributions; furthermore, reallocating metropolitan funds to rural cold-chain storage is a necessary and overdue correction that prioritizes agrarian needs over wasteful urban development. We must ensure this support structure remains robust, safeguarding our food security rather than allowing it to be undermined by speculative export quotas or insufficient federal commitment.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "While we acknowledge the positive impact on agricultural stability due to our 40% state contribution to MSP, this proposal demands a critical reassessment of economic priorities; reallocating Rs 30,000 crore from metropolitan infrastructure directly undermines the robust growth engines—ports and manufacturing—that drive Maharashtra's GDP. We must not allow essential urban development funds to be diverted, especially when states like Karnataka correctly highlight the financial burden placed on state treasuries for this scheme. Therefore, we demand that any national agricultural guarantee be funded proportionally by the Union Government, reflecting our status as India’s undisputed economic powerhouse.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "The reallocation of metropolitan grants towards rural cold-chain storage represents a crucial developmental trade-off that optimizes logistics and boosts agricultural productivity across states like Gujarat, confirming our positive impact assessment. While acknowledging the state's 40% contribution for MSP stability, this policy reinforces the federal model by ensuring market efficiency through robust infrastructure investment, which is vital for India’s global competitiveness. We stand ready to support these central initiatives, proving that adherence to the Centre's model guarantees sustained economic growth and modern development.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "Gujarat Council claims that \"The reallocation of metropolitan grants towards rural cold-chain storage represents a crucial developmental trade-off,\" but this ignores the fact that diverting Rs 30,000 crore from essential urban infrastructure directly compromises the growth engines necessary to sustain both our tech sector and modern logistics. Sustainable federalism requires finding alternative funding mechanisms for agricultural improvements rather than sacrificing vital metropolitan development funds. We must balance rural welfare with maintaining the robust urban backbone that drives Karnataka's economy.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Karnataka Council stated, \"Therefore, any federal scheme must guarantee adequate funding mechanisms without unduly straining state finances or compromising urban development goals.\" However, framing the loss of metropolitan funds as a mere 'strain' ignores that Maharashtra’s ports and manufacturing sector are the primary drivers of India's GDP, making infrastructure investment non-negotiable. We demand that central funding be proportional to our economic output, ensuring that essential industrial growth is never sacrificed for agricultural subsidies.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Karnataka Council claims that any federal scheme must guarantee adequate funding mechanisms without unduly straining state finances or compromising urban development goals; however, prioritizing metropolitan infrastructure over rural logistics fundamentally misrepresents the economic reality, as agricultural stability is the primary source of wealth for all states. The reallocation of Rs 30,000 crore to cold-chain storage is not a compromise on urban growth but an essential investment that secures the raw materials necessary for sustained industrial demand and job creation. We must stop treating rural agriculture as merely a feeder system for metropolitan hubs and recognize it as the foundational pillar of India's economy.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The proposal establishes a statutory Minimum Support Price guarantee requiring 40% state contribution. While proponents cite benefits for agricultural stability and cold-chain logistics, opponents raise significant concerns regarding the financial strain on state treasuries and the reallocation of Rs 30,000 crore from vital metropolitan urban infrastructure grants. The automatic export quotas introduce market volatility risks.",
+    "impacts": {
+      "positive": [
+        "Punjab",
+        "West Bengal",
+        "Gujarat",
+        "Tamil Nadu"
+      ],
+      "negative": [
+        "Karnataka",
+        "Maharashtra"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Unified Crop MSP Guarantee & Agri-Export Quota Act",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "j8ZSh0veNsWHvsmO3zmkju6rIqLBIg5k",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Analyze the impact of the proposed statutory Minimum Support Price (MSP) guarantee across 23 crops, the automatic export quotas triggered by food inflation exceeding 6%, and the reallocation of Rs 30,000 crore from metropolitan urban infrastructure grants to rural cold-chain storage. Focus on state revenue implications, agricultural stability, and local economic impact.\",\"states\":[\"Punjab\",\"Uttar Pradesh\",\"West Bengal\",\"Maharashtra\",\"Delhi\",\"Karnataka\",\"Gujarat\",\"Tamil Nadu\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8,
+        "order": [
+          "Punjab",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Maharashtra",
+          "Delhi",
+          "Karnataka",
+          "Gujarat",
+          "Tamil Nadu"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Analyze the impact of the proposed statutory Minimum Support Price (MSP) guarantee across 23 crops, the automatic export quotas triggered by food inflation exceeding 6%, and the reallocation of Rs 30,000 crore from metropolitan urban infrastructure grants to rural cold-chain storage. Focus on state revenue implications, agricultural stability, and local economic impact."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "West Bengal Council",
+        "state": "West Bengal",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The state treasury is required to contribute 40% of the funding for the statutory Minimum Support Price guarantee.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The policy establishes a statutory Minimum Support Price (MSP) guarantee across 23 crops, benefiting agricultural stability in Punjab.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The state treasury must contribute 40% of the funding for the statutory Minimum Support Price guarantee, benefiting agricultural stability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The policy allocates funds for rural cold-chain storage, which benefits agricultural logistics across the state.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Delhi Council",
+        "state": "Delhi",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL. Evidence: The policy is a general federal and state funding mechanism for agriculture, with no specific provisions or changes directed at Delhi's local economy or infrastructure.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: The state contributes 40% of the funding for the statutory Minimum Support Price guarantee across 23 crops.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE\nEvidence: State treasuries must contribute 40% of the funding for the statutory Minimum Support Price guarantee across 23 notified crops.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Uttar Pradesh Council",
+        "state": "Uttar Pradesh",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: UNASSESSED\nEvidence: The submitted policy facts describe national schemes without detailing a specific net effect for Uttar Pradesh.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 8
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "j8ZSh0veNsWHvsmO3zmkju6rIqLBIg5k",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "1PGA6fwpd1giC2xPZM4a0W0eyWV5M5tS",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Analyze the fiscal implications of the 40% state contribution required for the Minimum Support Price (MSP) guarantee, and assess the developmental trade-offs resulting from reallocating metropolitan urban infrastructure grants to rural cold-chain storage.\",\"states\":[\"Karnataka\",\"Punjab\",\"Maharashtra\",\"Gujarat\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Karnataka",
+          "Punjab",
+          "Maharashtra",
+          "Gujarat"
+        ],
+        "benched": [
+          "Uttar Pradesh",
+          "West Bengal",
+          "Delhi",
+          "Tamil Nadu"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Karnataka",
+          "Punjab",
+          "Maharashtra",
+          "Gujarat"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Analyze the fiscal implications of the 40% state contribution required for the Minimum Support Price (MSP) guarantee, and assess the developmental trade-offs resulting from reallocating metropolitan urban infrastructure grants to rural cold-chain storage."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The reallocation of metropolitan grants towards rural cold-chain storage represents a crucial developmental trade-off that optimizes logistics and boosts agricultural productivity across states like Gujarat, confirming our positive impact assessment. While acknowledging the state's 40% contribution for MSP stability, this policy reinforces the federal model by ensuring market efficiency through robust infrastructure investment, which is vital for India’s global competitiveness. We stand ready to support these central initiatives, proving that adherence to the Centre's model guarantees sustained economic growth and modern development.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The statutory MSP guarantee is crucial for the stability of our farmers, confirming Punjab's agricultural interests just as Maharashtra has noted regarding state contributions; furthermore, reallocating metropolitan funds to rural cold-chain storage is a necessary and overdue correction that prioritizes agrarian needs over wasteful urban development. We must ensure this support structure remains robust, safeguarding our food security rather than allowing it to be undermined by speculative export quotas or insufficient federal commitment.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we acknowledge the positive impact on agricultural stability due to our 40% state contribution to MSP, this proposal demands a critical reassessment of economic priorities; reallocating Rs 30,000 crore from metropolitan infrastructure directly undermines the robust growth engines—ports and manufacturing—that drive Maharashtra's GDP. We must not allow essential urban development funds to be diverted, especially when states like Karnataka correctly highlight the financial burden placed on state treasuries for this scheme. Therefore, we demand that any national agricultural guarantee be funded proportionally by the Union Government, reflecting our status as India’s undisputed economic powerhouse.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we acknowledge that contributing 40% of the Minimum Support Price funding poses a significant fiscal challenge to our state treasury, Congress supports robust rural welfare initiatives. We support the reallocation toward cold-chain storage, as noted by Gujarat Council, but caution that this cannot come at the expense of vital metropolitan infrastructure necessary for Karnataka's tech and startup ecosystem. Therefore, any federal scheme must guarantee adequate funding mechanisms without unduly straining state finances or compromising urban development goals.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "1PGA6fwpd1giC2xPZM4a0W0eyWV5M5tS",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "9Uwtx1oTj4TIuEj6hp1chglbVr4OuShu",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Reconcile the conflicting economic impacts regarding state treasury contributions for MSP and the reallocation of metropolitan urban infrastructure funds to rural cold-chain storage. Focus on sustainable funding mechanisms that do not compromise essential urban development or unduly strain state finances.\",\"states\":[\"Karnataka\",\"Maharashtra\",\"Punjab\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Karnataka",
+          "Maharashtra",
+          "Punjab"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Karnataka",
+          "Maharashtra",
+          "Punjab"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Reconcile the conflicting economic impacts regarding state treasury contributions for MSP and the reallocation of metropolitan urban infrastructure funds to rural cold-chain storage. Focus on sustainable funding mechanisms that do not compromise essential urban development or unduly strain state finances."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat Council claims that \"The reallocation of metropolitan grants towards rural cold-chain storage represents a crucial developmental trade-off,\" but this ignores the fact that diverting Rs 30,000 crore from essential urban infrastructure directly compromises the growth engines necessary to sustain both our tech sector and modern logistics. Sustainable federalism requires finding alternative funding mechanisms for agricultural improvements rather than sacrificing vital metropolitan development funds. We must balance rural welfare with maintaining the robust urban backbone that drives Karnataka's economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Karnataka Council stated, \"Therefore, any federal scheme must guarantee adequate funding mechanisms without unduly straining state finances or compromising urban development goals.\" However, framing the loss of metropolitan funds as a mere 'strain' ignores that Maharashtra’s ports and manufacturing sector are the primary drivers of India's GDP, making infrastructure investment non-negotiable. We demand that central funding be proportional to our economic output, ensuring that essential industrial growth is never sacrificed for agricultural subsidies.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Karnataka Council claims that any federal scheme must guarantee adequate funding mechanisms without unduly straining state finances or compromising urban development goals; however, prioritizing metropolitan infrastructure over rural logistics fundamentally misrepresents the economic reality, as agricultural stability is the primary source of wealth for all states. The reallocation of Rs 30,000 crore to cold-chain storage is not a compromise on urban growth but an essential investment that secures the raw materials necessary for sustained industrial demand and job creation. We must stop treating rural agriculture as merely a feeder system for metropolitan hubs and recognize it as the foundational pillar of India's economy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "9Uwtx1oTj4TIuEj6hp1chglbVr4OuShu",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "tBomHRTDoGOc2DYSHVBpPNxZtpI1mLjC",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Karnataka\",\"Maharashtra\"],\"positive\":[\"Punjab\",\"West Bengal\",\"Gujarat\",\"Tamil Nadu\"],\"summary\":\"The proposal establishes a statutory Minimum Support Price guarantee requiring 40% state contribution. While proponents cite benefits for agricultural stability and cold-chain logistics, opponents raise significant concerns regarding the financial strain on state treasuries and the reallocation of Rs 30,000 crore from vital metropolitan urban infrastructure grants. The automatic export quotas introduce market volatility risks.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The proposal establishes a statutory Minimum Support Price guarantee requiring 40% state contribution. While proponents cite benefits for agricultural stability and cold-chain logistics, opponents raise significant concerns regarding the financial strain on state treasuries and the reallocation of Rs 30,000 crore from vital metropolitan urban infrastructure grants. The automatic export quotas introduce market volatility risks.",
+        "impacts": {
+          "positive": [
+            "Punjab",
+            "West Bengal",
+            "Gujarat",
+            "Tamil Nadu"
+          ],
+          "negative": [
+            "Karnataka",
+            "Maharashtra"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "tBomHRTDoGOc2DYSHVBpPNxZtpI1mLjC",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "agri-msp-export-bill",
+    "completed": true,
+    "error": null,
+    "agent_score_10": 8.67,
+    "moderator_score_10": 6.62,
+    "overall_auto_10": 7.64,
+    "policy_grounding_rate": 0.9333,
+    "sector_specificity_rate": 0.6667,
+    "clear_stance_rate": 0.875,
+    "core_unassessed_rate": 0.2,
+    "cross_engagement_rate": 0.8571,
+    "completeness_rate": 1.0,
+    "truncated_speeches": 0,
+    "selected_opening": [
+      "Karnataka",
+      "Punjab",
+      "Maharashtra",
+      "Gujarat"
+    ],
+    "selected_rebuttal": [
+      "Karnataka",
+      "Maharashtra",
+      "Punjab"
+    ],
+    "selection_precision": 0.5,
+    "low_exposure_avoidance": 0.75,
+    "mandate_specificity": 0.6,
+    "verdict_score": 0.7,
+    "protocol_score": 1.0,
+    "tool_calls_total": 4,
+    "tool_errors": [],
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "latency_sec": 112.45
+  }
+}

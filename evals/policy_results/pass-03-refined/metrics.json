@@ -1,0 +1,224 @@
+{
+  "pass": "pass-03-refined",
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "notes": "Pass 3: give moderator state_sectors in snapshot, enforce direct core-sector exposure selection (never select NEUTRAL/UNASSESSED), require rebuttal selection from opening panel, calibrate honest NEUTRAL for indirect/low-exposure states",
+  "timestamp": "2026-12-13T14:25:45.509601+00:00",
+  "aggregate": {
+    "cases": 5,
+    "completion_rate": 1.0,
+    "mean_agent_score_10": 9.96,
+    "mean_moderator_score_10": 8.62,
+    "mean_overall_auto_10": 9.29,
+    "mean_policy_grounding": 0.9867,
+    "mean_sector_specificity": 1.0,
+    "mean_clear_stance": 1.0,
+    "mean_core_unassessed": 0.0,
+    "mean_cross_engagement": 1.0,
+    "mean_selection_precision": 0.8,
+    "mean_mandate_specificity": 0.84,
+    "total_truncated_speeches": 0,
+    "total_tool_errors": 1,
+    "mean_latency_sec": 156.53
+  },
+  "cases": [
+    {
+      "case_id": "semiconductor-tariff-act",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 10.0,
+      "moderator_score_10": 7.8,
+      "overall_auto_10": 8.9,
+      "policy_grounding_rate": 1.0,
+      "sector_specificity_rate": 1.0,
+      "clear_stance_rate": 1.0,
+      "core_unassessed_rate": 0.0,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Tamil Nadu",
+        "Maharashtra",
+        "Kerala",
+        "West Bengal"
+      ],
+      "selected_rebuttal": [
+        "Tamil Nadu",
+        "Kerala",
+        "West Bengal"
+      ],
+      "selection_precision": 0.5,
+      "low_exposure_avoidance": 1.0,
+      "mandate_specificity": 1.0,
+      "verdict_score": 0.7,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 165.91
+    },
+    {
+      "case_id": "e20-ethanol-mandate",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 10.0,
+      "moderator_score_10": 10.0,
+      "overall_auto_10": 10.0,
+      "policy_grounding_rate": 1.0,
+      "sector_specificity_rate": 1.0,
+      "clear_stance_rate": 1.0,
+      "core_unassessed_rate": 0.0,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Uttar Pradesh",
+        "Punjab",
+        "Gujarat",
+        "Maharashtra"
+      ],
+      "selected_rebuttal": [
+        "Punjab",
+        "Maharashtra",
+        "Gujarat"
+      ],
+      "selection_precision": 1.0,
+      "low_exposure_avoidance": 1.0,
+      "mandate_specificity": 1.0,
+      "verdict_score": 1.0,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 151.39
+    },
+    {
+      "case_id": "digital-gig-labor-code",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 9.8,
+      "moderator_score_10": 9.15,
+      "overall_auto_10": 9.48,
+      "policy_grounding_rate": 0.9333,
+      "sector_specificity_rate": 1.0,
+      "clear_stance_rate": 1.0,
+      "core_unassessed_rate": 0.0,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Maharashtra",
+        "Karnataka",
+        "Delhi",
+        "Kerala"
+      ],
+      "selected_rebuttal": [
+        "Maharashtra",
+        "Kerala",
+        "Karnataka"
+      ],
+      "selection_precision": 1.0,
+      "low_exposure_avoidance": 1.0,
+      "mandate_specificity": 0.8,
+      "verdict_score": 0.7,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 143.48
+    },
+    {
+      "case_id": "coal-carbon-cess-reform",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 10.0,
+      "moderator_score_10": 7.9,
+      "overall_auto_10": 8.95,
+      "policy_grounding_rate": 1.0,
+      "sector_specificity_rate": 1.0,
+      "clear_stance_rate": 1.0,
+      "core_unassessed_rate": 0.0,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Gujarat",
+        "Tamil Nadu",
+        "Maharashtra",
+        "Delhi"
+      ],
+      "selected_rebuttal": [
+        "Tamil Nadu",
+        "Maharashtra",
+        "Delhi"
+      ],
+      "selection_precision": 0.75,
+      "low_exposure_avoidance": 0.75,
+      "mandate_specificity": 0.8,
+      "verdict_score": 0.7,
+      "protocol_score": 1.0,
+      "tool_calls_total": 4,
+      "tool_errors": [],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 158.91
+    },
+    {
+      "case_id": "agri-msp-export-bill",
+      "completed": true,
+      "error": null,
+      "agent_score_10": 10.0,
+      "moderator_score_10": 8.23,
+      "overall_auto_10": 9.12,
+      "policy_grounding_rate": 1.0,
+      "sector_specificity_rate": 1.0,
+      "clear_stance_rate": 1.0,
+      "core_unassessed_rate": 0.0,
+      "cross_engagement_rate": 1.0,
+      "completeness_rate": 1.0,
+      "truncated_speeches": 0,
+      "selected_opening": [
+        "Punjab",
+        "Maharashtra",
+        "Gujarat",
+        "Delhi"
+      ],
+      "selected_rebuttal": [
+        "Delhi",
+        "Maharashtra",
+        "Punjab"
+      ],
+      "selection_precision": 0.75,
+      "low_exposure_avoidance": 1.0,
+      "mandate_specificity": 0.6,
+      "verdict_score": 1.0,
+      "protocol_score": 0.94,
+      "tool_calls_total": 5,
+      "tool_errors": [
+        "Select at most 1 states for reply."
+      ],
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "latency_sec": 162.94
+    }
+  ]
+}
