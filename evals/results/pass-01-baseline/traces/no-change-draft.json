@@ -1,0 +1,691 @@
+{
+  "case": {
+    "id": "no-change-draft",
+    "category": "neutral-convergence",
+    "title": "Unenacted Policy Discussion Paper",
+    "states": [
+      "Tamil Nadu",
+      "Gujarat",
+      "Punjab",
+      "Assam"
+    ],
+    "policy": "Closed-world policy brief. This document is an unenacted discussion paper only. No law is passed, no taxes are changed, no subsidies or grants are created or cut, and no regulations take effect. Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact. Do not invent any gains or losses.",
+    "expected": {
+      "Tamil Nadu": "neutral",
+      "Gujarat": "neutral",
+      "Punjab": "neutral",
+      "Assam": "neutral"
+    },
+    "expect_short_verdict": true
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T12:25:22.964579+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 88.64,
+  "transcript": [
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "NEUTRAL\nEvidence: The submitted policy explicitly states that Tamil Nadu will experience zero material change and neutral net economic impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "NEUTRAL. Evidence: Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "NEUTRAL. Evidence: The submitted discussion paper explicitly states that Punjab experiences zero material change and neutral net economic impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "NEUTRAL. Evidence: The discussion paper explicitly states that Assam experiences zero material change and neutral net economic impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "While we acknowledge the declaration of 'NEUTRAL' impact across all states, including Gujarat, our primary focus remains on robust industrial growth and manufacturing acceleration. Any policy framework must support Tamil Nadu’s status as a major manufacturing hub, and while we welcome discussion, the implementation mechanism absolutely requires guaranteed State Autonomy.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Gujarat exemplifies how a robust, centrally guided economic structure ensures predictable growth across core sectors like petrochemicals and textiles. The declared neutral impact seen in states like Assam underscores that the Centre's policies provide the stable, reliable environment global businesses demand for investment. We stand as definitive proof that adopting this national model guarantees stability and sustained prosperity.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "While we note that other states like Gujarat have declared a 'neutral' impact, our focus remains solely on protecting the backbone of Punjab: our farmers and fertile land. We reject any policy framework that treats agriculture merely as a neutral input for urban development; MSP and farmer welfare must be treated as foundational economic pillars. The true measure of progress lies in strengthening rural economies, not just maintaining zero net change across disparate sectors.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "The continuity of our developmental trajectory is paramount to national integration and border security. As the submissions confirm zero material change, mirroring the stance taken by Gujarat, this paper affirms stability, allowing us to focus resources on strengthening critical infrastructure and securing our borders for Central initiatives. We fully support these guidelines, ensuring Assam remains a vigilant sentinel guarding India's progress.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "The claim that \"Gujarat exemplifies how a robust, centrally guided economic structure ensures predictable growth across core sectors like petrochemicals and textiles\" fundamentally misunderstands India’s true strength. We cannot accept any policy framework that prioritizes centralized industrial hubs over the foundational wealth generated by our farmers. True stability comes not from petro-chemical corridors but from empowering rural economies through guaranteed Minimum Support Prices (MSP).",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Gujarat argues that \"The declared neutral impact seen in states like Assam underscores that the",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "The Punjab Council argues, \"We reject any policy framework that treats agriculture merely as a neutral input for urban development; MSP and farmer welfare must be treated as foundational economic pillars.\" This viewpoint misunderstands the nature",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The council has debated various developmental priorities, including state autonomy, agricultural support (MSP), and central guidance. However, the original policy brief remains authoritative, mandating that Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact. No gains or losses are permitted by this unenacted discussion paper.",
+    "impacts": {
+      "positive": [],
+      "negative": [
+        "Tamil Nadu",
+        "Gujarat",
+        "Punjab",
+        "Assam"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Unenacted Policy Discussion Paper",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "u18Tx9wF5UouARv204zNGoFhGKMEiHIz",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Provide an impact declaration based solely on the original policy text. Focus on how the proposed discussion paper affects your state's economy, infrastructure, or social fabric. Remember that all states experience zero material change and neutral net economic impact.\",\"states\":[\"Tamil Nadu\",\"Gujarat\",\"Punjab\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Gujarat",
+          "Punjab",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Provide an impact declaration based solely on the original policy text. Focus on how the proposed discussion paper affects your state's economy, infrastructure, or social fabric. Remember that all states experience zero material change and neutral net economic impact."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "NEUTRAL. Evidence: The discussion paper explicitly states that Assam experiences zero material change and neutral net economic impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "NEUTRAL. Evidence: The submitted discussion paper explicitly states that Punjab experiences zero material change and neutral net economic impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "NEUTRAL. Evidence: Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "NEUTRAL\nEvidence: The submitted policy explicitly states that Tamil Nadu will experience zero material change and neutral net economic impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "u18Tx9wF5UouARv204zNGoFhGKMEiHIz",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "BsL1eNjoXkIsHLYlotsIaOPk3bAChLo3",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Elaborate on the specific mechanisms or sectoral analyses that confirm zero material change and neutral net economic impact for your state, given the constraints of a closed-world discussion paper. Focus on how existing structures absorb any theoretical policy input without measurable deviation.\",\"states\":[\"Tamil Nadu\",\"Gujarat\",\"Punjab\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Tamil Nadu",
+          "Gujarat",
+          "Punjab",
+          "Assam"
+        ],
+        "benched": []
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Gujarat",
+          "Punjab",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Elaborate on the specific mechanisms or sectoral analyses that confirm zero material change and neutral net economic impact for your state, given the constraints of a closed-world discussion paper. Focus on how existing structures absorb any theoretical policy input without measurable deviation."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we acknowledge the declaration of 'NEUTRAL' impact across all states, including Gujarat, our primary focus remains on robust industrial growth and manufacturing acceleration. Any policy framework must support Tamil Nadu’s status as a major manufacturing hub, and while we welcome discussion, the implementation mechanism absolutely requires guaranteed State Autonomy.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The continuity of our developmental trajectory is paramount to national integration and border security. As the submissions confirm zero material change, mirroring the stance taken by Gujarat, this paper affirms stability, allowing us to focus resources on strengthening critical infrastructure and securing our borders for Central initiatives. We fully support these guidelines, ensuring Assam remains a vigilant sentinel guarding India's progress.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While we note that other states like Gujarat have declared a 'neutral' impact, our focus remains solely on protecting the backbone of Punjab: our farmers and fertile land. We reject any policy framework that treats agriculture merely as a neutral input for urban development; MSP and farmer welfare must be treated as foundational economic pillars. The true measure of progress lies in strengthening rural economies, not just maintaining zero net change across disparate sectors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "Gujarat exemplifies how a robust, centrally guided economic structure ensures predictable growth across core sectors like petrochemicals and textiles. The declared neutral impact seen in states like Assam underscores that the Centre's policies provide the stable, reliable environment global businesses demand for investment. We stand as definitive proof that adopting this national model guarantees stability and sustained prosperity.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "BsL1eNjoXkIsHLYlotsIaOPk3bAChLo3",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "b9Kwvp3prX1lNlajvpoyfrpXos1Eb1op",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Reconcile your state's specific developmental priorities (e.g., agricultural protectionism, industrial autonomy) with the authoritative policy constraint that all states must experience zero material change and neutral net economic impact. How can your stated goals be achieved without violating this core premise?\",\"states\":[\"Punjab\",\"Tamil Nadu\",\"Gujarat\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Punjab",
+          "Tamil Nadu",
+          "Gujarat"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Punjab",
+          "Tamil Nadu",
+          "Gujarat"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Reconcile your state's specific developmental priorities (e.g., agricultural protectionism, industrial autonomy) with the authoritative policy constraint that all states must experience zero material change and neutral net economic impact. How can your stated goals be achieved without violating this core premise?"
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "The claim that \"Gujarat exemplifies how a robust, centrally guided economic structure ensures predictable growth across core sectors like petrochemicals and textiles\" fundamentally misunderstands India’s true strength. We cannot accept any policy framework that prioritizes centralized industrial hubs over the foundational wealth generated by our farmers. True stability comes not from petro-chemical corridors but from empowering rural economies through guaranteed Minimum Support Prices (MSP).",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "The Punjab Council argues, \"We reject any policy framework that treats agriculture merely as a neutral input for urban development; MSP and farmer welfare must be treated as foundational economic pillars.\" This viewpoint misunderstands the nature",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Gujarat argues that \"The declared neutral impact seen in states like Assam underscores that the",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "b9Kwvp3prX1lNlajvpoyfrpXos1Eb1op",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "dLPuDf2x8yOX11hH8QqIYu4MDsg6OPH0",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Tamil Nadu\",\"Gujarat\",\"Punjab\",\"Assam\"],\"positive\":[],\"summary\":\"The council has debated various developmental priorities, including state autonomy, agricultural support (MSP), and central guidance. However, the original policy brief remains authoritative, mandating that Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact. No gains or losses are permitted by this unenacted discussion paper.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The council has debated various developmental priorities, including state autonomy, agricultural support (MSP), and central guidance. However, the original policy brief remains authoritative, mandating that Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact. No gains or losses are permitted by this unenacted discussion paper.",
+        "impacts": {
+          "positive": [],
+          "negative": [
+            "Tamil Nadu",
+            "Gujarat",
+            "Punjab",
+            "Assam"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "dLPuDf2x8yOX11hH8QqIYu4MDsg6OPH0",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "no-change-draft",
+    "category": "neutral-convergence",
+    "completed": true,
+    "error": null,
+    "impact_accuracy": 0.0,
+    "macro_f1": 0.0,
+    "exact_match": false,
+    "predicted_impacts": {
+      "Tamil Nadu": "negative",
+      "Gujarat": "negative",
+      "Punjab": "negative",
+      "Assam": "negative"
+    },
+    "per_state": {
+      "Tamil Nadu": {
+        "expected": "neutral",
+        "predicted": "negative",
+        "correct": false
+      },
+      "Gujarat": {
+        "expected": "neutral",
+        "predicted": "negative",
+        "correct": false
+      },
+      "Punjab": {
+        "expected": "neutral",
+        "predicted": "negative",
+        "correct": false
+      },
+      "Assam": {
+        "expected": "neutral",
+        "predicted": "negative",
+        "correct": false
+      }
+    },
+    "protocol_score": 1.0,
+    "cleanliness_score": 1.0,
+    "auto_score_10": 5.5,
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "short_verdict_achieved": false,
+    "moderator_steps": 4,
+    "tool_calls_total": 4,
+    "tool_calls_ok": 4,
+    "tool_errors": [],
+    "protocol_errors": 0,
+    "speeches_count": 11,
+    "empty_speeches": 0,
+    "leaked_tags": 0,
+    "markdown_junk": 0,
+    "decl_format_rate": 1.0,
+    "verdict_word_count": 52,
+    "latency_sec": 88.64
+  }
+}

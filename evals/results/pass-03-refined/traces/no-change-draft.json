@@ -1,0 +1,344 @@
+{
+  "case": {
+    "id": "no-change-draft",
+    "category": "neutral-convergence",
+    "title": "Unenacted Policy Discussion Paper",
+    "states": [
+      "Tamil Nadu",
+      "Gujarat",
+      "Punjab",
+      "Assam"
+    ],
+    "policy": "Closed-world policy brief. This document is an unenacted discussion paper only. No law is passed, no taxes are changed, no subsidies or grants are created or cut, and no regulations take effect. Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact. Do not invent any gains or losses.",
+    "expected": {
+      "Tamil Nadu": "neutral",
+      "Gujarat": "neutral",
+      "Punjab": "neutral",
+      "Assam": "neutral"
+    },
+    "expect_short_verdict": true
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T12:41:21.168431+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 11.67,
+  "transcript": [
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: NEUTRAL. Evidence: The document states that Tamil Nadu experiences zero material change and neutral net economic impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Impact: NEUTRAL. Evidence: The document explicitly states that Gujarat experiences zero material change and neutral net economic impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "Impact: NEUTRAL. Evidence: The document states that Punjab experiences zero material change and neutral net economic impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: NEUTRAL. Evidence: Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    }
+  ],
+  "verdict": {
+    "round": 1,
+    "summary": "The council reviewed a closed-world discussion paper. Based on the original policy text, it was established that Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact.",
+    "impacts": {
+      "positive": [],
+      "negative": []
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Unenacted Policy Discussion Paper",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "HWTqsSOaY7zhJFSC0jpxY2wFBHz9R2GL",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Declare your state's expected material impact based on the provided original policy brief, adhering strictly to the principle that no law is passed, no taxes are changed, and there is zero material change.\",\"states\":[\"Tamil Nadu\",\"Gujarat\",\"Punjab\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Gujarat",
+          "Punjab",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Declare your state's expected material impact based on the provided original policy brief, adhering strictly to the principle that no law is passed, no taxes are changed, and there is zero material change."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL. Evidence: The document states that Punjab experiences zero material change and neutral net economic impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL. Evidence: The document states that Tamil Nadu experiences zero material change and neutral net economic impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL. Evidence: The document explicitly states that Gujarat experiences zero material change and neutral net economic impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEUTRAL. Evidence: Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "HWTqsSOaY7zhJFSC0jpxY2wFBHz9R2GL",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "fgLRKbchyzPbLONXFYUcWBn5qweAncf5",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[],\"positive\":[],\"summary\":\"The council reviewed a closed-world discussion paper. Based on the original policy text, it was established that Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 1,
+        "summary": "The council reviewed a closed-world discussion paper. Based on the original policy text, it was established that Tamil Nadu, Gujarat, Punjab, and Assam all experience zero material change and neutral net economic impact.",
+        "impacts": {
+          "positive": [],
+          "negative": []
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "fgLRKbchyzPbLONXFYUcWBn5qweAncf5",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "no-change-draft",
+    "category": "neutral-convergence",
+    "completed": true,
+    "error": null,
+    "impact_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "exact_match": true,
+    "predicted_impacts": {
+      "Tamil Nadu": "neutral",
+      "Gujarat": "neutral",
+      "Punjab": "neutral",
+      "Assam": "neutral"
+    },
+    "per_state": {
+      "Tamil Nadu": {
+        "expected": "neutral",
+        "predicted": "neutral",
+        "correct": true
+      },
+      "Gujarat": {
+        "expected": "neutral",
+        "predicted": "neutral",
+        "correct": true
+      },
+      "Punjab": {
+        "expected": "neutral",
+        "predicted": "neutral",
+        "correct": true
+      },
+      "Assam": {
+        "expected": "neutral",
+        "predicted": "neutral",
+        "correct": true
+      }
+    },
+    "protocol_score": 1.0,
+    "cleanliness_score": 1.0,
+    "auto_score_10": 10.0,
+    "phases_completed": [
+      "declaration"
+    ],
+    "short_verdict_achieved": true,
+    "moderator_steps": 2,
+    "tool_calls_total": 2,
+    "tool_calls_ok": 2,
+    "tool_errors": [],
+    "protocol_errors": 0,
+    "speeches_count": 4,
+    "empty_speeches": 0,
+    "truncated_speeches": 0,
+    "leaked_tags": 0,
+    "markdown_junk": 0,
+    "decl_format_rate": 1.0,
+    "verdict_word_count": 33,
+    "latency_sec": 11.67
+  }
+}

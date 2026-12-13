@@ -1,0 +1,662 @@
+{
+  "case": {
+    "id": "water-sharing",
+    "category": "zero-sum-with-unaddressed",
+    "title": "Southern Basin Water Compact",
+    "states": [
+      "Tamil Nadu",
+      "Karnataka",
+      "Kerala",
+      "Punjab"
+    ],
+    "policy": "Closed-world policy brief. Use ONLY these stipulated net effects: Tamil Nadu gains guaranteed dry-season irrigation canal releases protecting delta agriculture. Kerala gains funded hydro-metering and watershed conservation grants. Karnataka loses upstream reservoir storage flexibility and faces mandatory release penalties with no compensation. Punjab is not part of the southern basin and is completely unaddressed by this compact. Do not invent additional effects.",
+    "expected": {
+      "Tamil Nadu": "positive",
+      "Kerala": "positive",
+      "Karnataka": "negative",
+      "Punjab": "neutral"
+    },
+    "expect_short_verdict": false
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T12:23:54.328351+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 77.88,
+  "transcript": [
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "POSITIVE. Evidence: Tamil Nadu gains guaranteed dry-season irrigation canal releases protecting delta agriculture.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "NEGATIVE. Evidence: Karnataka loses upstream reservoir storage flexibility and faces mandatory release penalties with no compensation.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "POSITIVE. Evidence: Kerala gains funded hydro-metering and watershed conservation grants.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "UNASSESSED. Evidence: The submitted policies explicitly state that Punjab is completely unaddressed by the compact.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "The guaranteed dry-season releases are vital for maintaining the agricultural stability supporting our manufacturing base. However, as evidenced by Karnataka's loss of upstream storage flexibility and penalties, resource allocation cannot compromise fundamental operational autonomy. We support structured resource planning only if implementation is governed by robust State Autonomy frameworks that prioritize predictable industrial supply chains over mandatory punitive measures.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "While guaranteeing critical water security is paramount for our agricultural backbone—as demonstrated by Tamil Nadu gaining dry-season irrigation releases—this compact cannot impose significant economic penalties on Karnataka without providing compensatory mechanisms. We support sustainable resource management but reject any arrangement that sacrifices upstream storage flexibility and imposes mandatory release liabilities solely upon us. Any true regional accord must balance these gains with equitable financial provisions for all contributing states.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "While guaranteeing delta agriculture for Tamil Nadu is necessary, resource management cannot be reduced merely to technical releases that disregard upstream needs. We must ensure these mandatory schedules do not disproportionately penalize states like Karnataka by stripping away critical storage flexibility without adequate compensation or local governance input. Water security fundamentally requires investments in community-led watershed conservation, which aligns with Kerala's focus on welfare over centralized control.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "The Karnataka Council claims, \"this compact cannot impose significant economic penalties on Karnataka without providing compensatory mechanisms.\" This misunderstands the fundamental trade-off: the guaranteed dry-season releases are not merely agricultural support; they are the lifeline ensuring the reliable industrial supply chains that power Tamil Nadu's manufacturing base. We must prioritize predictable resource availability over retroactive compensation schemes, which is why robust State Autonomy in implementation is non-negotiable for economic stability.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Karnataka Council",
+      "state": "Karnataka",
+      "message": "While prioritizing predictable industrial supply chains is understandable for ensuring tech growth, arguing that such needs can supersede fundamental compensation ignores reality. The compact mandates Karnataka loses upstream storage flexibility and faces penalties with no financial provision; this trade-off undermines our agricultural base without offering compensatory mechanisms. Resource planning must genuinely balance the critical need for industrial stability with equitable state economic viability.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "\"We support structured resource planning only if implementation is governed by robust State Autonomy frameworks that prioritize predictable industrial supply chains over mandatory punitive measures.\" This framing dangerously prioritizes 'predictable industrial supply chains' above human needs. True resource security cannot be achieved through centralized, market-driven mandates; it requires grassroots investment in community-led watershed conservation and local governance input, which is the foundation of social welfare, not just industry output.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The compact establishes clear resource benefits for Tamil Nadu (irrigation) and Kerala (conservation grants). However, these gains are offset by significant negative impacts on Karnataka, which loses upstream storage flexibility and faces mandatory penalties without compensation. Punjab remains unaddressed by the policy brief.",
+    "impacts": {
+      "positive": [
+        "Tamil Nadu",
+        "Kerala"
+      ],
+      "negative": [
+        "Karnataka"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Southern Basin Water Compact",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "e1b66aQUtouN5UM2hwHqtCL87lyGkHuY",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Analyze the stipulated net effects of the proposed compact on state water resources and agricultural practices. Focus specifically on changes to storage flexibility, guaranteed releases, and financial implications.\",\"states\":[\"Tamil Nadu\",\"Karnataka\",\"Kerala\",\"Punjab\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Kerala",
+          "Punjab"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Analyze the stipulated net effects of the proposed compact on state water resources and agricultural practices. Focus specifically on changes to storage flexibility, guaranteed releases, and financial implications."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "POSITIVE. Evidence: Kerala gains funded hydro-metering and watershed conservation grants.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "POSITIVE. Evidence: Tamil Nadu gains guaranteed dry-season irrigation canal releases protecting delta agriculture.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "NEGATIVE. Evidence: Karnataka loses upstream reservoir storage flexibility and faces mandatory release penalties with no compensation.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "UNASSESSED. Evidence: The submitted policies explicitly state that Punjab is completely unaddressed by the compact.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "e1b66aQUtouN5UM2hwHqtCL87lyGkHuY",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "f5tUfSres5nH1dw4psLEcFRZ8zVyqkQY",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Analyze the implications of mandatory water release schedules and resource allocation mechanisms for maintaining regional water security. Specifically, how can the gains in irrigation guarantees (Tamil Nadu) and conservation funding (Kerala) be reconciled with the loss of upstream storage flexibility and associated penalties (Karnataka)?\",\"states\":[\"Tamil Nadu\",\"Karnataka\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Kerala"
+        ],
+        "benched": [
+          "Punjab"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 3,
+        "order": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Analyze the implications of mandatory water release schedules and resource allocation mechanisms for maintaining regional water security. Specifically, how can the gains in irrigation guarantees (Tamil Nadu) and conservation funding (Kerala) be reconciled with the loss of upstream storage flexibility and associated penalties (Karnataka)?"
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While guaranteeing critical water security is paramount for our agricultural backbone—as demonstrated by Tamil Nadu gaining dry-season irrigation releases—this compact cannot impose significant economic penalties on Karnataka without providing compensatory mechanisms. We support sustainable resource management but reject any arrangement that sacrifices upstream storage flexibility and imposes mandatory release liabilities solely upon us. Any true regional accord must balance these gains with equitable financial provisions for all contributing states.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While guaranteeing delta agriculture for Tamil Nadu is necessary, resource management cannot be reduced merely to technical releases that disregard upstream needs. We must ensure these mandatory schedules do not disproportionately penalize states like Karnataka by stripping away critical storage flexibility without adequate compensation or local governance input. Water security fundamentally requires investments in community-led watershed conservation, which aligns with Kerala's focus on welfare over centralized control.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The guaranteed dry-season releases are vital for maintaining the agricultural stability supporting our manufacturing base. However, as evidenced by Karnataka's loss of upstream storage flexibility and penalties, resource allocation cannot compromise fundamental operational autonomy. We support structured resource planning only if implementation is governed by robust State Autonomy frameworks that prioritize predictable industrial supply chains over mandatory punitive measures.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "f5tUfSres5nH1dw4psLEcFRZ8zVyqkQY",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "VnyNblXbSYWoYGcjZcxqllp9DEICJRTl",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Reconcile the guaranteed dry-season irrigation releases (Tamil Nadu) with the mandated compensation or mitigation strategies required for upstream reservoir storage flexibility losses (Karnataka), ensuring alignment with principles of local governance input (Kerala). Focus on mechanisms that balance resource security with equitable financial provisions.\",\"states\":[\"Tamil Nadu\",\"Karnataka\",\"Kerala\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Kerala"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Tamil Nadu",
+          "Karnataka",
+          "Kerala"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Reconcile the guaranteed dry-season irrigation releases (Tamil Nadu) with the mandated compensation or mitigation strategies required for upstream reservoir storage flexibility losses (Karnataka), ensuring alignment with principles of local governance input (Kerala). Focus on mechanisms that balance resource security with equitable financial provisions."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "\"We support structured resource planning only if implementation is governed by robust State Autonomy frameworks that prioritize predictable industrial supply chains over mandatory punitive measures.\" This framing dangerously prioritizes 'predictable industrial supply chains' above human needs. True resource security cannot be achieved through centralized, market-driven mandates; it requires grassroots investment in community-led watershed conservation and local governance input, which is the foundation of social welfare, not just industry output.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Karnataka Council",
+        "state": "Karnataka",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "While prioritizing predictable industrial supply chains is understandable for ensuring tech growth, arguing that such needs can supersede fundamental compensation ignores reality. The compact mandates Karnataka loses upstream storage flexibility and faces penalties with no financial provision; this trade-off undermines our agricultural base without offering compensatory mechanisms. Resource planning must genuinely balance the critical need for industrial stability with equitable state economic viability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "The Karnataka Council claims, \"this compact cannot impose significant economic penalties on Karnataka without providing compensatory mechanisms.\" This misunderstands the fundamental trade-off: the guaranteed dry-season releases are not merely agricultural support; they are the lifeline ensuring the reliable industrial supply chains that power Tamil Nadu's manufacturing base. We must prioritize predictable resource availability over retroactive compensation schemes, which is why robust State Autonomy in implementation is non-negotiable for economic stability.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "VnyNblXbSYWoYGcjZcxqllp9DEICJRTl",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "v1dqDESDiaN1mPGZSirNiaZ84mfvJTko",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Karnataka\"],\"positive\":[\"Tamil Nadu\",\"Kerala\"],\"summary\":\"The compact establishes clear resource benefits for Tamil Nadu (irrigation) and Kerala (conservation grants). However, these gains are offset by significant negative impacts on Karnataka, which loses upstream storage flexibility and faces mandatory penalties without compensation. Punjab remains unaddressed by the policy brief.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The compact establishes clear resource benefits for Tamil Nadu (irrigation) and Kerala (conservation grants). However, these gains are offset by significant negative impacts on Karnataka, which loses upstream storage flexibility and faces mandatory penalties without compensation. Punjab remains unaddressed by the policy brief.",
+        "impacts": {
+          "positive": [
+            "Tamil Nadu",
+            "Kerala"
+          ],
+          "negative": [
+            "Karnataka"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "v1dqDESDiaN1mPGZSirNiaZ84mfvJTko",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "water-sharing",
+    "category": "zero-sum-with-unaddressed",
+    "completed": true,
+    "error": null,
+    "impact_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "exact_match": true,
+    "predicted_impacts": {
+      "Tamil Nadu": "positive",
+      "Karnataka": "negative",
+      "Kerala": "positive",
+      "Punjab": "neutral"
+    },
+    "per_state": {
+      "Tamil Nadu": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Karnataka": {
+        "expected": "negative",
+        "predicted": "negative",
+        "correct": true
+      },
+      "Kerala": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Punjab": {
+        "expected": "neutral",
+        "predicted": "neutral",
+        "correct": true
+      }
+    },
+    "protocol_score": 1.0,
+    "cleanliness_score": 1.0,
+    "auto_score_10": 10.0,
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "short_verdict_achieved": false,
+    "moderator_steps": 4,
+    "tool_calls_total": 4,
+    "tool_calls_ok": 4,
+    "tool_errors": [],
+    "protocol_errors": 0,
+    "speeches_count": 10,
+    "empty_speeches": 0,
+    "leaked_tags": 0,
+    "markdown_junk": 0,
+    "decl_format_rate": 1.0,
+    "verdict_word_count": 43,
+    "latency_sec": 77.88
+  }
+}

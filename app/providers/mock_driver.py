@@ -1,4 +1,3 @@
-import asyncio
 import json
 from typing import List, Dict, Any, Callable, Optional
 from app.providers.base_driver import BaseLlmDriver
@@ -21,43 +20,11 @@ class MockDriver(BaseLlmDriver):
             return "The policy is about accelerating transition to renewable power across all regional grids. It mandates federal standards and phased decommissioning of legacy coal facilities."
 
         if "impact declaration" in prompt_text:
-            return "Energy sector will benefit from renewable modernization and federal infrastructure funding."
-
-        if "select the top" in prompt_text and "most strongly affected" in prompt_text:
-            return json.dumps({
-                "selected": ["Tamil Nadu", "Maharashtra", "Gujarat", "Delhi", "Karnataka"],
-                "benched": ["Kerala", "Assam", "Punjab", "Uttar Pradesh", "West Bengal"],
-            })
-
-        if "rebuttal round" in prompt_text and "rebuttal_panel" in prompt_text:
-            return json.dumps({
-                "rebuttal_panel": ["Tamil Nadu", "Delhi", "Maharashtra"],
-            })
-
-        if "right of reply" in prompt_text and "reply_state" in prompt_text:
-            return json.dumps({
-                "reply_state": "Tamil Nadu",
-            })
-
-        if "impact assessment agent" in prompt_text or '"positive":' in prompt_text:
-            return json.dumps({
-                "positive": ["Tamil Nadu", "Maharashtra", "Gujarat", "Karnataka"],
-                "negative": ["Punjab", "Assam", "West Bengal"],
-            })
-
-        if "council moderator" in prompt_text and '"winner":' in prompt_text:
-            return json.dumps({
-                "winner": "Tamil Nadu",
-                "loser": "Punjab",
-            })
+            return "Impact: POSITIVE. Evidence: Energy sector benefits from renewable modernization and federal infrastructure funding."
 
         if "round summary agent" in prompt_text:
             return "The council examined regional energy priorities. Industrial states welcomed infrastructure investments while agricultural states sought tariff protections."
 
-        if "strategic systems analyst" in prompt_text:
-            return "The council focused on national grid decarbonization and regional fiscal burden sharing. While coastal states emphasized industrial exports, inland states prioritized subsidized power tariffs. Continued inter-state dialogue is critical."
-
-        # Agent opening / rebuttal / reply
         return "<thought>Evaluating stakeholder priorities.</thought>Our state supports balanced development with full protection for local economic autonomy and worker welfare."
 
     async def complete(

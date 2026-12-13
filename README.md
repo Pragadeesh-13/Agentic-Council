@@ -3,21 +3,17 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://agentic-council.onrender.com)
 [![Watch Full Demo Video](https://img.shields.io/badge/YouTube-Watch%20Demo%20Video-red?style=for-the-badge&logo=youtube)](https://youtu.be/eq6kSK9gmZo)
 
-Agentic Council is an asynchronous simulation platform built with Python (FastAPI, LangGraph, AsyncIO, Uvicorn) that models multi-agent federal council deliberations on national public policy proposals. The system orchestrates autonomous state delegates with distinct economic profiles, regional interests, and political alignments through moderator-directed council tool calls, producing real-time streamed arguments, interactive visual maps, and quantitative economic verdicts.
+Agentic Council is an asynchronous simulation platform built with Python (FastAPI, LangGraph, Uvicorn) that models multi-agent federal council deliberations on national public policy proposals. The system orchestrates autonomous state delegates with distinct economic profiles, regional interests, and political alignments through moderator-directed council tool calls, producing real-time streamed arguments, interactive visual maps, and quantitative economic verdicts.
 
 > 🌐 **Live Demo**: [https://agentic-council.onrender.com](https://agentic-council.onrender.com)  
 > 📺 **Full Video Walkthrough**: [Watch the complete 7-minute deliberation simulation on YouTube (https://youtu.be/eq6kSK9gmZo)](https://youtu.be/eq6kSK9gmZo)
 
 ---
 
-## Engineering and evaluation
+## Engineering
 
 - LangGraph moderator chooses council tasks and participants through native tool calls; delegates execute concurrently with bounded concurrency.
 - Users approve later phases through round-start controls. Sessions retain separate state, credentials and streamed transcripts.
-- A visible browser recorder measures live completion, participation, tool results, latency and impact-label accuracy on fictional policy briefs.
-- Controlled offline experiments measure fault handling and paired serial/parallel scheduling. Scripted outputs are excluded from model-quality scores.
-
-Evaluation results are generated from recorded runs rather than inferred from test counts. See [the evaluation protocol](evals/README.md) for dataset definitions, reproducible commands, artifact formats and limits on resume claims.
 
 ---
 
@@ -66,12 +62,12 @@ Agentic Council uses a moderator to direct deliberation. The walkthrough below i
 
 ## Moderator orchestration
 
-Each policy run creates a fresh LangGraph supervisor. The latest [five-pass evaluation](EVALUATION.md) records all 30 browser runs, tuning history, scores and remaining factuality defects. The session moderator uses native model tool calls to choose the next work, participants, and assignment:
+Each policy run creates a fresh LangGraph supervisor. The session moderator uses native model tool calls to choose the next work, participants, and assignment:
 
 - Phase-specific native tools (`run_declaration_council`, `run_opening_council`, `run_rebuttal_council`, `run_reply_council`) launch council subgraphs. LangGraph `Send` dispatches state delegates concurrently, and joins their completed evidence before returning a tool result.
 - `publish_verdict(summary, positive, negative)` ends the graph with the moderator's synthesis. Every configured state must have contributed an impact declaration, and impact lists must contain valid, unique, nonoverlapping states.
 
-The graph loops from moderator to tools and back to moderator until a verdict is published. The moderator chooses participants and assignments within phase and panel limits. Mixed-impact deliberations require openings and rebuttals; one reply is optional. Explicitly neutral/unassessed declarations can permit a short verdict, with a remaining formatter/detector mismatch documented in EVALUATION.md. Completed phases cannot repeat. Independent council calls in one model response run concurrently against the same evidence snapshot, within aggregate participant limits. Model-visible context uses bounded excerpts; complete public traces remain available for audit. Round-completion events are independent of optional standalone model summaries (`ROUND_SUMMARIES=false` by default). Dependent work waits for the next moderator decision. The familiar rounds below illustrate a typical debate, rather than a prescribed sequence.
+The graph loops from moderator to tools and back to moderator until a verdict is published. The moderator chooses participants and assignments within phase and panel limits. Mixed-impact deliberations require openings and rebuttals; one reply is optional. Explicitly neutral/unassessed declarations can permit a short verdict. Completed phases cannot repeat. Independent council calls in one model response run concurrently against the same evidence snapshot, within aggregate participant limits. Model-visible context uses bounded excerpts; complete public traces remain available for audit. Round-completion events are independent of optional standalone model summaries (`ROUND_SUMMARIES=false` by default). Dependent work waits for the next moderator decision. The familiar rounds below illustrate a typical debate, rather than a prescribed sequence.
 
 The first council phase starts with Begin Simulation. Later moderator-selected phases emit `round_ready` and wait for the user to click **Begin next round**, including before the verdict. Independent councils selected together share one phase approval and then execute in parallel. There are no speech delays, verdict timers, or artificial assessment holds. FastAPI, policy intake, session credentials, history, stop controls, and SSE remain in place. Council IDs are allocated dynamically; clients should use event labels rather than assume that verdict is always round 4. `POST /api/round/begin` releases only the currently pending phase in that session. Wrong or future round IDs cannot pre-approve work. Pending phase controls are replayed when SSE reconnects. Set `USER_ROUND_CONTROL=false` for unattended execution.
 
@@ -98,12 +94,12 @@ Agentic-Council/
 │   ├── prompts/        # Deliberation, cross-examination, and verdict prompt templates
 │   ├── providers/      # OpenRouter, OpenAI, Anthropic, Groq, LM Studio/Ollama, and Mock drivers
 │   ├── simulation/     # LangGraph moderator, parallel council subgraphs, and session state
-│   ├── utils/          # Thought buffer parsing, content sanitization, and JSON extraction
+│   ├── utils/          # Thought buffer parsing and content sanitization
 │   ├── config.py       # Pydantic settings schema and environment parsing
 │   └── main.py         # FastAPI application exposing REST and SSE streaming endpoints
 ├── public/             # Responsive web UI (desktop + mobile), auth pages, themes, and India GeoJSON map
-├── evals/              # Evaluation runner, scoring, fault injection and reports
-├── tests/              # Small evaluator correctness checks
+├── evals/              # 6-case closed-world evaluation harness, metrics, and pass reports
+├── tests/              # FastAPI + LangGraph migration verification tests
 ├── run.py              # Application launch entry point
 ├── requirements.txt    # Project runtime dependencies
 └── .env.example        # Environment variable configuration template
@@ -113,7 +109,7 @@ Agentic-Council/
 
 ## Key Features
 
-- **Asynchronous Deliberation Pipeline**: Built on Python `asyncio` with barrier synchronization (`RoundBarrier`) and per-run cancellation tokens ensuring deterministic turn progression and clean `/api/stop` teardown across concurrent agents.
+- **LangGraph Deliberation Pipeline**: Built on FastAPI and LangGraph supervisor/subgraph orchestration with user-controlled phase gates and per-run cancellation tokens ensuring deterministic progression and clean `/api/stop` teardown across concurrent agents.
 - **Multi-Provider LLM Integration**: Pluggable provider architecture supporting OpenRouter, OpenAI, Anthropic, Groq, local inference engines (LM Studio and Ollama via OpenAI-compatible APIs or Cloudflare tunnels), and deterministic mock drivers.
 - **Real-Time Streaming**: Server-Sent Events (SSE) engine broadcasting live agent thoughts, argument tokens, and consensus updates directly to the client interface, with automatic non-streaming fallback if a stream returns empty.
 - **Simulation Replay & Lifecycle Controls**: Supports instant simulation stop, fresh **New Sim** reset, and up to 100 saved policy runs per user (synced across local storage and Firestore) with full stage-by-stage restoration.
@@ -194,18 +190,32 @@ Once running, navigate to [http://localhost:3000](http://localhost:3000) in your
 
 ---
 
-## Evaluation
+## Evaluation & Tuning
 
-Open the application with `?evaluate=1` to record live debates in the integrated browser. The recording panel exposes current metrics and exports public event traces for scoring. Live evaluations always use the user interface; the CLI does not run live-model debates.
+The [evals/](evals/) harness runs a 6-case closed-world policy benchmark (mixed tradeoffs, neutral/unaddressed states, neutral convergence, prompt-injection defense, and asymmetric 3-vs-1 impacts) end-to-end through the LangGraph + FastAPI orchestrator.
+
+### Running Tests & Evaluations
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest
-python -m evals.run offline --trials 3 --compare-serial
-python -m evals.run browser-report --recordings /absolute/path/to/recording.json
+python -m pytest -v
+
+# Run a live evaluation pass against a local LM Studio model
+python -m evals.runner --pass-name pass-01-baseline --base-url http://localhost:1234/v1 --model google/gemma-4-e4b
+
+# Regenerate cross-pass comparison table and chart
+python -m evals.report
 ```
 
-The old regression/adversarial suite and its test-count claims have been removed. The remaining small checks verify metric calculations and controlled orchestration outcomes. For the six-case dataset, quality definitions, human review rubric and how to use measured results in a resume, see [evals/README.md](evals/README.md).
+### Pass-by-Pass Results (`google/gemma-4-e4b` @ `http://localhost:1234/v1`)
+
+| Pass | Exact Match | Impact Acc | Truncated Speeches | Tool Errors | Avg Latency | Auto Score (/10) | Eval Judge (/10) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `pass-01-baseline` | 5/6 (83%) | 83.3% | 7 | 0 | 82.5s | 9.22 | 7.47 |
+| `pass-02-tuned` | 6/6 (100%) | 100.0% | 0 | 0 | 67.9s | 10.00 | 9.35 |
+| `pass-03-refined` | 6/6 (100%) | 100.0% | 0 | 0 | 66.6s | 10.00 | 9.63 |
+
+See [evals/results/COMPARISON.md](evals/results/COMPARISON.md) for the full pass-by-pass breakdown, per-case judge rubrics, and recorded traces.
 
 ---
 

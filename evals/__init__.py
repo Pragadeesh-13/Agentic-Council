@@ -1,1 +1,1 @@
-"""Reproducible agent evaluation, separate from application tests."""
+"""Agentic Council evaluation harness."""

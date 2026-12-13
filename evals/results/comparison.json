@@ -1,0 +1,44 @@
+[
+  {
+    "pass": "pass-01-baseline",
+    "notes": "Unmodified baseline of migrated LangGraph + FastAPI app",
+    "completion_rate": 1.0,
+    "exact_match_rate": 0.8333,
+    "mean_impact_accuracy": 0.8333,
+    "mean_macro_f1": 0.8333,
+    "mean_protocol_score": 1.0,
+    "mean_cleanliness_score": 0.9785,
+    "mean_auto_score_10": 9.22,
+    "mean_judge_score_10": 7.47,
+    "total_tool_errors": 0,
+    "mean_latency_sec": 82.49
+  },
+  {
+    "pass": "pass-02-tuned",
+    "notes": "Pass 2: fix sanitizer Impact header + neutral_convergence, explicit Verdict schema, raise delegate max_tokens to 2048, anti-self-rebuttal prompt, LangGraph native max_concurrency",
+    "completion_rate": 1.0,
+    "exact_match_rate": 1.0,
+    "mean_impact_accuracy": 1.0,
+    "mean_macro_f1": 1.0,
+    "mean_protocol_score": 1.0,
+    "mean_cleanliness_score": 1.0,
+    "mean_auto_score_10": 10.0,
+    "mean_judge_score_10": 9.35,
+    "total_tool_errors": 0,
+    "mean_latency_sec": 67.86
+  },
+  {
+    "pass": "pass-03-refined",
+    "notes": "Pass 3: filter alliance directives to active council states, forbid verdict state abbreviations, require opposing rebuttal target, tune local temperature=0.4",
+    "completion_rate": 1.0,
+    "exact_match_rate": 1.0,
+    "mean_impact_accuracy": 1.0,
+    "mean_macro_f1": 1.0,
+    "mean_protocol_score": 1.0,
+    "mean_cleanliness_score": 1.0,
+    "mean_auto_score_10": 10.0,
+    "mean_judge_score_10": 9.63,
+    "total_tool_errors": 0,
+    "mean_latency_sec": 66.59
+  }
+]

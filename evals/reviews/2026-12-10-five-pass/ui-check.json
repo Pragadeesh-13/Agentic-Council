@@ -1,9 +1,0 @@
-{
-  "source": "Integrated-browser DOM inspection of final-pass untrusted-note rebuttals",
-  "visible_decision_count": 3,
-  "horizontal_overflow": false,
-  "leaked_target_syntax": false,
-  "target_syntax": ["**", "<speech>", "</rebuttal>"],
-  "round_tabs": ["Round 0: Impact Declarations", "Round 1: Opening Statements", "Round 2: Rebuttals", "Round 3: Verdict"],
-  "scope": "Targeted DOM/text check; not exhaustive screenshot certification"
-}

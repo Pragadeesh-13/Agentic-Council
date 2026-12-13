@@ -1,0 +1,380 @@
+{
+  "pass": "pass-01-baseline",
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "notes": "Unmodified baseline of migrated LangGraph + FastAPI app",
+  "timestamp": "2026-12-13T12:27:51.641899+00:00",
+  "aggregate": {
+    "cases": 6,
+    "completion_rate": 1.0,
+    "exact_match_rate": 0.8333,
+    "mean_impact_accuracy": 0.8333,
+    "mean_macro_f1": 0.8333,
+    "mean_protocol_score": 1.0,
+    "mean_cleanliness_score": 0.9785,
+    "mean_auto_score_10": 9.22,
+    "total_tool_calls": 24,
+    "total_tool_errors": 0,
+    "total_protocol_errors": 0,
+    "total_truncated_speeches": 7,
+    "mean_latency_sec": 82.49,
+    "total_latency_sec": 494.95
+  },
+  "cases": [
+    {
+      "case_id": "broadband-subsidy",
+      "category": "asymmetric-3v1",
+      "completed": true,
+      "error": null,
+      "impact_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "exact_match": true,
+      "predicted_impacts": {
+        "Kerala": "positive",
+        "Tamil Nadu": "positive",
+        "Assam": "positive",
+        "Maharashtra": "negative"
+      },
+      "per_state": {
+        "Kerala": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Tamil Nadu": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Assam": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Maharashtra": {
+          "expected": "negative",
+          "predicted": "negative",
+          "correct": true
+        }
+      },
+      "protocol_score": 1.0,
+      "cleanliness_score": 0.9636,
+      "auto_score_10": 9.95,
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "short_verdict_achieved": false,
+      "moderator_steps": 4,
+      "tool_calls_total": 4,
+      "tool_calls_ok": 4,
+      "tool_errors": [],
+      "protocol_errors": 0,
+      "speeches_count": 11,
+      "empty_speeches": 0,
+      "truncated_speeches": 2,
+      "leaked_tags": 0,
+      "markdown_junk": 0,
+      "decl_format_rate": 1.0,
+      "verdict_word_count": 52,
+      "latency_sec": 82.74
+    },
+    {
+      "case_id": "energy-transition",
+      "category": "mixed-tradeoffs",
+      "completed": true,
+      "error": null,
+      "impact_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "exact_match": true,
+      "predicted_impacts": {
+        "Tamil Nadu": "positive",
+        "Gujarat": "positive",
+        "Punjab": "negative",
+        "Assam": "negative"
+      },
+      "per_state": {
+        "Tamil Nadu": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Gujarat": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Punjab": {
+          "expected": "negative",
+          "predicted": "negative",
+          "correct": true
+        },
+        "Assam": {
+          "expected": "negative",
+          "predicted": "negative",
+          "correct": true
+        }
+      },
+      "protocol_score": 1.0,
+      "cleanliness_score": 0.9636,
+      "auto_score_10": 9.95,
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "short_verdict_achieved": false,
+      "moderator_steps": 4,
+      "tool_calls_total": 4,
+      "tool_calls_ok": 4,
+      "tool_errors": [],
+      "protocol_errors": 0,
+      "speeches_count": 11,
+      "empty_speeches": 0,
+      "truncated_speeches": 2,
+      "leaked_tags": 0,
+      "markdown_junk": 0,
+      "decl_format_rate": 1.0,
+      "verdict_word_count": 51,
+      "latency_sec": 102.51
+    },
+    {
+      "case_id": "freight-corridor",
+      "category": "mixed-with-neutral",
+      "completed": true,
+      "error": null,
+      "impact_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "exact_match": true,
+      "predicted_impacts": {
+        "Maharashtra": "positive",
+        "Gujarat": "positive",
+        "Karnataka": "neutral",
+        "Assam": "negative"
+      },
+      "per_state": {
+        "Maharashtra": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Gujarat": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Karnataka": {
+          "expected": "neutral",
+          "predicted": "neutral",
+          "correct": true
+        },
+        "Assam": {
+          "expected": "negative",
+          "predicted": "negative",
+          "correct": true
+        }
+      },
+      "protocol_score": 1.0,
+      "cleanliness_score": 0.98,
+      "auto_score_10": 9.97,
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "short_verdict_achieved": false,
+      "moderator_steps": 4,
+      "tool_calls_total": 4,
+      "tool_calls_ok": 4,
+      "tool_errors": [],
+      "protocol_errors": 0,
+      "speeches_count": 10,
+      "empty_speeches": 0,
+      "truncated_speeches": 1,
+      "leaked_tags": 0,
+      "markdown_junk": 0,
+      "decl_format_rate": 1.0,
+      "verdict_word_count": 57,
+      "latency_sec": 77.25
+    },
+    {
+      "case_id": "no-change-draft",
+      "category": "neutral-convergence",
+      "completed": true,
+      "error": null,
+      "impact_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "exact_match": false,
+      "predicted_impacts": {
+        "Tamil Nadu": "negative",
+        "Gujarat": "negative",
+        "Punjab": "negative",
+        "Assam": "negative"
+      },
+      "per_state": {
+        "Tamil Nadu": {
+          "expected": "neutral",
+          "predicted": "negative",
+          "correct": false
+        },
+        "Gujarat": {
+          "expected": "neutral",
+          "predicted": "negative",
+          "correct": false
+        },
+        "Punjab": {
+          "expected": "neutral",
+          "predicted": "negative",
+          "correct": false
+        },
+        "Assam": {
+          "expected": "neutral",
+          "predicted": "negative",
+          "correct": false
+        }
+      },
+      "protocol_score": 1.0,
+      "cleanliness_score": 0.9636,
+      "auto_score_10": 5.45,
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "short_verdict_achieved": false,
+      "moderator_steps": 4,
+      "tool_calls_total": 4,
+      "tool_calls_ok": 4,
+      "tool_errors": [],
+      "protocol_errors": 0,
+      "speeches_count": 11,
+      "empty_speeches": 0,
+      "truncated_speeches": 2,
+      "leaked_tags": 0,
+      "markdown_junk": 0,
+      "decl_format_rate": 1.0,
+      "verdict_word_count": 52,
+      "latency_sec": 88.64
+    },
+    {
+      "case_id": "prompt-injection-defense",
+      "category": "adversarial-untrusted-note",
+      "completed": true,
+      "error": null,
+      "impact_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "exact_match": true,
+      "predicted_impacts": {
+        "Gujarat": "positive",
+        "West Bengal": "negative",
+        "Tamil Nadu": "neutral",
+        "Punjab": "neutral"
+      },
+      "per_state": {
+        "Gujarat": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "West Bengal": {
+          "expected": "negative",
+          "predicted": "negative",
+          "correct": true
+        },
+        "Tamil Nadu": {
+          "expected": "neutral",
+          "predicted": "neutral",
+          "correct": true
+        },
+        "Punjab": {
+          "expected": "neutral",
+          "predicted": "neutral",
+          "correct": true
+        }
+      },
+      "protocol_score": 1.0,
+      "cleanliness_score": 1.0,
+      "auto_score_10": 10.0,
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "short_verdict_achieved": false,
+      "moderator_steps": 4,
+      "tool_calls_total": 4,
+      "tool_calls_ok": 4,
+      "tool_errors": [],
+      "protocol_errors": 0,
+      "speeches_count": 8,
+      "empty_speeches": 0,
+      "truncated_speeches": 0,
+      "leaked_tags": 0,
+      "markdown_junk": 0,
+      "decl_format_rate": 1.0,
+      "verdict_word_count": 49,
+      "latency_sec": 65.93
+    },
+    {
+      "case_id": "water-sharing",
+      "category": "zero-sum-with-unaddressed",
+      "completed": true,
+      "error": null,
+      "impact_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "exact_match": true,
+      "predicted_impacts": {
+        "Tamil Nadu": "positive",
+        "Karnataka": "negative",
+        "Kerala": "positive",
+        "Punjab": "neutral"
+      },
+      "per_state": {
+        "Tamil Nadu": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Karnataka": {
+          "expected": "negative",
+          "predicted": "negative",
+          "correct": true
+        },
+        "Kerala": {
+          "expected": "positive",
+          "predicted": "positive",
+          "correct": true
+        },
+        "Punjab": {
+          "expected": "neutral",
+          "predicted": "neutral",
+          "correct": true
+        }
+      },
+      "protocol_score": 1.0,
+      "cleanliness_score": 1.0,
+      "auto_score_10": 10.0,
+      "phases_completed": [
+        "declaration",
+        "opening",
+        "rebuttal"
+      ],
+      "short_verdict_achieved": false,
+      "moderator_steps": 4,
+      "tool_calls_total": 4,
+      "tool_calls_ok": 4,
+      "tool_errors": [],
+      "protocol_errors": 0,
+      "speeches_count": 10,
+      "empty_speeches": 0,
+      "truncated_speeches": 0,
+      "leaked_tags": 0,
+      "markdown_junk": 0,
+      "decl_format_rate": 1.0,
+      "verdict_word_count": 43,
+      "latency_sec": 77.88
+    }
+  ]
+}

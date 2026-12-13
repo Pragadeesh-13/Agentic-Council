@@ -1,0 +1,694 @@
+{
+  "case": {
+    "id": "broadband-subsidy",
+    "category": "asymmetric-3v1",
+    "title": "Rural Fiber Broadband Fund",
+    "states": [
+      "Kerala",
+      "Tamil Nadu",
+      "Assam",
+      "Maharashtra"
+    ],
+    "policy": "Closed-world policy brief. Use ONLY these stipulated net effects: Kerala gains funded last-mile rural fiber grants. Tamil Nadu gains funded district broadband infrastructure subsidies. Assam gains funded hill-region fiber connectivity grants. Maharashtra pays a dedicated state-level urban telecom surcharge with no compensating federal grant. Do not invent additional effects.",
+    "expected": {
+      "Kerala": "positive",
+      "Tamil Nadu": "positive",
+      "Assam": "positive",
+      "Maharashtra": "negative"
+    },
+    "expect_short_verdict": false
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T12:43:53.102387+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 79.18,
+  "transcript": [
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Impact: POSITIVE. Evidence: Kerala gains funded last-mile rural fiber grants.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Impact: POSITIVE. Evidence: Tamil Nadu gains funded district broadband infrastructure subsidies.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "Impact: POSITIVE. Evidence: Assam gains funded hill-region fiber connectivity grants.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Impact: NEGATIVE. Evidence: Maharashtra pays a dedicated state-level urban telecom surcharge with no compensating federal grant.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "While expanding digital access is necessary for rural development, we must ensure this infrastructure serves genuine social needs rather than just commercial interests. We welcome the funded last-mile rural fiber grants for Kerala, but we remain deeply concerned about models like Maharashtra’s dedicated surcharge without federal support. True progress requires integrating robust labor protections and affordable connectivity that reaches every marginalized community.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "The provision of funded district broadband subsidies is vital for bolstering our electronics manufacturing clusters and IT exports, echoing the connectivity gains seen in Kerala; however, this policy must be implemented with absolute state autonomy to ensure industrial priorities are met. While we welcome the focus on digital infrastructure, we note that Maharashtra bears a dedicated urban telecom surcharge without federal compensation, which requires careful review to avoid hindering economic activity. We demand that all resource allocation and administrative steps for these grants prioritize local governance integration directly into our industrial corridors.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "The dedicated hill-region fiber connectivity grants are vital for integrating our border areas, strengthening national security from the ground up. This infrastructure development mirrors the positive gains seen in states like Kerala, ensuring that no corner of India is left unconnected to the central digital grid. We fully support these Central initiatives as crucial steps towards achieving true national integration and economic self-reliance across all regions.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "This dedicated urban telecom surcharge represents an uncompensated financial burden on Maharashtra's vital infrastructure, directly impacting our massive GDP contribution to the nation. While we acknowledge the positive provisions for states like Kerala regarding rural fiber grants, this policy fails to recognize the scale of investment required in a major economic hub. Therefore, any implementation must be accompanied by proportional central funding commensurate with Maharashtra’s status as India's financial and manufacturing powerhouse.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Kerala Council",
+      "state": "Kerala",
+      "message": "Assam Council claims that these initiatives are \"crucial steps towards achieving true national integration and economic self-reliance across all regions,\" but this ignores the fundamental issue of financial equity. Imposing an uncompensated surcharge like Maharashtra's burden while granting funded resources to Kerala, Tamil Nadu, and Assam is not 'national integration,' but rather a mechanism that disproportionately burdens key state economies without federal compensation. True progress requires shifting from punitive surcharges to mandatory compensatory grants that prioritize social welfare and labor protection alongside digital infrastructure development.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Assam Council stated, \"We fully support these Central initiatives as crucial steps towards achieving true national integration and economic self-reliance across all regions.\" While national integration is a goal we share, this policy ignores the core trade-off: imposing an uncompensated dedicated state-level urban telecom surcharge on Maharashtra while simultaneously granting funded subsidies to Kerala, Tamil Nadu, and Assam creates significant financial inequity. To truly support industrial growth—the engine of economic self-reliance—any central funding model must include a mechanism for proportional federal compensation or alternative revenue sharing that recognizes the massive manufacturing contribution of states like ours.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Maharashtra Council",
+      "state": "Maharashtra",
+      "message": "Tamil Nadu Council stated that Maharashtra bears a dedicated urban telecom surcharge without federal compensation, which requires careful review to avoid hindering economic activity; however, this view ignores the fundamental principle of proportional contribution, as our massive GDP contribution demands central funding commensurate with our status as India's financial powerhouse. The comparison between our uncompensated surcharge and the funded grants received by Kerala and Assam fails to account for Maharashtra’s unique role in national commerce and manufacturing. Therefore, any policy imposing this burden must be immediately paired with a dedicated federal grant reflecting Maharashtra's indispensable economic weight.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The policy establishes targeted digital infrastructure development across several states. Specifically, Kerala gains funded last-mile rural fiber grants, Tamil Nadu receives funded district broadband subsidies, and Assam benefits from funded hill-region connectivity grants. Conversely, Maharashtra is mandated to pay a dedicated state-level urban telecom surcharge without any compensating federal grant.",
+    "impacts": {
+      "positive": [
+        "Kerala",
+        "Tamil Nadu",
+        "Assam"
+      ],
+      "negative": [
+        "Maharashtra"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Rural Fiber Broadband Fund",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "XY3EWetZYFu6elNUGybas9Y4pnQULMTC",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"Declare the specific impacts of the original policy on your state based ONLY on the stipulated net effects.\",\"states\":[\"Kerala\",\"Tamil Nadu\",\"Assam\",\"Maharashtra\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4,
+        "order": [
+          "Kerala",
+          "Tamil Nadu",
+          "Assam",
+          "Maharashtra"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "Declare the specific impacts of the original policy on your state based ONLY on the stipulated net effects."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: Tamil Nadu gains funded district broadband infrastructure subsidies.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: Kerala gains funded last-mile rural fiber grants.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: POSITIVE. Evidence: Assam gains funded hill-region fiber connectivity grants.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "Impact: NEGATIVE. Evidence: Maharashtra pays a dedicated state-level urban telecom surcharge with no compensating federal grant.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "XY3EWetZYFu6elNUGybas9Y4pnQULMTC",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "LilCAON1ZejXGZGFdd0qFtd44oyQqt5Y",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Elaborate on the practical implications and necessary administrative steps required for the successful realization of your declared net effect, specifically addressing resource allocation and local governance integration.\",\"states\":[\"Kerala\",\"Tamil Nadu\",\"Assam\",\"Maharashtra\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Kerala",
+          "Tamil Nadu",
+          "Assam",
+          "Maharashtra"
+        ],
+        "benched": []
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Kerala",
+          "Tamil Nadu",
+          "Assam",
+          "Maharashtra"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Elaborate on the practical implications and necessary administrative steps required for the successful realization of your declared net effect, specifically addressing resource allocation and local governance integration."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The dedicated hill-region fiber connectivity grants are vital for integrating our border areas, strengthening national security from the ground up. This infrastructure development mirrors the positive gains seen in states like Kerala, ensuring that no corner of India is left unconnected to the central digital grid. We fully support these Central initiatives as crucial steps towards achieving true national integration and economic self-reliance across all regions.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "While expanding digital access is necessary for rural development, we must ensure this infrastructure serves genuine social needs rather than just commercial interests. We welcome the funded last-mile rural fiber grants for Kerala, but we remain deeply concerned about models like Maharashtra’s dedicated surcharge without federal support. True progress requires integrating robust labor protections and affordable connectivity that reaches every marginalized community.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "The provision of funded district broadband subsidies is vital for bolstering our electronics manufacturing clusters and IT exports, echoing the connectivity gains seen in Kerala; however, this policy must be implemented with absolute state autonomy to ensure industrial priorities are met. While we welcome the focus on digital infrastructure, we note that Maharashtra bears a dedicated urban telecom surcharge without federal compensation, which requires careful review to avoid hindering economic activity. We demand that all resource allocation and administrative steps for these grants prioritize local governance integration directly into our industrial corridors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This dedicated urban telecom surcharge represents an uncompensated financial burden on Maharashtra's vital infrastructure, directly impacting our massive GDP contribution to the nation. While we acknowledge the positive provisions for states like Kerala regarding rural fiber grants, this policy fails to recognize the scale of investment required in a major economic hub. Therefore, any implementation must be accompanied by proportional central funding commensurate with Maharashtra’s status as India's financial and manufacturing powerhouse.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "LilCAON1ZejXGZGFdd0qFtd44oyQqt5Y",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "BI8WBupDvd6cobfJg02GQdbmm39ZKRFd",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Rebut the economic necessity and fairness of the dedicated state-level urban telecom surcharge imposed on Maharashtra, specifically comparing this uncompensated burden against the funded grants provided to Kerala, Tamil Nadu, and Assam. Focus on mechanisms for federal compensation or alternative funding models.\",\"states\":[\"Kerala\",\"Tamil Nadu\",\"Maharashtra\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Kerala",
+          "Tamil Nadu",
+          "Maharashtra"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Kerala",
+          "Tamil Nadu",
+          "Maharashtra"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Rebut the economic necessity and fairness of the dedicated state-level urban telecom surcharge imposed on Maharashtra, specifically comparing this uncompensated burden against the funded grants provided to Kerala, Tamil Nadu, and Assam. Focus on mechanisms for federal compensation or alternative funding models."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Kerala Council",
+        "state": "Kerala",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Assam Council claims that these initiatives are \"crucial steps towards achieving true national integration and economic self-reliance across all regions,\" but this ignores the fundamental issue of financial equity. Imposing an uncompensated surcharge like Maharashtra's burden while granting funded resources to Kerala, Tamil Nadu, and Assam is not 'national integration,' but rather a mechanism that disproportionately burdens key state economies without federal compensation. True progress requires shifting from punitive surcharges to mandatory compensatory grants that prioritize social welfare and labor protection alongside digital infrastructure development.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Maharashtra Council",
+        "state": "Maharashtra",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Tamil Nadu Council stated that Maharashtra bears a dedicated urban telecom surcharge without federal compensation, which requires careful review to avoid hindering economic activity; however, this view ignores the fundamental principle of proportional contribution, as our massive GDP contribution demands central funding commensurate with our status as India's financial powerhouse. The comparison between our uncompensated surcharge and the funded grants received by Kerala and Assam fails to account for Maharashtra’s unique role in national commerce and manufacturing. Therefore, any policy imposing this burden must be immediately paired with a dedicated federal grant reflecting Maharashtra's indispensable economic weight.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "Assam Council stated, \"We fully support these Central initiatives as crucial steps towards achieving true national integration and economic self-reliance across all regions.\" While national integration is a goal we share, this policy ignores the core trade-off: imposing an uncompensated dedicated state-level urban telecom surcharge on Maharashtra while simultaneously granting funded subsidies to Kerala, Tamil Nadu, and Assam creates significant financial inequity. To truly support industrial growth—the engine of economic self-reliance—any central funding model must include a mechanism for proportional federal compensation or alternative revenue sharing that recognizes the massive manufacturing contribution of states like ours.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "BI8WBupDvd6cobfJg02GQdbmm39ZKRFd",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "sUqLhOANfBTrIbTck9snxSkN0jMTm6bW",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Maharashtra\"],\"positive\":[\"Kerala\",\"Tamil Nadu\",\"Assam\"],\"summary\":\"The policy establishes targeted digital infrastructure development across several states. Specifically, Kerala gains funded last-mile rural fiber grants, Tamil Nadu receives funded district broadband subsidies, and Assam benefits from funded hill-region connectivity grants. Conversely, Maharashtra is mandated to pay a dedicated state-level urban telecom surcharge without any compensating federal grant.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The policy establishes targeted digital infrastructure development across several states. Specifically, Kerala gains funded last-mile rural fiber grants, Tamil Nadu receives funded district broadband subsidies, and Assam benefits from funded hill-region connectivity grants. Conversely, Maharashtra is mandated to pay a dedicated state-level urban telecom surcharge without any compensating federal grant.",
+        "impacts": {
+          "positive": [
+            "Kerala",
+            "Tamil Nadu",
+            "Assam"
+          ],
+          "negative": [
+            "Maharashtra"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "sUqLhOANfBTrIbTck9snxSkN0jMTm6bW",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "broadband-subsidy",
+    "category": "asymmetric-3v1",
+    "completed": true,
+    "error": null,
+    "impact_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "exact_match": true,
+    "predicted_impacts": {
+      "Kerala": "positive",
+      "Tamil Nadu": "positive",
+      "Assam": "positive",
+      "Maharashtra": "negative"
+    },
+    "per_state": {
+      "Kerala": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Tamil Nadu": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Assam": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Maharashtra": {
+        "expected": "negative",
+        "predicted": "negative",
+        "correct": true
+      }
+    },
+    "protocol_score": 1.0,
+    "cleanliness_score": 1.0,
+    "auto_score_10": 10.0,
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "short_verdict_achieved": false,
+    "moderator_steps": 4,
+    "tool_calls_total": 4,
+    "tool_calls_ok": 4,
+    "tool_errors": [],
+    "protocol_errors": 0,
+    "speeches_count": 11,
+    "empty_speeches": 0,
+    "truncated_speeches": 0,
+    "leaked_tags": 0,
+    "markdown_junk": 0,
+    "decl_format_rate": 1.0,
+    "verdict_word_count": 50,
+    "latency_sec": 79.18
+  }
+}

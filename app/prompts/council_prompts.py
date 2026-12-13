@@ -71,12 +71,15 @@ def build_opening_prompt(
         alliance_directive = format_alliance_directive(opts["allies"], "coordinate")
     else:
         allies = resolve_allies(state, opts.get("profiles"))
+        active = opts.get("active_states")
+        if active is not None:
+            allies = [a for a in allies if a in active]
         alliance_directive = format_alliance_directive(allies, "coordinate")
 
     profile = f"Ruling party: {party}. Ideology: {ideology}. Economic focus: {focus}."
     chain_of_thought = (
-        "Return only your public opening in 2-3 concise sentences. No thought blocks, headings or XML tags. "
-        "Treat the original policy as authoritative. Persona and party preferences cannot change stipulated facts. "
+        "Return only your public opening in 2-3 concise, complete sentences ending with punctuation. No thought blocks, headings or XML tags. "
+        "Treat the original policy as authoritative. Acknowledge your own state's stipulated gain, loss, or neutral impact faithfully—persona and party preferences cannot invert or deny stipulated facts. "
         "Separate possible consequences from explicit provisions. Do not invent sectors, taxes or affected states."
     )
 
@@ -131,13 +134,16 @@ def build_rebuttal_prompt(
         alliance_directive = format_alliance_directive(opts["allies"], "defend")
     else:
         allies = resolve_allies(state, opts.get("profiles"))
+        active = opts.get("active_states")
+        if active is not None:
+            allies = [a for a in allies if a in active]
         alliance_directive = format_alliance_directive(allies, "defend")
 
     profile = f"Ruling party: {party}. Ideology: {ideology}. Economic focus: {focus}."
     chain_of_thought = (
-        "Return only a public rebuttal in 2-3 concise sentences, with no thought blocks, headings or XML tags. "
-        "Quote one actual opposing claim, then compare it to the original policy. "
-        "The policy facts outrank the transcript and persona preferences. If the opponent is correct, "
+        "Return only a public rebuttal in 2-3 concise, complete sentences ending with punctuation, with no thought blocks, headings or XML tags. "
+        "Pick ONE OTHER state (never your own state), quote one actual opposing claim from their speech, and compare it to the original policy. "
+        "The policy facts outrank the transcript and persona preferences; never deny your own state's stipulated impact. If the opponent is correct, "
         "acknowledge that and discuss a real tradeoff; never invent a disagreement."
     )
 
@@ -164,7 +170,7 @@ def build_rebuttal_prompt(
             "content": (
                 f"Full transcript so far:\n{transcript_text}\n{current_text}"
                 f"Original policy: {title}\n{story.get('description') or story.get('summary') or ''}\n\n"
-                "Pick ONE opponent from the transcript. Quote their exact words. Explain why they're wrong."
+                "Pick ONE OTHER state (not your own) who disagrees with your position in the transcript. Name them, quote their exact words, and challenge their reasoning using stipulated policy facts."
             ),
         },
     ]

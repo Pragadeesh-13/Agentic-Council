@@ -2,18 +2,13 @@ import asyncio
 import contextvars
 import datetime
 import logging
-import random
 import re
 from typing import List, Dict, Any, Optional
 
 _current_run_token_var: contextvars.ContextVar[Optional[int]] = contextvars.ContextVar("_current_run_token", default=None)
 
 from app.utils.sanitizer import sanitize_model_output, format_debate_summary
-from app.utils.json_extractor import parse_json
 from app.utils.thought_buffer import ThoughtBuffer
-from app.personas.roster_builder import build_agent_roster
-from app.personas.state_profiles import DEFAULT_COUNCIL_STATES
-from app.simulation.keyword_analyzer import classify_impact_by_keywords
 from app.simulation.state import SimulationState
 from app.simulation.round_barrier import RoundBarrier, normalize_round_number
 from app.http.sse_manager import SseManager
@@ -31,9 +26,6 @@ class CouncilOrchestrator:
         sse_manager: SseManager,
         state: Optional[SimulationState] = None,
         barrier: Optional[RoundBarrier] = None,
-        step_delay: float = 0.3,
-        speech_delay: float = 0.4,
-        verdict_delay: float = 2.0,
         enable_barrier: bool = True,
     ):
         self.config = config
@@ -42,7 +34,6 @@ class CouncilOrchestrator:
         self.state = state if state is not None else SimulationState()
         self.barrier = (barrier or RoundBarrier()) if enable_barrier else None
 
-        # Legacy constructor options are accepted but never control execution.
         self.last_graph_state = None
         self.pending_round = None
         self._round_start_event = None
@@ -278,77 +269,6 @@ class CouncilOrchestrator:
                 self.sse.broadcast("agent_error", {**payload_base, "message": "Council delegate failed."})
                 raise RuntimeError(f"Council delegate failed: {agent['state']}") from e
 
-    async def _select_panel(self, declarations: List[Dict[str, Any]], all_states: List[str], panel_size: int) -> tuple[List[str], List[str]]:
-        messages, max_tokens = prompts.build_selection_prompt(declarations, all_states, panel_size)
-        try:
-            res = await self._complete(messages, max_tokens)
-            parsed = parse_json(res)
-            if parsed and isinstance(parsed.get("selected"), list):
-                # Deduplicate while preserving order and validating against all_states
-                valid = list(dict.fromkeys(s for s in parsed["selected"] if s in all_states))
-                if len(valid) >= 2:
-                    for s in all_states:
-                        if len(valid) >= panel_size:
-                            break
-                        if s not in valid:
-                            valid.append(s)
-                    selected = valid[:panel_size]
-                    benched = [s for s in all_states if s not in selected]
-                    return selected, benched
-            raise ValueError("Malformed selection JSON")
-        except Exception as e:
-            logger.warning(f"Panel selection LLM failed; falling back to random: {e}")
-            shuffled = list(all_states)
-            random.shuffle(shuffled)
-            selected = shuffled[:panel_size]
-            benched = [s for s in all_states if s not in selected]
-            return selected, benched
-
-    async def _select_rebuttal_panel(self, story: Dict[str, Any], transcript: List[Dict[str, Any]], panel_states: List[str], rebuttal_size: int) -> List[str]:
-        messages, max_tokens = prompts.build_rebuttal_selection_prompt(story, transcript, panel_states, rebuttal_size)
-        try:
-            res = await self._complete(messages, max_tokens)
-            parsed = parse_json(res)
-            if parsed and isinstance(parsed.get("rebuttal_panel"), list):
-                # Deduplicate while preserving order and validating against panel_states
-                valid = list(dict.fromkeys(s for s in parsed["rebuttal_panel"] if s in panel_states))
-                if len(valid) >= 2:
-                    for s in panel_states:
-                        if len(valid) >= rebuttal_size:
-                            break
-                        if s not in valid:
-                            valid.append(s)
-                    return valid[:rebuttal_size]
-            raise ValueError("Malformed rebuttal panel JSON")
-        except Exception as e:
-            logger.warning(f"Rebuttal selection LLM failed; falling back to shuffle: {e}")
-            shuffled = list(panel_states)
-            random.shuffle(shuffled)
-            return shuffled[:rebuttal_size]
-
-    async def _select_reply_state(
-        self,
-        story: Dict[str, Any],
-        transcript: List[Dict[str, Any]],
-        rebuttal_states: List[str],
-        fallback_states: Optional[List[str]] = None,
-    ) -> str:
-        messages, max_tokens = prompts.build_reply_selection_prompt(story, transcript, rebuttal_states)
-        try:
-            res = await self._complete(messages, max_tokens)
-            parsed = parse_json(res)
-            if parsed and parsed.get("reply_state") in rebuttal_states:
-                return parsed["reply_state"]
-            raise ValueError("Malformed reply state JSON")
-        except Exception as e:
-            logger.warning(f"Reply selection LLM failed; falling back to first available state: {e}")
-            if rebuttal_states:
-                return rebuttal_states[0]
-            if fallback_states:
-                return fallback_states[0]
-            council_states = getattr(self.config, "council_states", None) or DEFAULT_COUNCIL_STATES
-            return council_states[0] if council_states else "Tamil Nadu"
-
     async def _emit_round_summary(self, story: Dict[str, Any], round_num: int, round_label: str, round_transcript: List[Dict[str, Any]]):
         self._raise_if_cancelled()
         if not round_transcript:
@@ -372,30 +292,6 @@ class CouncilOrchestrator:
         except Exception as e:
             self._raise_if_cancelled()
             logger.error(f"Round summary failed for {round_label}: {e}")
-
-    async def _get_council_summary(self, story: Dict[str, Any], transcript: List[Dict[str, Any]]) -> str:
-        messages, max_tokens = prompts.build_council_summary_prompt(story, transcript)
-        try:
-            res = await self._complete(messages, max_tokens)
-            summary = format_debate_summary(res)
-            return summary or "Council reached consensus on regional economic coordination."
-        except Exception as e:
-            logger.error(f"Council summary failed: {e}")
-            return "Council reached no clear consensus."
-
-    async def _get_impact_assessment(self, story: Dict[str, Any], transcript: List[Dict[str, Any]], all_states: List[str]) -> Dict[str, List[str]]:
-        messages, max_tokens = prompts.build_impact_assessment_prompt(story, transcript, all_states)
-        try:
-            res = await self._complete(messages, max_tokens)
-            parsed = parse_json(res)
-            if parsed and isinstance(parsed.get("positive"), list) and isinstance(parsed.get("negative"), list):
-                pos = list(dict.fromkeys(s for s in parsed["positive"] if s in all_states))
-                neg = list(dict.fromkeys(s for s in parsed["negative"] if s in all_states and s not in pos))
-                return {"positive": pos, "negative": neg}
-            raise ValueError("Malformed impact JSON")
-        except Exception as e:
-            logger.warning(f"Impact assessment LLM failed; falling back to keyword heuristics: {e}")
-            return classify_impact_by_keywords(transcript, all_states)
 
     async def _summarize_policy_title(self, text: str, driver: BaseLlmDriver) -> str:
         messages, max_tokens = prompts.build_title_prompt(text)

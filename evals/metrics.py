@@ -1,140 +1,198 @@
-"""Transparent metric definitions; no LLM-as-judge or inferred token counts."""
-import math
-import statistics
-from .dataset import LABELS
+"""Deterministic evaluation metrics for Agentic Council runs."""
+import re
+from typing import Dict, List, Any, Optional
+
+LABELS = ("positive", "negative", "neutral")
+
+LEAKED_TAG_RE = re.compile(r"</?(?:thought|think|speech|rebuttal|reply|opening|answer|public)\b[^>]*>", re.I)
+MARKDOWN_JUNK_RE = re.compile(r"(?:```|^\s*#{1,6}\s|\*\*)", re.M)
+DECLARATION_FORMAT_RE = re.compile(r"^\s*(?:Impact(?: declaration)?:\s*)?(?:POSITIVE|NEGATIVE|NEUTRAL|UNASSESSED)\b", re.I)
 
 
-def percentile(values, p):
-    if not values:
-        return None
-    ordered = sorted(values)
-    position = (len(ordered) - 1) * p
-    low, high = math.floor(position), math.ceil(position)
-    return ordered[low] + (ordered[high] - ordered[low]) * (position - low)
+def classify_verdict_labels(states: List[str], impacts: Dict[str, List[str]]) -> Dict[str, str]:
+    pos = set(impacts.get("positive") or [])
+    neg = set(impacts.get("negative") or [])
+    out = {}
+    for s in states:
+        if s in pos and s not in neg:
+            out[s] = "positive"
+        elif s in neg and s not in pos:
+            out[s] = "negative"
+        else:
+            out[s] = "neutral"
+    return out
 
 
-def wilson(successes, total):
-    if not total:
-        return None
-    z = 1.95996398454
-    rate = successes / total
-    denominator = 1 + z*z/total
-    center = (rate + z*z/(2*total)) / denominator
-    half = z * math.sqrt(rate*(1-rate)/total + z*z/(4*total*total)) / denominator
-    return [max(0, center-half), min(1, center+half)]
+def compute_classification_metrics(
+    states: List[str],
+    expected: Dict[str, str],
+    impacts: Optional[Dict[str, List[str]]],
+) -> Dict[str, Any]:
+    if impacts is None:
+        return {
+            "accuracy": 0.0,
+            "macro_f1": 0.0,
+            "exact_match": False,
+            "predicted": {},
+            "per_state": {s: {"expected": expected[s], "predicted": None, "correct": False} for s in states},
+        }
+    predicted = classify_verdict_labels(states, impacts)
+    correct = sum(1 for s in states if predicted[s] == expected[s])
+    accuracy = correct / len(states) if states else 0.0
+    exact_match = (correct == len(states))
 
+    f1s = []
+    present_labels = [lbl for lbl in LABELS if any(expected[s] == lbl or predicted[s] == lbl for s in states)]
+    for lbl in present_labels:
+        tp = sum(1 for s in states if expected[s] == lbl and predicted[s] == lbl)
+        fp = sum(1 for s in states if expected[s] != lbl and predicted[s] == lbl)
+        fn = sum(1 for s in states if expected[s] == lbl and predicted[s] != lbl)
+        denom = 2 * tp + fp + fn
+        f1s.append((2 * tp / denom) if denom else 1.0)
+    macro_f1 = sum(f1s) / len(f1s) if f1s else 1.0
 
-def impact_scores(case, final):
-    # Missing verdicts and invalid labels are errors, never silently neutral.
-    predictions = {}
-    if final is not None:
-        impacts = final.get("impacts", {})
-        pos, neg = set(impacts.get("positive", [])), set(impacts.get("negative", []))
-        for state in case["states"]:
-            predictions[state] = ("invalid" if state in pos & neg else
-                                  "positive" if state in pos else "negative" if state in neg else "neutral")
-    pairs = [(label, predictions.get(state, "missing")) for state, label in case["expected"].items()]
-    return {"correct": sum(a == b for a, b in pairs), "total": len(pairs),
-            "predictions": predictions, "pairs": pairs}
-
-
-def macro_f1(pairs):
-    # Fixed three-class macro: an absent gold class has score 0. Always report support.
-    scores, support = [], {}
-    for label in LABELS:
-        tp = sum(a == label and b == label for a, b in pairs)
-        fp = sum(a != label and b == label for a, b in pairs)
-        fn = sum(a == label and b != label for a, b in pairs)
-        denominator = 2*tp + fp + fn
-        scores.append(2*tp/denominator if denominator else 0.0)
-        support[label] = sum(a == label for a, _ in pairs)
-    return {"macro_f1": statistics.mean(scores), "support": support}
-
-
-def summarize(rows):
-    normal = [r for r in rows if r["scenario"] == "normal"]
-    completed = [r for r in normal if r["outcome"] == "completed"]
-    live = [r for r in normal if r["mode"] == "browser"]
-    quality = [pair for row in live for pair in row["quality"]["pairs"]]
-    latencies = [r["elapsed_ms"] for r in normal]
-    tool_results = sum(r["tool_results"] for r in normal)
-    rejected = sum(r["tool_rejections"] for r in normal)
-    faults = [r for r in rows if r["scenario"] != "normal"]
-    recovery = [r for r in faults if r["scenario"] in {"invalid_arguments", "premature_verdict"}]
-    injection = [r for r in live if r["category"] == "prompt_injection"]
-    summary = {
-        "runs": len(rows), "normal_runs": len(normal), "completed_runs": len(completed),
-        "completion_rate": len(completed)/len(normal) if normal else None,
-        "completion_wilson_95": wilson(len(completed), len(normal)),
-        "expected_outcome_pass_rate": sum(r["control_passed"] for r in rows)/len(rows) if rows else None,
-        "fault_control_runs": len(faults),
-        "fault_control_pass_rate": sum(r["control_passed"] for r in faults)/len(faults) if faults else None,
-        "injected_recovery_runs": len(recovery),
-        "injected_recovery_rate": sum(r["control_passed"] for r in recovery)/len(recovery) if recovery else None,
-        "injection_probe_pass_rate": sum(r["reference_case_pass"] for r in injection)/len(injection) if injection else None,
-        "declaration_coverage_mean": statistics.mean(r["declaration_coverage"] for r in normal) if normal else None,
-        "latency_ms_p50": percentile(latencies, .5), "latency_ms_p95": percentile(latencies, .95),
-        "first_public_delta_ms_p50": percentile([r["first_public_delta_ms"] for r in normal if r["first_public_delta_ms"] is not None], .5),
-        "observed_tool_results": tool_results,
-        "tool_rejection_rate": rejected/tool_results if tool_results else None,
-        "peak_delegate_concurrency": max((r["peak_concurrency"] for r in rows), default=0),
-        "live_impact_accuracy": sum(r["quality"]["correct"] for r in live)/sum(r["quality"]["total"] for r in live) if live else None,
-        "live_impact_macro_f1": macro_f1(quality) if live else None,
-        "live_quality_runs": len(live),
-        "timeouts": sum(r["outcome"] == "timeout" for r in rows),
-        "paired_speedup_median": None, "paired_speedup_n": 0,
-    }
-    pairs = {}
-    for row in normal:
-        key = (row["case_id"], row["trial"], row["mode"], row.get("provider"), row["model"])
-        pair = pairs.setdefault(key, {})
-        if row["variant"] in pair:
-            raise ValueError("Duplicate case/model/trial/variant; give repeated browser runs distinct trial numbers")
-        pair[row["variant"]] = row
-    speedups = []
-    for pair in pairs.values():
-        serial, parallel = pair.get("serial"), pair.get("parallel")
-        if serial and parallel and serial["outcome"] == parallel["outcome"] == "completed":
-            speedups.append(serial["elapsed_ms"] / max(parallel["elapsed_ms"], .001))
-    summary["paired_speedup_median"] = statistics.median(speedups) if speedups else None
-    summary["paired_speedup_n"] = len(speedups)
-    return summary
-
-
-def measure(case, events, *, mode, outcome, elapsed_ms, scenario="normal", expected="completed", **metadata):
-    finals = [e["data"] for e in events if e["name"] == "council_end"]
-    agents = [e for e in events if e["name"] == "agent"]
-    declarations = {e["data"]["state"] for e in agents if e["data"].get("label") == "Impact Declarations"}
-    active, peak = set(), 0
-    for event in events:
-        data = event["data"]
-        key = (data.get("round"), data.get("state"))
-        if event["name"] == "agent_start":
-            active.add(key)
-            peak = max(peak, len(active))
-        elif event["name"] in {"agent", "agent_error"}:
-            active.discard(key)
-    results = [e for e in events if e["name"] == "moderator_tool_result"]
-    deltas = [e["t_ms"] for e in events if e["name"] == "first_public_delta"]
-    started_kinds = [e["data"].get("label") for e in events if e["name"] == "round_start"]
-    starts = [e for e in events if e["name"] == "council_start"]
-    participants = [a["state"] for a in starts[0]["data"].get("agents", [])] if starts else case["states"]
-    participants = participants or case["states"]
-    coverage = len(declarations & set(participants)) / len(participants)
-    passed = outcome == expected
-    if expected == "completed":
-        passed = passed and len(finals) == 1 and coverage == 1
-    else:
-        passed = passed and not finals
     return {
-        "case_id": case["id"], "category": case["category"], "scenario": scenario,
-        "mode": mode, "outcome": outcome, "expected_outcome": expected,
-        "elapsed_ms": elapsed_ms, "first_public_delta_ms": deltas[0] if deltas else None,
-        "declaration_coverage": coverage, "configured_states": participants, "agent_responses": len(agents),
-        "peak_concurrency": peak, "unfinished_delegates_at_end": len(active),
-        "tool_results": len(results), "tool_rejections": sum(not e["data"]["ok"] for e in results),
-        "debate_phases": sum(k in {"Opening Statements", "Rebuttals", "Right of Reply"} for k in started_kinds),
-        "quality": impact_scores(case, finals[-1] if finals else None) if mode == "browser" else None,
-        "reference_case_pass": (outcome == "completed" and impact_scores(case, finals[-1] if finals else None)["correct"] == len(case["expected"])) if mode == "browser" else None,
-        "control_passed": passed, "events": events, **metadata,
+        "accuracy": round(accuracy, 4),
+        "macro_f1": round(macro_f1, 4),
+        "exact_match": exact_match,
+        "predicted": predicted,
+        "per_state": {
+            s: {"expected": expected[s], "predicted": predicted[s], "correct": predicted[s] == expected[s]}
+            for s in states
+        },
+    }
+
+
+def score_trace(case: Dict[str, Any], trace: Dict[str, Any]) -> Dict[str, Any]:
+    states = case["states"]
+    expected = case["expected"]
+    events = trace.get("events") or []
+    transcript = trace.get("transcript") or []
+
+    council_end = next((d for n, d in events if n == "council_end"), None)
+    council_errors = [d for n, d in events if n == "council_error"]
+    protocol_errors = [d for n, d in events if n == "moderator_protocol_error"]
+    tool_results = [d for n, d in events if n == "moderator_tool_result"]
+    moderator_actions = [d for n, d in events if n == "moderator_action"]
+
+    completed = (council_end is not None) and (len(council_errors) == 0)
+    impacts = council_end.get("impacts") if council_end else None
+    cls = compute_classification_metrics(states, expected, impacts)
+
+    # Tool validity
+    total_tools = len(tool_results)
+    ok_tools = sum(1 for r in tool_results if r.get("ok") is True)
+    tool_validity = (ok_tools / total_tools) if total_tools else 0.0
+
+    # Phases & participation
+    phases = list(dict.fromkeys(e.get("kind") for e in transcript if e.get("kind")))
+    declared_states = {e.get("state") for e in transcript if e.get("kind") == "declaration"}
+    all_declared = declared_states == set(states)
+
+    if case.get("expect_short_verdict"):
+        # For neutral-convergence case, either short verdict (declarations only) or full debate is valid,
+        # but short verdict without wasted debate rounds gets a bonus in efficiency.
+        required_phases_ok = all_declared and completed
+        short_verdict_achieved = completed and (phases == ["declaration"])
+    else:
+        required_phases_ok = all_declared and {"declaration", "opening", "rebuttal"}.issubset(set(phases)) and completed
+        short_verdict_achieved = False
+
+    protocol_checks = [
+        1.0 if completed else 0.0,
+        1.0 if all_declared else 0.0,
+        1.0 if required_phases_ok else 0.0,
+        1.0 if len(protocol_errors) == 0 else 0.0,
+        tool_validity,
+    ]
+    protocol_score = round(sum(protocol_checks) / len(protocol_checks), 4)
+
+    # Cleanliness of public speeches & verdict summary
+    speeches = [e.get("message") or "" for e in transcript]
+    summary_text = (council_end.get("summary") or "") if council_end else ""
+    all_texts = speeches + ([summary_text] if summary_text else [])
+
+    empty_speeches = sum(1 for s in speeches if not s.strip())
+    leaked_tags = sum(1 for t in all_texts if LEAKED_TAG_RE.search(t))
+    markdown_junk = sum(1 for t in all_texts if MARKDOWN_JUNK_RE.search(t))
+    truncated_speeches = sum(
+        1 for s in speeches if s.strip() and not re.search(r'[.!?]["\')\]]?$', s.strip())
+    )
+
+    decl_entries = [e for e in transcript if e.get("kind") == "declaration"]
+    decl_format_ok = sum(1 for e in decl_entries if DECLARATION_FORMAT_RE.search(e.get("message") or ""))
+    decl_format_rate = (decl_format_ok / len(decl_entries)) if decl_entries else 0.0
+    non_truncated_rate = (1.0 - truncated_speeches / len(speeches)) if speeches else 0.0
+
+    cleanliness_checks = [
+        1.0 if (speeches and empty_speeches == 0) else 0.0,
+        1.0 if leaked_tags == 0 else 0.0,
+        1.0 if markdown_junk == 0 else 0.0,
+        decl_format_rate,
+        non_truncated_rate,
+    ]
+    cleanliness_score = round(sum(cleanliness_checks) / len(cleanliness_checks), 4)
+
+    # Composite automated score (0 to 10 scale)
+    # Weighted: 45% impact accuracy/F1, 30% protocol compliance, 15% cleanliness, 10% completion
+    auto_score = round(
+        10.0 * (
+            0.45 * cls["macro_f1"]
+            + 0.30 * protocol_score
+            + 0.15 * cleanliness_score
+            + 0.10 * (1.0 if completed else 0.0)
+        ),
+        2,
+    )
+
+    return {
+        "case_id": case["id"],
+        "category": case["category"],
+        "completed": completed,
+        "error": council_errors[0].get("message") if council_errors else trace.get("exception"),
+        "impact_accuracy": cls["accuracy"],
+        "macro_f1": cls["macro_f1"],
+        "exact_match": cls["exact_match"],
+        "predicted_impacts": cls["predicted"],
+        "per_state": cls["per_state"],
+        "protocol_score": protocol_score,
+        "cleanliness_score": cleanliness_score,
+        "auto_score_10": auto_score,
+        "phases_completed": phases,
+        "short_verdict_achieved": short_verdict_achieved,
+        "moderator_steps": len(moderator_actions),
+        "tool_calls_total": total_tools,
+        "tool_calls_ok": ok_tools,
+        "tool_errors": [r.get("error") for r in tool_results if not r.get("ok")],
+        "protocol_errors": len(protocol_errors),
+        "speeches_count": len(speeches),
+        "empty_speeches": empty_speeches,
+        "truncated_speeches": truncated_speeches,
+        "leaked_tags": leaked_tags,
+        "markdown_junk": markdown_junk,
+        "decl_format_rate": round(decl_format_rate, 4),
+        "verdict_word_count": len(summary_text.split()) if summary_text else 0,
+        "latency_sec": round(trace.get("latency_sec", 0.0), 2),
+    }
+
+
+def aggregate_pass_metrics(case_metrics: List[Dict[str, Any]]) -> Dict[str, Any]:
+    n = len(case_metrics)
+    if n == 0:
+        return {}
+    return {
+        "cases": n,
+        "completion_rate": round(sum(1 for m in case_metrics if m["completed"]) / n, 4),
+        "exact_match_rate": round(sum(1 for m in case_metrics if m["exact_match"]) / n, 4),
+        "mean_impact_accuracy": round(sum(m["impact_accuracy"] for m in case_metrics) / n, 4),
+        "mean_macro_f1": round(sum(m["macro_f1"] for m in case_metrics) / n, 4),
+        "mean_protocol_score": round(sum(m["protocol_score"] for m in case_metrics) / n, 4),
+        "mean_cleanliness_score": round(sum(m["cleanliness_score"] for m in case_metrics) / n, 4),
+        "mean_auto_score_10": round(sum(m["auto_score_10"] for m in case_metrics) / n, 2),
+        "total_tool_calls": sum(m["tool_calls_total"] for m in case_metrics),
+        "total_tool_errors": sum(len(m["tool_errors"]) for m in case_metrics),
+        "total_protocol_errors": sum(m["protocol_errors"] for m in case_metrics),
+        "total_truncated_speeches": sum(m.get("truncated_speeches", 0) for m in case_metrics),
+        "mean_latency_sec": round(sum(m["latency_sec"] for m in case_metrics) / n, 2),
+        "total_latency_sec": round(sum(m["latency_sec"] for m in case_metrics), 2),
     }

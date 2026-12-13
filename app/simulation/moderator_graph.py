@@ -29,9 +29,9 @@ class CouncilTask(BaseModel):
 
 class Verdict(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    summary: str = Field(min_length=1, max_length=1200, description="Public synthesis in at most 80 words, supported by the original policy and completed evidence.")
-    positive: list[str]
-    negative: list[str]
+    summary: str = Field(min_length=1, max_length=1200, description="Public synthesis in at most 80 words using full state names (no abbreviations), supported by the original policy and completed evidence.")
+    positive: list[str] = Field(description="States with clear net positive impact ONLY. Omit neutral or unaddressed states; pass [] if none.")
+    negative: list[str] = Field(description="States with clear net negative impact ONLY. Omit neutral or unaddressed states; pass [] if none.")
 
 
 def tool_schema(name, description, model):
@@ -79,7 +79,7 @@ class ModeratorGraph:
         self.next_round = 0
         self.invalid_batches = 0
         self.max_steps = getattr(orchestrator.config, "moderator_max_steps", 16)
-        self.semaphore = asyncio.Semaphore(getattr(orchestrator.config, "council_concurrency", 6))
+        self.concurrency = max(1, int(getattr(orchestrator.config, "council_concurrency", 6)))
         self.council = self._build_council()
         graph = StateGraph(ModeratorState)
         graph.add_node("moderator", self._moderate)
@@ -98,25 +98,28 @@ class ModeratorGraph:
 
     async def _delegate(self, job):
         owner = self.owner
-        async with self.semaphore:
-            owner._raise_if_cancelled()
-            agent, kind, story, transcript = (job[k] for k in ("agent", "kind", "story", "transcript"))
-            transcript = self._evidence_view(transcript)
-            if kind == "declaration":
-                messages, tokens = prompts.build_impact_prompt(agent, story)
-            elif kind == "opening":
-                declarations = [e for e in transcript if e.get("kind") == "declaration"]
-                messages, tokens = prompts.build_opening_prompt(agent, story, declarations)
-            elif kind == "rebuttal":
-                messages, tokens = prompts.build_rebuttal_prompt(agent, story, transcript)
-            else:
-                messages, tokens = prompts.build_reply_prompt(agent, story, transcript)
-            messages[0] = {**messages[0], "content": messages[0]["content"] +
-                           "\nSession moderator's assignment: " + job["mandate"]}
-            message = await owner._agent_speak(agent, messages, min(tokens, 768), job["round"], LABELS[kind])
-            return {"entries": [{"agent": agent["name"], "state": agent["state"],
-                                 "message": message, "round": job["round"],
-                                 "kind": kind, "label": LABELS[kind]}]}
+        owner._raise_if_cancelled()
+        agent, kind, story, transcript = (job[k] for k in ("agent", "kind", "story", "transcript"))
+        transcript = self._evidence_view(transcript)
+        if kind == "declaration":
+            messages, tokens = prompts.build_impact_prompt(agent, story)
+        elif kind == "opening":
+            declarations = [e for e in transcript if e.get("kind") == "declaration"]
+            messages, tokens = prompts.build_opening_prompt(
+                agent, story, declarations, options={"active_states": list(self.by_state)}
+            )
+        elif kind == "rebuttal":
+            messages, tokens = prompts.build_rebuttal_prompt(
+                agent, story, transcript, options={"active_states": list(self.by_state)}
+            )
+        else:
+            messages, tokens = prompts.build_reply_prompt(agent, story, transcript)
+        messages[0] = {**messages[0], "content": messages[0]["content"] +
+                       "\nSession moderator's assignment: " + job["mandate"]}
+        message = await owner._agent_speak(agent, messages, min(tokens, 2048), job["round"], LABELS[kind])
+        return {"entries": [{"agent": agent["name"], "state": agent["state"],
+                             "message": message, "round": job["round"],
+                             "kind": kind, "label": LABELS[kind]}]}
 
     def _allowed_kinds(self, transcript):
         kinds = {e.get("kind") for e in transcript}
@@ -143,7 +146,7 @@ class ModeratorGraph:
     def _neutral_convergence(self, transcript):
         declarations = [e for e in transcript if e.get("kind") == "declaration"]
         return ({e["state"] for e in declarations} == set(self.by_state) and all(
-            re.match(r"^\s*(?:impact(?: declaration)?):?\s*(?:NEUTRAL|UNASSESSED)\b", e["message"], re.I)
+            re.match(r"^\s*(?:(?:impact(?:\s+declaration)?)\s*:\s*)?(?:NEUTRAL|UNASSESSED)\b", e["message"], re.I)
             for e in declarations))
 
     async def _moderate(self, state):
@@ -174,7 +177,11 @@ class ModeratorGraph:
                         f"these still-unheard states: {json.dumps(missing)}.")
         elif allowed in (["opening"], ["rebuttal"]):
             if self._neutral_convergence(state["transcript"]):
-                guidance = "All completed declarations are neutral or unassessed. You may publish a concise no-material-impact verdict, or commission focused discussion if evidence is insufficient."
+                guidance = (
+                    "All completed declarations are explicitly NEUTRAL or UNASSESSED. "
+                    "Publish a concise no-material-impact verdict now using publish_verdict with positive=[] and negative=[], "
+                    "unless concrete evidence is missing."
+                )
             else:
                 available_tools = available_tools[:1]
                 guidance = f"Next phase: {allowed[0]}. Choose at most {self._panel_limit(allowed[0])} relevant states, not the whole roster. Assign a focused evidence-based task. Do not repeat prior phases."
@@ -212,7 +219,7 @@ class ModeratorGraph:
                     "context_note": "Evidence excerpts may be clipped; do not invent omitted content. Original policy facts remain authoritative."}
         message = await self.owner._active_driver().complete_tools(
             [state["messages"][0], {"role": "user", "content": json.dumps(snapshot)}, runtime],
-            available_tools, max_tokens=1024,
+            available_tools, max_tokens=1536,
         )
         self.owner._raise_if_cancelled()
         calls = message.get("tool_calls") or []
@@ -356,7 +363,10 @@ class ModeratorGraph:
         jobs = [{"agent": self.by_state[s], "kind": task.kind, "story": self.story,
                  "transcript": transcript, "mandate": task.mandate, "round": round_id}
                 for s in task.states]
-        result = await self.council.ainvoke({"jobs": jobs, "entries": []})
+        result = await self.council.ainvoke(
+            {"jobs": jobs, "entries": []},
+            config={"max_concurrency": self.concurrency},
+        )
         owner._raise_if_cancelled()
         entries = result["entries"]
         owner.sse.broadcast("round_complete", {"round": round_id, "label": LABELS[task.kind], "count": len(entries)})

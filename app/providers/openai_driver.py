@@ -124,10 +124,11 @@ class OpenAiDriver(BaseLlmDriver):
         stream: bool = False,
     ) -> Dict[str, Any]:
         target_model = options.get("model") or self.model
+        default_temp = 0.4 if self.provider == "lmstudio" else 0.6
         body: Dict[str, Any] = {
             "model": target_model,
             "messages": messages,
-            "temperature": options.get("temperature", 0.7),
+            "temperature": options.get("temperature", default_temp),
         }
         if stream:
             body["stream"] = True

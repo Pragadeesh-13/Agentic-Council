@@ -1,7 +1,7 @@
 import re
 
 NON_SPEAKER_HEADERS = re.compile(
-    r"^\s*(?:Note|Warning|Caution|Important|Notice|However|Therefore|Summary|Verdict|Clause|Section)\s*:",
+    r"^\s*(?:Impact|Evidence|Note|Warning|Caution|Important|Notice|However|Therefore|Summary|Verdict|Clause|Section)\s*:",
     re.IGNORECASE,
 )
 

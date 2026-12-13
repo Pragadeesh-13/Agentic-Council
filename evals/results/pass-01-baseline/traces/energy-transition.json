@@ -1,0 +1,693 @@
+{
+  "case": {
+    "id": "energy-transition",
+    "category": "mixed-tradeoffs",
+    "title": "Targeted Clean Energy Transition",
+    "states": [
+      "Tamil Nadu",
+      "Gujarat",
+      "Punjab",
+      "Assam"
+    ],
+    "policy": "Closed-world policy brief. Use ONLY these stipulated net effects: Tamil Nadu gains funded renewable manufacturing jobs. Gujarat gains funded solar grid transmission contracts. Punjab loses coal power tax revenue with no compensating grants. Assam loses refinery employment with no compensating grants. The policy phases out coal over ten years. Treat stated gains as positive and stated uncompensated losses as negative. Do not invent additional effects.",
+    "expected": {
+      "Tamil Nadu": "positive",
+      "Gujarat": "positive",
+      "Punjab": "negative",
+      "Assam": "negative"
+    },
+    "expect_short_verdict": false
+  },
+  "model": "google/gemma-4-e4b",
+  "base_url": "http://localhost:1234/v1",
+  "provider": "lmstudio",
+  "timestamp": "2026-12-13T12:21:19.188827+00:00",
+  "ok": true,
+  "exception": null,
+  "latency_sec": 102.51,
+  "transcript": [
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "POSITIVE. Evidence: Tamil Nadu gains funded renewable manufacturing jobs.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "POSITIVE. Evidence: Gujarat gains funded solar grid transmission contracts.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "NEGATIVE. Evidence: Punjab loses coal power tax revenue with no compensating grants.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "NEGATIVE. Evidence: Assam loses refinery employment with no compensating grants.",
+      "round": 0,
+      "kind": "declaration",
+      "label": "Impact Declarations"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "This transition, while touted as clean, disproportionately targets established livelihoods, leaving states like Punjab facing lost coal tax revenue without any compensating support. We see a focus on massive industrial gains in places like Tamil Nadu, but this cannot come at the expense of our agricultural backbone or stable rural employment. The priorities must remain with empowering our farmers and securing sustainable income for every village, not just large urban power hubs.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "This clean energy transition is vital for India’s self-reliance and national integration, ensuring our economic future remains robust against global volatility. While we understand the challenges faced by states like Assam regarding refinery employment, the massive opportunities in grid modernization—as evident by Gujarat's gains in solar transmission contracts—will drive unparalleled growth across our borders. We must embrace this shift to solidify energy security and maintain India’s status as a global power.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "Tamil Nadu welcomes the focus on renewable energy manufacturing and job creation within our borders, which aligns with our industrial growth agenda. However, mere policy declaration is insufficient; we must ensure that states like Punjab, facing uncompensated tax losses, are given robust financial security alongside any transition framework. We support this shift only if implementation allows Tamil Nadu full state autonomy to guide the electronics and manufacturing sectors.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Gujarat Council",
+      "state": "Gujarat",
+      "message": "Gujarat's acquisition of funded solar grid transmission contracts proves that our state remains the vanguard of India's energy transition model, complementing Tamil Nadu’s exciting growth in renewable manufacturing jobs. This necessary shift away from outdated fuels is crucial for national economic buoyancy and attracting private investment. While structural adjustments are challenging, this policy ensures a cleaner, more robust infrastructure backbone for all progressive states like Gujarat to lead on the global stage.",
+      "round": 1,
+      "kind": "opening",
+      "label": "Opening Statements"
+    },
+    {
+      "agent": "Punjab Council",
+      "state": "Punjab",
+      "message": "\"Gujarat's acquisition of funded",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Assam Council",
+      "state": "Assam",
+      "message": "\"This transition, while touted as clean, disproportionately targets established livelihoods...\" This claim ignores that India's energy security—critical for our borders and national integration—requires a fundamental structural shift away from outdated fuels",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    },
+    {
+      "agent": "Tamil Nadu Council",
+      "state": "Tamil Nadu",
+      "message": "The argument that this transition \"disproportionately targets established livelihoods, leaving states like Punjab facing lost coal tax revenue without any compensating grants\" fails to account for structural modernization. The gains in renewable manufacturing jobs seen in Tamil Nadu and grid contracts in Gujarat represent a fundamental shift toward high-value industrial ecosystems. Structural mitigation is achieved by channeling resources into establishing new electronics and advanced manufacturing supply chains, ensuring that the future economic backbone is built on diversified, non-fossil fuel employment rather than relying solely on legacy tax revenues.",
+      "round": 2,
+      "kind": "rebuttal",
+      "label": "Rebuttals"
+    }
+  ],
+  "verdict": {
+    "round": 3,
+    "summary": "The policy mandates a ten-year coal phase-out, generating funded renewable manufacturing jobs in Tamil Nadu and solar grid contracts in Gujarat. While proponents emphasize national energy security and industrial growth, critics highlight uncompensated losses for Punjab (coal tax revenue) and Assam (refinery employment), demanding robust structural support to mitigate livelihood impacts.",
+    "impacts": {
+      "positive": [
+        "Tamil Nadu",
+        "Gujarat"
+      ],
+      "negative": [
+        "Punjab",
+        "Assam"
+      ]
+    }
+  },
+  "events": [
+    [
+      "council_start",
+      {
+        "story": {
+          "title": "Targeted Clean Energy Transition",
+          "url": ""
+        },
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          }
+        ],
+        "orchestration": "langgraph",
+        "autonomous": true,
+        "concurrency_limit": 4,
+        "decision_limit": 12
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ],
+        "calls": [
+          {
+            "id": "2Pk005z2LHEdswNSs0GjJQbTeluYH5TP",
+            "tool": "run_declaration_council",
+            "arguments": "{\"mandate\":\"The policy phases out coal over ten years, stipulating funded renewable manufacturing job gains for Tamil Nadu, funded solar grid transmission contract gains for Gujarat, and uncompensated losses of coal power tax revenue for Punjab and refinery employment for Assam. Delegates must declare the impact on their state based ONLY on these stipulated net effects.\",\"states\":[\"Tamil Nadu\",\"Gujarat\",\"Punjab\",\"Assam\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4,
+        "order": [
+          "Tamil Nadu",
+          "Gujarat",
+          "Punjab",
+          "Assam"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 0,
+        "message": "The policy phases out coal over ten years, stipulating funded renewable manufacturing job gains for Tamil Nadu, funded solar grid transmission contract gains for Gujarat, and uncompensated losses of coal power tax revenue for Punjab and refinery employment for Assam. Delegates must declare the impact on their state based ONLY on these stipulated net effects."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "POSITIVE. Evidence: Gujarat gains funded solar grid transmission contracts.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "POSITIVE. Evidence: Tamil Nadu gains funded renewable manufacturing jobs.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "NEGATIVE. Evidence: Assam loses refinery employment with no compensating grants.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 0,
+        "label": "Impact Declarations",
+        "message": "NEGATIVE. Evidence: Punjab loses coal power tax revenue with no compensating grants.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 0,
+        "label": "Impact Declarations",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "2Pk005z2LHEdswNSs0GjJQbTeluYH5TP",
+        "tool": "run_declaration_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ],
+        "calls": [
+          {
+            "id": "nX3WYkJUzMpjCnJbcM02DCakrcNJ1EGi",
+            "tool": "run_opening_council",
+            "arguments": "{\"mandate\":\"Detail the specific economic mechanisms and timelines required to realize or mitigate your stated net effect. For positive effects, detail job creation pathways; for negative effects, propose immediate compensatory measures.\",\"states\":[\"Punjab\",\"Assam\",\"Tamil Nadu\",\"Gujarat\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "panel_selected",
+      {
+        "round": 1,
+        "selected": [
+          "Punjab",
+          "Assam",
+          "Tamil Nadu",
+          "Gujarat"
+        ],
+        "benched": []
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4,
+        "order": [
+          "Punjab",
+          "Assam",
+          "Tamil Nadu",
+          "Gujarat"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 1,
+        "message": "Detail the specific economic mechanisms and timelines required to realize or mitigate your stated net effect. For positive effects, detail job creation pathways; for negative effects, propose immediate compensatory measures."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This clean energy transition is vital for India’s self-reliance and national integration, ensuring our economic future remains robust against global volatility. While we understand the challenges faced by states like Assam regarding refinery employment, the massive opportunities in grid modernization—as evident by Gujarat's gains in solar transmission contracts—will drive unparalleled growth across our borders. We must embrace this shift to solidify energy security and maintain India’s status as a global power.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Gujarat Council",
+        "state": "Gujarat",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "Gujarat's acquisition of funded solar grid transmission contracts proves that our state remains the vanguard of India's energy transition model, complementing Tamil Nadu’s exciting growth in renewable manufacturing jobs. This necessary shift away from outdated fuels is crucial for national economic buoyancy and attracting private investment. While structural adjustments are challenging, this policy ensures a cleaner, more robust infrastructure backbone for all progressive states like Gujarat to lead on the global stage.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "Tamil Nadu welcomes the focus on renewable energy manufacturing and job creation within our borders, which aligns with our industrial growth agenda. However, mere policy declaration is insufficient; we must ensure that states like Punjab, facing uncompensated tax losses, are given robust financial security alongside any transition framework. We support this shift only if implementation allows Tamil Nadu full state autonomy to guide the electronics and manufacturing sectors.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 1,
+        "label": "Opening Statements",
+        "message": "This transition, while touted as clean, disproportionately targets established livelihoods, leaving states like Punjab facing lost coal tax revenue without any compensating support. We see a focus on massive industrial gains in places like Tamil Nadu, but this cannot come at the expense of our agricultural backbone or stable rural employment. The priorities must remain with empowering our farmers and securing sustainable income for every village, not just large urban power hubs.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 1,
+        "label": "Opening Statements",
+        "count": 4
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "nX3WYkJUzMpjCnJbcM02DCakrcNJ1EGi",
+        "tool": "run_opening_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ],
+        "calls": [
+          {
+            "id": "rkqc7XVQgYfr8TLVXD0O8rdJUwJL0nMX",
+            "tool": "run_rebuttal_council",
+            "arguments": "{\"mandate\":\"Rebut the claims regarding the adequacy of compensation for lost revenue and employment, specifically addressing how the policy's stated gains in renewable infrastructure (Tamil Nadu/Gujarat) offset the uncompensated losses experienced by Punjab and Assam. Focus on structural mitigation strategies rather than mere financial transfers.\",\"states\":[\"Punjab\",\"Assam\",\"Tamil Nadu\"]}"
+          }
+        ]
+      }
+    ],
+    [
+      "rebuttal_selected",
+      {
+        "round": 2,
+        "rebuttal_panel": [
+          "Punjab",
+          "Assam",
+          "Tamil Nadu"
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3,
+        "order": [
+          "Punjab",
+          "Assam",
+          "Tamil Nadu"
+        ],
+        "autonomous": true
+      }
+    ],
+    [
+      "system",
+      {
+        "round": 2,
+        "message": "Rebut the claims regarding the adequacy of compensation for lost revenue and employment, specifically addressing how the policy's stated gains in renewable infrastructure (Tamil Nadu/Gujarat) offset the uncompensated losses experienced by Punjab and Assam. Focus on structural mitigation strategies rather than mere financial transfers."
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent_start",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "show_reasoning": false
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Tamil Nadu Council",
+        "state": "Tamil Nadu",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "The argument that this transition \"disproportionately targets established livelihoods, leaving states like Punjab facing lost coal tax revenue without any compensating grants\" fails to account for structural modernization. The gains in renewable manufacturing jobs seen in Tamil Nadu and grid contracts in Gujarat represent a fundamental shift toward high-value industrial ecosystems. Structural mitigation is achieved by channeling resources into establishing new electronics and advanced manufacturing supply chains, ensuring that the future economic backbone is built on diversified, non-fossil fuel employment rather than relying solely on legacy tax revenues.",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Assam Council",
+        "state": "Assam",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "\"This transition, while touted as clean, disproportionately targets established livelihoods...\" This claim ignores that India's energy security—critical for our borders and national integration—requires a fundamental structural shift away from outdated fuels",
+        "reasoning": ""
+      }
+    ],
+    [
+      "agent",
+      {
+        "agent": "Punjab Council",
+        "state": "Punjab",
+        "round": 2,
+        "label": "Rebuttals",
+        "message": "\"Gujarat's acquisition of funded",
+        "reasoning": ""
+      }
+    ],
+    [
+      "round_complete",
+      {
+        "round": 2,
+        "label": "Rebuttals",
+        "count": 3
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "rkqc7XVQgYfr8TLVXD0O8rdJUwJL0nMX",
+        "tool": "run_rebuttal_council",
+        "ok": true,
+        "error": null
+      }
+    ],
+    [
+      "moderator_action",
+      {
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ],
+        "calls": [
+          {
+            "id": "fu4AXfklpk704JCkfrPSgwxl0HpgVrQq",
+            "tool": "publish_verdict",
+            "arguments": "{\"negative\":[\"Punjab\",\"Assam\"],\"positive\":[\"Tamil Nadu\",\"Gujarat\"],\"summary\":\"The policy mandates a ten-year coal phase-out, generating funded renewable manufacturing jobs in Tamil Nadu and solar grid contracts in Gujarat. While proponents emphasize national energy security and industrial growth, critics highlight uncompensated losses for Punjab (coal tax revenue) and Assam (refinery employment), demanding robust structural support to mitigate livelihood impacts.\"}"
+          }
+        ]
+      }
+    ],
+    [
+      "round_start",
+      {
+        "round": 3,
+        "label": "Verdict",
+        "count": 0,
+        "autonomous": true
+      }
+    ],
+    [
+      "council_end",
+      {
+        "round": 3,
+        "summary": "The policy mandates a ten-year coal phase-out, generating funded renewable manufacturing jobs in Tamil Nadu and solar grid contracts in Gujarat. While proponents emphasize national energy security and industrial growth, critics highlight uncompensated losses for Punjab (coal tax revenue) and Assam (refinery employment), demanding robust structural support to mitigate livelihood impacts.",
+        "impacts": {
+          "positive": [
+            "Tamil Nadu",
+            "Gujarat"
+          ],
+          "negative": [
+            "Punjab",
+            "Assam"
+          ]
+        }
+      }
+    ],
+    [
+      "moderator_tool_result",
+      {
+        "call_id": "fu4AXfklpk704JCkfrPSgwxl0HpgVrQq",
+        "tool": "publish_verdict",
+        "ok": true,
+        "error": null
+      }
+    ]
+  ],
+  "metrics": {
+    "case_id": "energy-transition",
+    "category": "mixed-tradeoffs",
+    "completed": true,
+    "error": null,
+    "impact_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "exact_match": true,
+    "predicted_impacts": {
+      "Tamil Nadu": "positive",
+      "Gujarat": "positive",
+      "Punjab": "negative",
+      "Assam": "negative"
+    },
+    "per_state": {
+      "Tamil Nadu": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Gujarat": {
+        "expected": "positive",
+        "predicted": "positive",
+        "correct": true
+      },
+      "Punjab": {
+        "expected": "negative",
+        "predicted": "negative",
+        "correct": true
+      },
+      "Assam": {
+        "expected": "negative",
+        "predicted": "negative",
+        "correct": true
+      }
+    },
+    "protocol_score": 1.0,
+    "cleanliness_score": 1.0,
+    "auto_score_10": 10.0,
+    "phases_completed": [
+      "declaration",
+      "opening",
+      "rebuttal"
+    ],
+    "short_verdict_achieved": false,
+    "moderator_steps": 4,
+    "tool_calls_total": 4,
+    "tool_calls_ok": 4,
+    "tool_errors": [],
+    "protocol_errors": 0,
+    "speeches_count": 11,
+    "empty_speeches": 0,
+    "leaked_tags": 0,
+    "markdown_junk": 0,
+    "decl_format_rate": 1.0,
+    "verdict_word_count": 51,
+    "latency_sec": 102.51
+  }
+}
