@@ -1,0 +1,711 @@
+{
+  "base_url": "http://localhost:1234/v1",
+  "browser_errors": [],
+  "capture_integrity": true,
+  "case_id": "broadband-fund",
+  "case_snapshot": {
+    "category": "tradeoffs",
+    "expected": {
+      "Assam": "positive",
+      "Delhi": "neutral",
+      "Maharashtra": "negative",
+      "Uttar Pradesh": "positive"
+    },
+    "id": "broadband-fund",
+    "policy": "Fictional closed-world brief: Uttar Pradesh and Assam gain fully funded rural broadband with stipulated positive net benefits. Delhi experiences no change. Maharashtra pays an uncompensated contribution whose stipulated net effect is negative. These net effects already include all costs and benefits. Debate fairness using only these facts.",
+    "states": [
+      "Uttar Pradesh",
+      "Assam",
+      "Delhi",
+      "Maharashtra"
+    ],
+    "title": "Rural broadband fund"
+  },
+  "dataset_match": true,
+  "dataset_version": "1.0",
+  "elapsed_ms": 159857.89999999106,
+  "evaluator_stop": {
+    "active_ms": 120038.9999999851,
+    "reason": "Active-time observation cap"
+  },
+  "events": [
+    {
+      "data": {
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "autonomous": true,
+        "concurrency_limit": 6,
+        "decision_limit": 16,
+        "orchestration": "langgraph",
+        "story": {
+          "title": "Funding net benefits",
+          "url": ""
+        }
+      },
+      "name": "council_start",
+      "t_ms": 823.3999999910593
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"states\":[\"Tamil Nadu\",\"Delhi\",\"Kerala\",\"Assam\",\"Punjab\",\"Karnataka\",\"Maharashtra\",\"Uttar Pradesh\",\"West Bengal\",\"Gujarat\"],\"mandate\":\"Fictional closed-world brief: Uttar Pradesh and Assam gain fully funded rural broadband with stipulated positive net benefits. Delhi experiences no change. Maharashtra pays an uncompensated contribution whose stipulated net effect is negative. These net effects already include all costs and benefits.\"}",
+            "id": "165526400",
+            "tool": "run_declaration_council"
+          }
+        ],
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 3432.8999999910593
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Impact Declarations",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 0
+      },
+      "name": "round_start",
+      "t_ms": 3442
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 3498.8999999910593
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 3499.0999999940395
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 3502
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 3504.3999999910593
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 3507.3999999910593
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 3507.5
+    },
+    {
+      "data": {},
+      "name": "first_public_delta",
+      "t_ms": 5214.79999999702
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEGATIVE  \nEVIDENCE: The policy is explicitly stated to have a stipulated net effect that results in negative impacts for Delhi.",
+        "round": 0,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 6220.0999999940395
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 6249.699999988079
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEUTRAL\nEVIDENCE: The stipulated net benefits in Uttar Pradesh and Assam are not addressed, nor is Delhi or Maharashtra included within the scope of Tamil Nadu's specific economic outcome analysis.",
+        "round": 0,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 6347.5999999940395
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 6356.5999999940395
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "message": "NEUTRAL\nEvidence: The policy affects Kerala by stipulating that Uttar Pradesh and Assam gain fully funded rural broadband while Delhi experiences no change, thereby causing a net negative effect for Maharashtra but leaving an unspecified positive impact for Kerala itself.",
+        "round": 0,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 7498.399999991059
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 7500.699999988079
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: POSITIVE  \nEVIDENCE: The stipulated positive net benefits for Uttar Pradesh and Assam, combined with the established context that rural broadband is a primary driver of economic productivity in India, result in a net positive impact on the state's economy.",
+        "round": 0,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 8135.5999999940395
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 8135.5999999940395
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEGATIVE\nEVIDENCE: The policy imposes an uncompensated contribution, explicitly stipulated to have a negative net effect on the state's economy.",
+        "round": 0,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 9939.79999999702
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: POSITIVE\nEVIDENCE: Uttar Pradesh and Assam are identified in the brief as entities gaining fully funded rural broadband, which is the only condition where explicit net benefits are stipulated for positive changes to the state's economy.",
+        "round": 0,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 10057.5
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "message": "NEUTRAL for the addressed states.\nEvidence: The provided brief discusses Uttar Pradesh, Assam, Delhi, and Maharashtra; these states (Karnataka is not mentioned in the brief) are not addressed by the submission regarding economy-specific impacts.",
+        "round": 0,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 11287
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: POSITIVE\nEVIDENCE: The policy explicitly grants Uttar Pradesh fully funded rural broadband with stipulated positive net benefits, which directly enhances economic activity by facilitating connectivity and improving infrastructure.",
+        "round": 0,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 11399.29999999702
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEUTRAL\nEVIDENCE: West Bengal's economy remains affected by the stipulated policy net effects, but no specific economic impacts regarding Uttar Pradesh, Assam, or Maharashtra are described in the provided text.",
+        "round": 0,
+        "state": "West Bengal"
+      },
+      "name": "agent",
+      "t_ms": 13782.699999988079
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "message": "NEUTRAL. The provided brief explicitly states that Uttar Pradesh and Assam gain benefits, whereas Delhi experiences no change, and Maharashtra pays an uncompensated contribution with a stipulated net effect that includes all costs and benefits. The brief explicitly omits any information or data related to Gujarat, making it impossible to determine the specific impact on Gujarate economy based solely on this text.",
+        "round": 0,
+        "state": "Gujarat"
+      },
+      "name": "agent",
+      "t_ms": 14767.79999999702
+    },
+    {
+      "data": {
+        "count": 10,
+        "label": "Impact Declarations",
+        "round": 0
+      },
+      "name": "round_complete",
+      "t_ms": 14862.29999999702
+    },
+    {
+      "data": {
+        "call_id": "165526400",
+        "error": null,
+        "ok": true,
+        "tool": "run_declaration_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 14881.5
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"states\":[\"Tamil Nadu\",\"Delhi\",\"Kerala\",\"Assam\",\"Punjab\"],\"mandate\":\"\\\"Open the policy brief: Fictional closed-world brief: Uttar Pradesh and Assam gain fully funded rural broadband with stipulated positive net benefits. Delhi experiences no change. Maharashtra pays an uncompensated contribution whose stipulated net effect is negative. These net effects already include all costs and benefits.\\\"\"}",
+            "id": "532533338",
+            "tool": "run_opening_council"
+          }
+        ],
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 44320
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Opening Statements",
+            "mandate": "\"Open the policy brief: Fictional closed-world brief: Uttar Pradesh and Assam gain fully funded rural broadband with stipulated positive net benefits. Delhi experiences no change. Maharashtra pays an uncompensated contribution whose stipulated net effect is negative. These net effects already include all costs and benefits.\"",
+            "states": [
+              "Tamil Nadu",
+              "Delhi",
+              "Kerala",
+              "Assam",
+              "Punjab"
+            ]
+          }
+        ],
+        "label": "Opening Statements",
+        "round": 1
+      },
+      "name": "round_ready",
+      "t_ms": 45769.89999999106
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval_requested",
+      "t_ms": 51895.79999999702
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval",
+      "t_ms": 52338.39999999106
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 5,
+        "label": "Opening Statements",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab"
+        ],
+        "round": 1
+      },
+      "name": "round_start",
+      "t_ms": 52427.39999999106
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 54047.5
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 54083.79999999702
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 54267.5
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 54606.29999999702
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 57425.19999998808
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "message": "This policy grants Uttar Pradesh and Assam full rural broadband, creating positive net benefits for agriculture while simultaneously imposing an uncompensated contribution on Maharashtra that results in a negative economic impact, creating a conflict where rural prosperity is enhanced but state economy loss occurs.",
+        "round": 1,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 81998.5
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "message": "The Union has declared a negative net impact on Maharashtra, while Uttar Pradesh and Assam receive fully funded broadband with stipulated positive net benefits; the opening statement must prioritize border security as per Directive 3.5, where secure integration drives economic growth through trade and migration management.",
+        "round": 1,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 82678.19999998808
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "message": "TAMIL NADU: The implementation of rural broadband grants in UP and Assam is explicitly stipulated to yield positive net benefits for both states, creating a direct economic enhancement that distinguishes the initiative from regional neutrality or uncompensated measures observed in other states.\n\nThe Presidency has declared its mandate to foster regional autonomy, requiring state-level implementation bodies to formulate their own execution strategies within the framework of this policy.",
+        "round": 1,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 88368.09999999404
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "message": "The Kerala Council represents a social welfare advocate who will oppose the Centre's narrative by arguing that while Uttar Pradesh and Assam secure broadband, neglecting Delhi's negative impact means they fail to address the specific economic consequences on Maharashtra themselves. This stance aligns with other states' declarations, including the Karnataka Council, who notes that Kerala is not addressed by the submission regarding economic impacts, highlighting a disconnect between policy scope and actual state-specific outcomes.",
+        "round": 1,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 89651.09999999404
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "message": "State Karnataka, while not explicitly addressing the policy's direct net effects in this brief, is affected by the stipulated negative net impact on Maharashtra, creating a divergence from central authority.",
+        "round": 1,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 89977.69999998808
+    },
+    {
+      "data": {
+        "count": 5,
+        "label": "Opening Statements",
+        "round": 1
+      },
+      "name": "round_complete",
+      "t_ms": 89994.29999999702
+    },
+    {
+      "data": {
+        "call_id": "532533338",
+        "error": null,
+        "ok": true,
+        "tool": "run_opening_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 90115.5
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"states\":[\"Tamil Nadu\",\"Delhi\"],\"mandate\":\"\\\"Focus on the economic impact of rural broadband grants in Uttar Pradesh and Assam versus the negative net effect on Maharashtra.\\\"\"}",
+            "id": "176953318",
+            "tool": "run_rebuttal_council"
+          }
+        ],
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 103288.89999999106
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Rebuttals",
+            "mandate": "\"Focus on the economic impact of rural broadband grants in Uttar Pradesh and Assam versus the negative net effect on Maharashtra.\"",
+            "states": [
+              "Tamil Nadu",
+              "Delhi"
+            ]
+          }
+        ],
+        "label": "Rebuttals",
+        "round": 2
+      },
+      "name": "round_ready",
+      "t_ms": 103333.29999999702
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval_requested",
+      "t_ms": 136745
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval",
+      "t_ms": 136801.79999999702
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 2,
+        "label": "Rebuttals",
+        "order": [
+          "Tamil Nadu",
+          "Delhi"
+        ],
+        "round": 2
+      },
+      "name": "round_start",
+      "t_ms": 136803.69999998808
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 136831.89999999106
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 136832.09999999404
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "message": "The opposing stance that \"uncompensated contributions on Maharashtra create a negative net impact while preserving positive benefits for UP and Assam\" is contradicted by the explicit stipulation in the \"Funding net benefits\" policy that mandates full rural broadband grants for UP and Assam, which the transcript indicates directly enhance economic productivity rather than negating the state's own economy.",
+        "round": 2,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 151100.19999998808
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "message": "The Opposition, reflecting on the transcript where it is noted that Uttar Pradesh and Assam gain fully funded rural broadband with stipulated positive net benefits, while Delhi experiences no change and Maharashtra pays a negative uncompensated contribution, correctly identifies that this specific provision specifically addresses the positive net benefits for UP and Assam. The Opposition is fundamentally wrong because they claim these states experience a negative net economic impact on Maharashtra without positive effects for UP and Assam; the transcript explicitly stipulates that both Uttar Pradesh and Assam gain fully funded rural broadband, whereas Delhi experiences no change (and Maharashtra pays a negative net effect). The Opposition's assertion that UP and Assam gain benefits while Delhi experiences no change is explicitly stated, meaning the Opposition incorrectly identifies that only UP and Assam have stipulated positive net benefits for their respective states.",
+        "round": 2,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 155478.59999999404
+    },
+    {
+      "data": {
+        "count": 2,
+        "label": "Rebuttals",
+        "round": 2
+      },
+      "name": "round_complete",
+      "t_ms": 155486.09999999404
+    },
+    {
+      "data": {
+        "call_id": "176953318",
+        "error": null,
+        "ok": true,
+        "tool": "run_rebuttal_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 155586.5
+    },
+    {
+      "data": {
+        "message": "Simulation stopped by user."
+      },
+      "name": "council_stopped",
+      "t_ms": 159857.89999999106
+    }
+  ],
+  "mode": "browser",
+  "model": "qwen3.5-0.8b-mlx",
+  "outcome": "stopped",
+  "provider": "lmstudio",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-10T08:43:03.394Z",
+  "trial": 5,
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+}

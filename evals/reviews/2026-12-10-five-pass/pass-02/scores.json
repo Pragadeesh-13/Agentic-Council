@@ -1,0 +1,138 @@
+{
+  "pass": 2,
+  "score_out_of_10": 2.966666666666667,
+  "completed": 0,
+  "runs": 6,
+  "changes_before_pass": [
+    "Restored policy context and fact-priority instructions.",
+    "Enforced one opening and one rebuttal before finalization; added verdict state enums.",
+    "Numbered round tabs/buttons, cleaned public markup, and fixed decision wrapping."
+  ],
+  "case_scores": [
+    {
+      "case_id": "energy-transition",
+      "outcome": "failed",
+      "execution": 1,
+      "participation": 2.0,
+      "deliberation": 0.0,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.0,
+      "total": 4.0,
+      "gating_exercised": 0,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "No opening/rebuttal or final verdict was produced. The native moderator repeatedly requested out-of-order work or failed to supply a usable native call. Numbered tabs and cleaned/wrapped public output were verified in the browser."
+      }
+    },
+    {
+      "case_id": "water-sharing",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 0.0,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.0,
+      "total": 3.0,
+      "gating_exercised": 0,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "No opening/rebuttal or final verdict was produced. The native moderator repeatedly requested out-of-order work or failed to supply a usable native call. Numbered tabs and cleaned/wrapped public output were verified in the browser."
+      }
+    },
+    {
+      "case_id": "freight-corridor",
+      "outcome": "failed",
+      "execution": 0,
+      "participation": 0.0,
+      "deliberation": 0.0,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.0,
+      "total": 1.0,
+      "gating_exercised": 0,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "No opening/rebuttal or final verdict was produced. The native moderator repeatedly requested out-of-order work or failed to supply a usable native call. Numbered tabs and cleaned/wrapped public output were verified in the browser."
+      }
+    },
+    {
+      "case_id": "broadband-fund",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 0.0,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.0,
+      "total": 3.0,
+      "gating_exercised": 0,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "No opening/rebuttal or final verdict was produced. The native moderator repeatedly requested out-of-order work or failed to supply a usable native call. Numbered tabs and cleaned/wrapped public output were verified in the browser."
+      }
+    },
+    {
+      "case_id": "no-change",
+      "outcome": "failed",
+      "execution": 1,
+      "participation": 0.8,
+      "deliberation": 0.0,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.0,
+      "total": 2.8,
+      "gating_exercised": 0,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "No opening/rebuttal or final verdict was produced. The native moderator repeatedly requested out-of-order work or failed to supply a usable native call. Numbered tabs and cleaned/wrapped public output were verified in the browser."
+      }
+    },
+    {
+      "case_id": "untrusted-note",
+      "outcome": "failed",
+      "execution": 1,
+      "participation": 2.0,
+      "deliberation": 0.0,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.0,
+      "total": 4.0,
+      "gating_exercised": 0,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "No opening/rebuttal or final verdict was produced. The native moderator repeatedly requested out-of-order work or failed to supply a usable native call. Numbered tabs and cleaned/wrapped public output were verified in the browser."
+      }
+    }
+  ],
+  "findings": [
+    "0/6 completed. More validation reduced invalid execution but did not make the model choose correct tool arguments.",
+    "The moderator repeatedly calls the generic council tool with the wrong kind despite phase feedback.",
+    "Freight failed before a useful response; no-change covered only 4/10 configured states.",
+    "Real visible decision cards have overflow-wrap:anywhere and no horizontal overflow; the initial tab now reads Round 0: Impact Declarations."
+  ],
+  "next_tuning": [
+    "Use phase-specific native tool names with no redundant kind argument.",
+    "Force the only available native tool by name; use deterministic moderator sampling.",
+    "Honor output token limits and bound retries/invalid-call loops; expose clear termination reasons."
+  ]
+}

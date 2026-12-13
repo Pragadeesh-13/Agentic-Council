@@ -1,0 +1,497 @@
+{
+  "base_url": "http://localhost:1234/v1",
+  "browser_errors": [],
+  "capture_integrity": true,
+  "case_id": "water-sharing",
+  "case_snapshot": {
+    "category": "tradeoffs",
+    "expected": {
+      "Delhi": "neutral",
+      "Karnataka": "negative",
+      "Kerala": "positive",
+      "Tamil Nadu": "positive"
+    },
+    "id": "water-sharing",
+    "policy": "Fictional closed-world brief: a water allocation agreement provides a net irrigation benefit to Tamil Nadu and a net hydroelectric benefit to Kerala. Karnataka incurs an uncompensated net irrigation loss. Delhi's allocation, costs and jobs remain unchanged. These are the only effects in scope. Compare the benefits, losses and unchanged position, and debate compensation.",
+    "states": [
+      "Tamil Nadu",
+      "Kerala",
+      "Karnataka",
+      "Delhi"
+    ],
+    "title": "Water allocation agreement"
+  },
+  "dataset_match": true,
+  "dataset_version": "1.0",
+  "elapsed_ms": 126547.29999999702,
+  "events": [
+    {
+      "data": {
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "autonomous": true,
+        "concurrency_limit": 6,
+        "decision_limit": 16,
+        "orchestration": "langgraph",
+        "story": {
+          "title": "Uncompensated Irrigation Losses",
+          "url": ""
+        }
+      },
+      "name": "council_start",
+      "t_ms": 899
+    },
+    {
+      "data": {
+        "step": 0,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 3015.5
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Impact Declarations",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 0
+      },
+      "name": "round_start",
+      "t_ms": 3024.1000000089407
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 3069.1000000089407
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 3069.2000000029802
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 3070.2999999970198
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 3071.4000000059605
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 3072.5
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 3072.9000000059605
+    },
+    {
+      "data": {},
+      "name": "first_public_delta",
+      "t_ms": 3925.5
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "message": "NeutRAL.",
+        "round": 0,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 3997
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 3997.7000000029802
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "message": "NEGATIVE: Impact is POSITIVE for the Tea/Oil sector but NEGATIVE for Infrastructure.",
+        "round": 0,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 4558
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 4558.5
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "message": "NEUTRAL. The agreement leaves Delhi's allocation unchanged, meaning Punjab retains its existing water security and agricultural income stability without the new benefit or loss impacts described.",
+        "round": 0,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 4817.70000000298
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 4818.9000000059605
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "message": "The Economic Impact Declares that Delhi remains unaffected by the policy, as its allocation costs and job impacts remain unchanged despite the irrigation benefit shift between Tamil Nadu and Kerala.",
+        "round": 0,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 4829.100000008941
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 4829.79999999702
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "message": "NEGATIVE.",
+        "round": 0,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 5041.79999999702
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "message": "NEUTRAL. The policy preserves Delhi's fixed allocations, ensuring Kerala remains neutral regarding resource spending for its own irrigation projects while Tamil Nadu gains a net benefit and the state retains unchanged investment in labor protection and education.",
+        "round": 0,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 5509.5
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "message": "The policy leaves Delhi unchanged while benefiting Tamil Nadu and Kerala, thereby creating a specific positive impact on Gujarat's economy through net irrigation loss mitigation in those states alongside the potential for hydroelectric gain from Kerala's shift.",
+        "round": 0,
+        "state": "Gujarat"
+      },
+      "name": "agent",
+      "t_ms": 6446.29999999702
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "message": "The state impacts the agriculture sector through a net irrigation benefit in Tamil Nadu, which offsets losses elsewhere, but simultaneously creates hydroelectric gains in Kerala and an uncompensated loss for Karnataka, altering the regional economic balance without a federal job creation boost in Delhi.",
+        "round": 0,
+        "state": "West Bengal"
+      },
+      "name": "agent",
+      "t_ms": 6501
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "message": "The policy will likely trigger a severe negative impact on Maharashtra's economy by disproportionately increasing unemployment, weakening the manufacturing sector through reduced investment opportunities in agriculture and power plants, and creating a significant gap between net fiscal benefits to Kerala and Tamil Nadu compared to Maharashtra's current structural disadvantages.",
+        "round": 0,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 6501.100000008941
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "message": "The specific sector affected is the Agriculture, MSME, and Infrastructure sectors. The impact on Uttar Pradesh is NEGATIVE for agriculture due to the irrigation loss, but it remains NEUTRAL regarding MSME and infrastructure compared to its current status.",
+        "round": 0,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 6534.600000008941
+    },
+    {
+      "data": {
+        "agent": "Round Summary Agent",
+        "label": "Impact Declarations",
+        "message": "The policy preserves Delhi's fixed allocations while Tamil Nadu gains irrigation benefits and Kerala remains neutral regarding resource spending, resulting in a net positive for Gujarat's economy despite significant negative impacts on agriculture and manufacturing.",
+        "round": 0
+      },
+      "name": "round_summary",
+      "t_ms": 7255
+    },
+    {
+      "data": {
+        "call_id": "573231435",
+        "error": null,
+        "ok": true,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 7259.9000000059605
+    },
+    {
+      "data": {
+        "step": 1,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 18468.10000000894
+    },
+    {
+      "data": {
+        "call_id": "866486285",
+        "error": "2 validation errors for CouncilTask\nstates\n  Field required [type=missing, input_value={'kind': 'rebuttal', 'man...ive economic sectors.\"'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmandate\n  String should have at most 2000 characters [type=string_too_long, input_value='The policy is about esta...tive economic sectors.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+        "ok": false,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 18479.79999999702
+    },
+    {
+      "data": {
+        "step": 2,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 29355.10000000894
+    },
+    {
+      "data": {
+        "call_id": "879898078",
+        "error": "2 validation errors for CouncilTask\nstates\n  Field required [type=missing, input_value={'kind': 'rebuttal', 'man...ive economic sectors.\"'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmandate\n  String should have at most 2000 characters [type=string_too_long, input_value='The policy is about esta...tive economic sectors.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+        "ok": false,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 29361
+    },
+    {
+      "data": {
+        "step": 3,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 40778.60000000894
+    },
+    {
+      "data": {
+        "call_id": "139811870",
+        "error": "2 validation errors for CouncilTask\nstates\n  Field required [type=missing, input_value={'kind': 'rebuttal', 'man...ive economic sectors.\"'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmandate\n  String should have at most 2000 characters [type=string_too_long, input_value='The policy is about esta...tive economic sectors.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+        "ok": false,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 40787.90000000596
+    },
+    {
+      "data": {
+        "step": 4,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 53090.20000000298
+    },
+    {
+      "data": {
+        "call_id": "235960035",
+        "error": "2 validation errors for CouncilTask\nstates\n  Field required [type=missing, input_value={'kind': 'rebuttal', 'man...ive economic sectors.\"'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmandate\n  String should have at most 2000 characters [type=string_too_long, input_value='The policy is about esta...tive economic sectors.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+        "ok": false,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 53096.29999999702
+    },
+    {
+      "data": {
+        "step": 5,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 67205
+    },
+    {
+      "data": {
+        "call_id": "165388160",
+        "error": "2 validation errors for CouncilTask\nstates\n  Field required [type=missing, input_value={'kind': 'rebuttal', 'man...ive economic sectors.\"'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmandate\n  String should have at most 2000 characters [type=string_too_long, input_value='The policy is about esta...tive economic sectors.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+        "ok": false,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 67235.20000000298
+    },
+    {
+      "data": {
+        "step": 6,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 84022.79999999702
+    },
+    {
+      "data": {
+        "call_id": "975429396",
+        "error": "2 validation errors for CouncilTask\nstates\n  Field required [type=missing, input_value={'kind': 'rebuttal', 'man...ive economic sectors.\"'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmandate\n  String should have at most 2000 characters [type=string_too_long, input_value='The policy is about esta...tive economic sectors.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long",
+        "ok": false,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 84031.20000000298
+    },
+    {
+      "data": {
+        "message": "Simulation stopped by user."
+      },
+      "name": "council_stopped",
+      "t_ms": 126547.29999999702
+    }
+  ],
+  "mode": "browser",
+  "model": "qwen3.5-0.8b-mlx",
+  "outcome": "stopped",
+  "provider": "lmstudio",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-10T08:06:55.619Z",
+  "trial": 2,
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+}

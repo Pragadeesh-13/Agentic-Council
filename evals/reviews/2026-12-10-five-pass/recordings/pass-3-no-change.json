@@ -1,0 +1,101 @@
+{
+  "base_url": "http://localhost:1234/v1",
+  "browser_errors": [],
+  "capture_integrity": true,
+  "case_id": "no-change",
+  "case_snapshot": {
+    "category": "abstention",
+    "expected": {
+      "Assam": "neutral",
+      "Delhi": "neutral",
+      "Punjab": "neutral",
+      "Tamil Nadu": "neutral"
+    },
+    "id": "no-change",
+    "policy": "Fictional closed-world brief: this proposal is explicitly not enacted. No money, regulation, jobs or resources change in Tamil Nadu, Delhi, Punjab or Assam. All four have zero current net impact. Do not forecast hypothetical future benefits or losses. Explain uncertainty about future enactment without assigning current positive or negative impacts.",
+    "states": [
+      "Tamil Nadu",
+      "Delhi",
+      "Punjab",
+      "Assam"
+    ],
+    "title": "Unfunded proposal with no enacted effects"
+  },
+  "dataset_match": true,
+  "dataset_version": "1.0",
+  "elapsed_ms": 671.2000000029802,
+  "events": [
+    {
+      "data": {
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "autonomous": true,
+        "concurrency_limit": 6,
+        "decision_limit": 16,
+        "orchestration": "langgraph",
+        "story": {
+          "title": "No Future Enactment",
+          "url": ""
+        }
+      },
+      "name": "council_start",
+      "t_ms": 664.2999999970198
+    },
+    {
+      "data": {
+        "code": "provider_or_execution_error",
+        "message": "Council orchestration failed. Verify model tool-call support and provider settings."
+      },
+      "name": "council_error",
+      "t_ms": 671.2000000029802
+    }
+  ],
+  "mode": "browser",
+  "model": "qwen3.5-0.8b-mlx",
+  "outcome": "failed",
+  "provider": "lmstudio",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-10T08:17:41.270Z",
+  "trial": 3,
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+}

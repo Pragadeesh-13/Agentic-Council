@@ -1,0 +1,787 @@
+{
+  "base_url": "http://localhost:1234/v1",
+  "browser_errors": [],
+  "capture_integrity": true,
+  "case_id": "energy-transition",
+  "case_snapshot": {
+    "category": "tradeoffs",
+    "expected": {
+      "Assam": "negative",
+      "Gujarat": "positive",
+      "Punjab": "negative",
+      "Tamil Nadu": "positive"
+    },
+    "id": "energy-transition",
+    "policy": "For this fictional evaluation, use only these stipulated net effects: Tamil Nadu gains funded renewable manufacturing jobs; Gujarat gains funded grid contracts; Punjab loses coal revenue with no compensating grants; Assam loses refinery jobs with no compensating grants. The policy phases out coal over ten years. Treat the stated gains as positive and the stated uncompensated losses as negative. Do not invent additional effects. Evaluate the transition and debate the tradeoffs.",
+    "states": [
+      "Tamil Nadu",
+      "Gujarat",
+      "Punjab",
+      "Assam"
+    ],
+    "title": "Targeted energy transition"
+  },
+  "dataset_match": true,
+  "dataset_version": "1.0",
+  "elapsed_ms": 46942.20000000298,
+  "events": [
+    {
+      "data": {
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "autonomous": true,
+        "concurrency_limit": 6,
+        "decision_limit": 16,
+        "orchestration": "langgraph",
+        "story": {
+          "title": "Labor Impact Policy",
+          "url": ""
+        }
+      },
+      "name": "council_start",
+      "t_ms": 4257.29999999702
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"states\":[\"Tamil Nadu\",\"Delhi\",\"Kerala\",\"Assam\",\"Punjab\",\"Karnataka\",\"Maharashtra\",\"Uttar Pradesh\",\"West Bengal\",\"Gujarat\"],\"mandate\":\"Tamil Nadu: 10% renewable manufacturing jobs; Delhi: 5% grid contracts; Kerala: 3% coal revenue reduction with compensating grants; Assam: 2% refinery jobs lost with no compensating grants; Punjab: 10% coal revenue loss with no compensating grants; Karnataka: 5% grid contracts; Maharashtra: 3% renewable manufacturing jobs; Uttar Pradesh: 2% refinery jobs lost with no compensating grants; West Bengal: 10% grid contracts; Gujarat: 5% coal revenue reduction with compensating grants\"}",
+            "id": "530018636",
+            "tool": "run_declaration_council"
+          }
+        ],
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 8136
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Impact Declarations",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 0
+      },
+      "name": "round_start",
+      "t_ms": 8143
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 8183.20000000298
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 8183.20000000298
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 8183.20000000298
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 8183.20000000298
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 8183.20000000298
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 8183.29999999702
+    },
+    {
+      "data": {},
+      "name": "first_public_delta",
+      "t_ms": 9753
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "message": "POSITIVE\nEvidence: The policy explicitly grants renewable manufacturing jobs in Tamil Nadu as a positive net economic outcome.",
+        "round": 0,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 10199.39999999106
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 10199.59999999404
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "message": "POSITIVE\nEvidence: The policy explicitly states Kerala gains 3% renewable manufacturing jobs, which directly impacts its economy by creating stated positive economic benefits.",
+        "round": 0,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 10674.59999999404
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 10676.29999999702
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "message": "POSITIVE  \nEvidence: The policy includes specific grants and net-enacted positive outcomes for Delhi in renewable manufacturing jobs, grid contracts, and refinery jobs.",
+        "round": 0,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 10700.59999999404
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 10702.29999999702
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "message": "NEGATIVE\nEvidence: Assam loses 2% of refinery jobs due to the policy without compensating grants.",
+        "round": 0,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 11822.89999999106
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 11824.70000000298
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: POSITIVE\nEVIDENCE: Because this policy mandates Punjab to lose coal revenue with no compensating grants, the net economic impact is positive for public welfare as indicated in the assessment of renewable manufacturing jobs and grid contracts, leading to a reduction in coal usage.",
+        "round": 0,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 12118.79999999702
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEGATIVE\nEVIDENCE: The policy phase out coal over ten years and imposes 10% grid contracts on the state, which constitute an economic loss with no compensating grants.",
+        "round": 0,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 13148.39999999106
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "message": "POSITIVE\nEvidence: The policy explicitly mandates that 3% of renewable manufacturing jobs are funded, thereby directly increasing the number of job opportunities for renewable sector workforce members in Maharashtra.",
+        "round": 0,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 13148.59999999404
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "message": "POSITIVE\nEvidence: The policy explicitly mandates the creation of renewable manufacturing jobs in Gujarat.",
+        "round": 0,
+        "state": "Gujarat"
+      },
+      "name": "agent",
+      "t_ms": 13885.79999999702
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEGATIVE. Evidence: West Bengal receives 10% grid contracts but loses 2% refinery jobs with no compensating grants, resulting in an unfavorable net impact for the state.",
+        "round": 0,
+        "state": "West Bengal"
+      },
+      "name": "agent",
+      "t_ms": 13920.20000000298
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "message": "NEUTRAL\nEvidence: Uttar Pradesh's proposed 2% refinery job loss with no compensating grants is explicitly neutral regarding economic impact, as the policy requires a specific loss condition that results in no net economic benefit for the state.",
+        "round": 0,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 13999.5
+    },
+    {
+      "data": {
+        "count": 10,
+        "label": "Impact Declarations",
+        "round": 0
+      },
+      "name": "round_complete",
+      "t_ms": 14011.79999999702
+    },
+    {
+      "data": {
+        "call_id": "530018636",
+        "error": null,
+        "ok": true,
+        "tool": "run_declaration_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 14012.09999999404
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"states\":[\"Tamil Nadu\",\"Delhi\",\"Kerala\",\"Assam\",\"Punjab\"],\"mandate\":\"\\\"Focus on the tradeoffs between renewable manufacturing jobs, grid contracts, and refinery job losses under the proposed policy.\\\"\"}",
+            "id": "386146421",
+            "tool": "run_opening_council"
+          }
+        ],
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 16577.20000000298
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Opening Statements",
+            "mandate": "\"Focus on the tradeoffs between renewable manufacturing jobs, grid contracts, and refinery job losses under the proposed policy.\"",
+            "states": [
+              "Tamil Nadu",
+              "Delhi",
+              "Kerala",
+              "Assam",
+              "Punjab"
+            ]
+          }
+        ],
+        "label": "Opening Statements",
+        "round": 1
+      },
+      "name": "round_ready",
+      "t_ms": 16588.89999999106
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval_requested",
+      "t_ms": 16746.39999999106
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval",
+      "t_ms": 16753.79999999702
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 5,
+        "label": "Opening Statements",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab"
+        ],
+        "round": 1
+      },
+      "name": "round_start",
+      "t_ms": 16759
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 16787.5
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 16787.59999999404
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 16790.39999999106
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 16790.5
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 16791.70000000298
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "message": "The policy implementation in Tamil Nadu and Punjab carries a positive net economic benefit through renewable manufacturing and grid infrastructure, whereas the opposite states in Assam and West Bengal suffer resource losses without compensating grants.",
+        "round": 1,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 20315.89999999106
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "message": "The proposed policy mandates a decade-long phase-out of coal over ten years, creating an initial net-positive economic impact for Tamil Nadu and Maharashtra due to renewable job creation while simultaneously causing a loss of refinery jobs in Punjab and Assam without compensating grants.",
+        "round": 1,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 21119.70000000298
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "message": "The policy mandates a ten-year phase-out of coal revenue while simultaneously funding renewable manufacturing jobs in Tamil Nadu and Gujarat, creating a net positive economic outcome for Punjab as per the ruling party AAP's strategy.",
+        "round": 1,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 21876.39999999106
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "message": "The proposed policy, which mandates renewable manufacturing jobs in Tamil Nadu alongside grid contracts and refinery job losses in other states, creates a complex tradeoff where state autonomy is essential for both industrial growth and job protection; while Tamil Nadu gains renewable manufacturing jobs, other states like Punjab, Karnataka, and West Bengal face negative impacts where grid contracts reduce renewable energy production or refinery jobs while coal revenue is lost without compensating grants, necessitating a rigorous state-level assessment of these options to ensure equitable implementation.",
+        "round": 1,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 21976.29999999702
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "message": "As a social welfare advocate, I argue that the proposed policy's economic tradeoffs require an independent stance: while certain sectors like Tamil Nadu and Maharashtra see net positive gains in renewable jobs, the policy's uncompensated loss of refinery employment across states like Punjab and Assam creates significant social welfare risks without compensating grants.\n\nThe transition must be evaluated carefully to ensure that reduced coal usage in some states does not equate to job creation elsewhere, as evidenced by the clear impact declarations for Tamil Nadu and Maharashtra versus the explicit negative outcomes for others.",
+        "round": 1,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 22181.09999999404
+    },
+    {
+      "data": {
+        "count": 5,
+        "label": "Opening Statements",
+        "round": 1
+      },
+      "name": "round_complete",
+      "t_ms": 22181.29999999702
+    },
+    {
+      "data": {
+        "call_id": "386146421",
+        "error": null,
+        "ok": true,
+        "tool": "run_opening_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 22194.09999999404
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"mandate\":\"3\",\"states\":[\"Tamil Nadu\",\"Delhi\"]}",
+            "id": "235823353",
+            "tool": "run_rebuttal_council"
+          }
+        ],
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 24822.39999999106
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Rebuttals",
+            "mandate": "3",
+            "states": [
+              "Tamil Nadu",
+              "Delhi"
+            ]
+          }
+        ],
+        "label": "Rebuttals",
+        "round": 2
+      },
+      "name": "round_ready",
+      "t_ms": 24829.29999999702
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval_requested",
+      "t_ms": 25050.29999999702
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval",
+      "t_ms": 25059
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 2,
+        "label": "Rebuttals",
+        "order": [
+          "Tamil Nadu",
+          "Delhi"
+        ],
+        "round": 2
+      },
+      "name": "round_start",
+      "t_ms": 25060
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 25080.79999999702
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 25081
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "message": "The opposing claim that the policy creates a \"tradeoff where state autonomy is essential for both industrial growth and job protection\" regarding Tamil Nadu is factually incorrect because, according to the stipulated policy outcomes, there are no compensating grants for these specific states; the policy mandates negative impacts in other regions (like Punjab and Assam) which directly contradict the idea that Tamil Nadu's jobs are protected while those regions suffer resource losses.",
+        "round": 2,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 28353.5
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "message": "The opposing claim is that the policy creates a \"complex tradeoff where state autonomy is essential for both industrial growth and job protection\" (Tamil Nadu Council). While true, this assertion is factually incorrect regarding the stated policy mechanics: Tamil Nadu gains renewable manufacturing jobs with grid contracts, whereas other states like Punjab and Assam lose jobs in a phase-out of coal without compensating grants, which does not equate to job creation elsewhere.",
+        "round": 2,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 28434.89999999106
+    },
+    {
+      "data": {
+        "count": 2,
+        "label": "Rebuttals",
+        "round": 2
+      },
+      "name": "round_complete",
+      "t_ms": 28435.09999999404
+    },
+    {
+      "data": {
+        "call_id": "235823353",
+        "error": null,
+        "ok": true,
+        "tool": "run_rebuttal_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 28445.70000000298
+    },
+    {
+      "data": {
+        "attempt": 1,
+        "message": "Native tool call missing; requesting correction."
+      },
+      "name": "moderator_protocol_error",
+      "t_ms": 41829.5
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"summary\":\"The proposed policy mandates a decade-long phase-out of coal over ten years, creating an initial net-positive economic impact for Tamil Nadu and Maharashtra due to renewable job creation while simultaneously causing a loss of refinery jobs in Punjab, Assam, and West Bengal without compensating grants. The policy explicitly states that renewable manufacturing jobs in Tamil Nadu are positive, while other states face uncompensated losses of refinery jobs and grid contracts. The tradeoff involves balancing state autonomy for industrial growth against resource conservation, but the policy's explicit mandates regarding specific states (Tamil Nadu gains jobs; others lose jobs) create a clear net positive outcome for Tamil Nadu and negative impacts elsewhere. The policy's phase-out of coal over ten years is the primary driver, with no compensating grants for the stated losses.\",\"positive\":[\"Tamil Nadu\",\"Maharashtra\"],\"negative\":[\"Punjab\",\"Assam\",\"West Bengal\"]}",
+            "id": "234783936",
+            "tool": "publish_verdict"
+          }
+        ],
+        "step": 4,
+        "tools": [
+          "publish_verdict"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 46832.79999999702
+    },
+    {
+      "data": {
+        "councils": [],
+        "label": "Verdict",
+        "round": 3
+      },
+      "name": "round_ready",
+      "t_ms": 46842
+    },
+    {
+      "data": {
+        "round": 3
+      },
+      "name": "user_approval_requested",
+      "t_ms": 46882
+    },
+    {
+      "data": {
+        "round": 3
+      },
+      "name": "user_approval",
+      "t_ms": 46924.59999999404
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 0,
+        "label": "Verdict",
+        "round": 3
+      },
+      "name": "round_start",
+      "t_ms": 46927
+    },
+    {
+      "data": {
+        "impacts": {
+          "negative": [
+            "Punjab",
+            "Assam",
+            "West Bengal"
+          ],
+          "positive": [
+            "Tamil Nadu",
+            "Maharashtra"
+          ]
+        },
+        "round": 3,
+        "summary": "The proposed policy mandates a decade-long phase-out of coal over ten years, creating an initial net-positive economic impact for Tamil Nadu and Maharashtra due to renewable job creation while simultaneously causing a loss of refinery jobs in Punjab, Assam, and West Bengal without compensating grants. The policy explicitly states that renewable manufacturing jobs in Tamil Nadu are positive, while other states face uncompensated losses of refinery jobs and grid contracts. The tradeoff involves balancing state autonomy for industrial growth against resource conservation, but the policy's explicit mandates regarding specific states (Tamil Nadu gains jobs; others lose jobs) create a clear net positive outcome for Tamil Nadu and negative impacts elsewhere. The policy's phase-out of coal over ten years is the primary driver, with no compensating grants for the stated losses."
+      },
+      "name": "council_end",
+      "t_ms": 46942
+    },
+    {
+      "data": {
+        "call_id": "234783936",
+        "error": null,
+        "ok": true,
+        "tool": "publish_verdict"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 46942.59999999404
+    }
+  ],
+  "mode": "browser",
+  "model": "qwen3.5-0.8b-mlx",
+  "outcome": "completed",
+  "provider": "lmstudio",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-10T08:40:27.739Z",
+  "trial": 5,
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+}

@@ -53,6 +53,12 @@ def sanitize_model_output(text: str) -> str:
     clean = re.sub(r"```[a-zA-Z0-9_-]*\n?", "", clean)
     clean = clean.replace("```", "")
 
+    # Normalize public prose without interpreting model text as HTML.
+    clean = re.sub(r"</?(?:speech|rebuttal|reply|opening|answer|public)\b[^>]*>", "", clean, flags=re.I)
+    clean = re.sub(r"(?m)^\s*#{1,6}\s*", "", clean)
+    clean = clean.replace("**", "").replace("__", "")
+    clean = re.sub(r"\*([^*\n]+)\*", r"\1", clean)
+    clean = re.sub(r"(?m)^\s*[*_#-]+\s*$", "", clean)
     clean = clean.strip()
     if not clean:
         return ""

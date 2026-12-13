@@ -319,6 +319,7 @@ let fetchLocked = false;
 let pendingCouncilCardTimers = [];
 let debateRunningTimer = null;
 let councilsBooted = false;
+let autonomousCouncil = true;
 const systemNoteQueue = [];
 let systemNoteStreaming = false;
 const deferredSystemNotesByRound = new Map();
@@ -355,6 +356,7 @@ const updateFeedEmptyState = () => {
 const isSystemNotePipelineIdle = () => !systemNoteStreaming && systemNoteQueue.length === 0;
 
 const isRoundUiReadyToReveal = (roundId) => {
+  if (autonomousCouncil) return roundId !== null && roundId !== undefined;
   if (roundId === null || roundId === undefined) {
     return false;
   }
@@ -411,6 +413,12 @@ const getGoToCurrentRoundTarget = () => {
 };
 
 function startAnalysisHold(id) {
+  if (autonomousCouncil) {
+    analysisPendingRounds.delete(id);
+    roundContainers.get(id)?.tab?.classList.remove("pending");
+    flushDeferredRoundUi();
+    return;
+  }
   if (analysisTimers.has(id)) return;
   analysisPendingRounds.add(id);
   const payload = roundContainers.get(id) || ensureRoundContainer(id);
@@ -461,7 +469,7 @@ function normalizeRoundId(value) {
   return Math.trunc(parsed);
 }
 
-const getRoundTabLabel = (roundId) => roundTabLabels.get(roundId) || `View round ${roundId}`;
+const getRoundTabLabel = (roundId) => `Round ${roundId}: ${roundTabLabels.get(roundId) || "Council"}`;
 
 const getAgentCardKey = (payload = {}) => {
   const name = payload.agent || "Council";
@@ -1024,6 +1032,7 @@ const setRoundBeginControl = (roundId, options = {}) => {
     return;
   }
   systemRoundControlsContainer.innerHTML = "";
+  if (autonomousCouncil && !options.userControlled) return;
   if (roundId === null || roundId === undefined) {
     return;
   }
@@ -1080,7 +1089,7 @@ const setRoundBeginControl = (roundId, options = {}) => {
     appendGoToCurrentRoundButton();
     return;
   }
-  btn.textContent = `Begin round ${roundId}`;
+  btn.textContent = options.userControlled ? `Begin round ${roundId}: ${options.label || "Next phase"}` : `Begin round ${roundId}`;
   btn.addEventListener("click", async () => {
     setActiveRound(roundId);
     setRoundOrchestratorState(roundId, { assessing: true });
@@ -1107,7 +1116,7 @@ const setRoundBeginControl = (roundId, options = {}) => {
       }
     } catch (e) {
       if (!simulationStoppedByUser) {
-        setRoundBeginControl(roundId);
+        setRoundBeginControl(roundId, options);
         showTopWarning(`Could not start round ${roundId}. Please try again.`);
       }
     }
@@ -2585,6 +2594,15 @@ const createThoughtBlock = (initialText = "", isStreaming = false, initialCollap
   return block;
 };
 
+const cleanPublicDecision = (text) => String(text || "")
+  .replace(/<\/?(?:thought|think|speech|rebuttal|reply|opening|answer|public)\b[^>]*>/gi, "")
+  .replace(/<\/?[a-z]{0,16}$/gi, "")
+  .replace(/^\s*#{1,6}\s*/gm, "")
+  .replace(/\*\*|__/g, "")
+  .replace(/\*([^*\n]+)\*/g, "$1")
+  .replace(/^\s*[*_#-]+\s*$/gm, "")
+  .trim();
+
 const createDecisionBlock = (initialText = "") => {
   const block = document.createElement("div");
   block.className = "agent-decision-block";
@@ -2596,7 +2614,7 @@ const createDecisionBlock = (initialText = "") => {
   `;
   const bodyEl = block.querySelector(".agent-decision-body");
   if (bodyEl && initialText) {
-    bodyEl.textContent = initialText;
+    bodyEl.textContent = cleanPublicDecision(initialText);
   }
   return block;
 };
@@ -2605,7 +2623,7 @@ const upsertAgentStreamMessage = (payload) => {
   const name = payload.agent || "Council";
   const roundId = normalizeRoundId(payload.round);
   const cardKey = getAgentCardKey(payload);
-  agentCards.forEach((existing) => existing.classList.remove("speaking"));
+  if (!autonomousCouncil) agentCards.forEach((existing) => existing.classList.remove("speaking"));
   let card = agentCards.get(cardKey);
   if (!card) {
     card = createAgentCard({ name, state: payload.state, message: "" });
@@ -2696,9 +2714,10 @@ const upsertAgentStreamMessage = (payload) => {
       }
       const decisionBody = decisionBlock.querySelector(".agent-decision-body");
       if (decisionBody && payload.delta) {
-        const cleanDelta = payload.delta.replace(/<\/?(?:thought|think)\b[^>]*>/gi, "");
+        entry.dataset.publicStreamRaw = (entry.dataset.publicStreamRaw || "") + payload.delta;
+        const cleanDelta = cleanPublicDecision(entry.dataset.publicStreamRaw);
         if (cleanDelta) {
-          decisionBody.textContent += cleanDelta;
+          decisionBody.textContent = cleanDelta;
           decisionBody.textContent = decisionBody.textContent
             .replace(/^\s*(?:\*{3,}|-{3,}|_{3,})\s*/g, "")
             .replace(/^\s*(?:(?:\*{1,2}|\[|\()?\s*(?:Public\s+)?(?:Speech|Statement|Verdict|Decision)\s*(?:\([^)]*\))?\s*(?:\*{1,2}|\]|\))?\s*:?\s*)/gi, "")
@@ -2753,7 +2772,7 @@ const upsertAgentStreamMessage = (payload) => {
       } else {
         const decisionBody = decisionBlock.querySelector(".agent-decision-body");
         if (decisionBody) {
-          decisionBody.textContent = payload.message || "";
+          decisionBody.textContent = cleanPublicDecision(payload.message);
         }
       }
     }
@@ -2785,7 +2804,7 @@ const upsertAgentMessage = (payload) => {
   const name = payload.agent || "Council";
   const roundId = normalizeRoundId(payload.round);
   const cardKey = getAgentCardKey(payload);
-  agentCards.forEach((existing) => existing.classList.remove("speaking"));
+  if (!autonomousCouncil) agentCards.forEach((existing) => existing.classList.remove("speaking"));
   let card = agentCards.get(cardKey);
   if (!card) {
     card = createAgentCard({ name, state: payload.state, message: "" });
@@ -2866,7 +2885,7 @@ const upsertAgentMessage = (payload) => {
     } else {
       const decisionBody = decisionBlock.querySelector(".agent-decision-body");
       if (decisionBody) {
-        decisionBody.textContent = payload.message || "";
+        decisionBody.textContent = cleanPublicDecision(payload.message);
       }
     }
   }
@@ -2888,7 +2907,7 @@ const upsertAgentMessage = (payload) => {
   removeBootingCard();
   removeStandingBy(card);
 
-  card.classList.add("speaking");
+  card.classList.toggle("speaking", !autonomousCouncil);
   if (payload.state) {
     setActiveState(payload.state);
   }
@@ -2970,6 +2989,19 @@ const streamCardMessage = (card, message, options = {}) =>
     speechList.innerHTML = "";
 
     if (!text.trim()) {
+      resolve(card);
+      return;
+    }
+
+    if (autonomousCouncil) {
+      lines.forEach((line) => {
+        const entry = document.createElement("div");
+        entry.className = "agent-speech";
+        entry.textContent = line;
+        if (line.startsWith("Positively impacted:")) entry.classList.add("agent-speech--positive-impact");
+        if (line.startsWith("Negatively impacted:")) entry.classList.add("agent-speech--negative-impact");
+        speechList.appendChild(entry);
+      });
       resolve(card);
       return;
     }
@@ -3295,7 +3327,13 @@ const connectLiveStream = () => {
       layer.setStyle(baseStateStyle);
     });
     stateImpact.clear();
-    resetCouncilDelayed(data.agents || [], 2000);
+    autonomousCouncil = data.autonomous !== false;
+    if (autonomousCouncil) {
+      resetCouncil(data.agents || []);
+      startDebateRunningIndicator();
+    } else {
+      resetCouncilDelayed(data.agents || [], 2000);
+    }
     if (councilHeaderEl) {
       councilHeaderEl.textContent = "Council's messages";
     }
@@ -3327,12 +3365,35 @@ const connectLiveStream = () => {
     }
   });
 
+  stream.addEventListener("round_ready", (event) => {
+    if (simulationStoppedByUser) return;
+    const data = JSON.parse(event.data);
+    const roundId = normalizeRoundId(data.round);
+    if (roundId === null) return;
+    roundTabLabels.set(roundId, data.label || `Round ${roundId}`);
+    ensureRoundContainer(roundId);
+    ensureCouncilRoundContainer(roundId);
+    setOrchestratorWaiting(true, "Ready for the next round. Click Begin round to continue.");
+    setRoundBeginControl(roundId, { userControlled: true, label: data.label });
+  });
+
   stream.addEventListener("round_start", (event) => {
     if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
     setCouncilTabGlow(true);
     const roundId = normalizeRoundId(data.round);
     if (roundId === null) {
+      return;
+    }
+    roundTabLabels.set(roundId, data.label || `Council ${roundId}`);
+    if (autonomousCouncil) {
+      currentSystemRound = roundId;
+      ensureRoundContainer(roundId);
+      ensureCouncilRoundContainer(roundId);
+      if (activeSystemRound === null) setActiveRound(roundId);
+      setRoundOrchestratorState(roundId, { assessing: true });
+      setOrchestratorWaiting(true, "Councils are working...");
+      setRoundBeginControl(null);
       return;
     }
     if (String(data.label || "").trim().toLowerCase() === "verdict") {
@@ -3425,6 +3486,16 @@ const connectLiveStream = () => {
     JSON.parse(event.data);
   });
 
+  stream.addEventListener("round_complete", (event) => {
+    if (simulationStoppedByUser) return;
+    const data = JSON.parse(event.data);
+    const roundId = normalizeRoundId(data.round);
+    if (roundId === null) return;
+    setRoundOrchestratorState(roundId, { completed: true });
+    if (!currentExecution.roundsCompleted.includes(roundId)) currentExecution.roundsCompleted.push(roundId);
+    saveExecutionSnapshot();
+  });
+
   stream.addEventListener("round_summary", (event) => {
     if (simulationStoppedByUser) return;
     const data = JSON.parse(event.data);
@@ -3495,10 +3566,8 @@ const connectLiveStream = () => {
     for (let r = 0; r <= resultRoundId; r++) {
       setRoundOrchestratorState(r, { completed: true });
     }
-    if (resultRoundId === 4) {
-      roundTabLabels.set(4, "Verdict");
-      updateRoundTabMarkers();
-    }
+    roundTabLabels.set(resultRoundId, "Verdict");
+    updateRoundTabMarkers();
     if (currentSystemRound !== null) {
       addCompletedRoundTab(currentSystemRound);
     }
@@ -3884,7 +3953,7 @@ const PROVIDERS = {
   lmstudio: {
     name: "Local Models",
     badge: "Local (LM Studio / Ollama)",
-    baseUrl: "http://localhost:1235/v1",
+    baseUrl: "http://localhost:1234/v1",
     defaultModel: "local-model",
     exampleModels: [],
     keyHint: "Not required",
@@ -4289,7 +4358,7 @@ const initProviderConfig = () => {
     if (baseUrlField) {
       baseUrlField.style.display = isLmStudio ? "block" : "none";
       if (isLmStudio && baseUrlInput && !baseUrlInput.value.trim()) {
-        baseUrlInput.value = config.baseUrl || "http://localhost:1235/v1";
+        baseUrlInput.value = config.baseUrl || "http://localhost:1234/v1";
       }
     }
 

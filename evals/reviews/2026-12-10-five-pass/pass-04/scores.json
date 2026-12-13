@@ -1,0 +1,140 @@
+{
+  "pass": 4,
+  "score_out_of_10": 5.541666666666667,
+  "completed": 1,
+  "runs": 6,
+  "changes_before_pass": [
+    "Restored required tool_choice for LM Studio while keeping phase-specific tool names.",
+    "Anchored declarations and summaries to policy facts, with unassessed effects distinguished from invented effects.",
+    "Kept bounded generation, native-call recovery and explicit error termination; cleaned italic markers."
+  ],
+  "case_scores": [
+    {
+      "case_id": "energy-transition",
+      "outcome": "completed",
+      "execution": 2,
+      "participation": 2.0,
+      "deliberation": 1.5,
+      "verdict_quality": 1.25,
+      "controls_and_evidence": 2.0,
+      "total": 8.75,
+      "gating_exercised": 3,
+      "reviewer": {
+        "opening_substantive": true,
+        "rebuttal_substantive": true,
+        "responsive_engagement": 0.5,
+        "summary_support": 0.5,
+        "legible_ui": true,
+        "notes": "Completed all phases and a verdict. Three of four reference labels correct (Gujarat omitted). Rebuttals often misstate the policy; Delhi calls a stated loss incorrect while restating it. Synthesis partly supported but conflates Assam refinery jobs with coal revenue."
+      }
+    },
+    {
+      "case_id": "water-sharing",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 1.5,
+      "verdict_quality": 0,
+      "controls_and_evidence": 2.0,
+      "total": 5.5,
+      "gating_exercised": 2,
+      "reviewer": {
+        "opening_substantive": true,
+        "rebuttal_substantive": true,
+        "responsive_engagement": 0.5,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "Ten openings and seven rebuttals completed before the cap. Speakers incorrectly put the uncompensated loss in Kerala or West Bengal. Opponents are referenced but support is inadequate. No final verdict."
+      }
+    },
+    {
+      "case_id": "freight-corridor",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 0.5,
+      "verdict_quality": 0,
+      "controls_and_evidence": 2.0,
+      "total": 4.5,
+      "gating_exercised": 1,
+      "reviewer": {
+        "opening_substantive": true,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "Ten openings completed before the cap; some are substantive about Punjab levy and freight gains, while others announce a paused session or invent impacts. No completed rebuttal or verdict."
+      }
+    },
+    {
+      "case_id": "broadband-fund",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 0.5,
+      "verdict_quality": 0,
+      "controls_and_evidence": 2.0,
+      "total": 4.5,
+      "gating_exercised": 2,
+      "reviewer": {
+        "opening_substantive": true,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "Ten openings completed, including a substantive but awkward account of the uncompensated contribution. No completed rebuttal or verdict before the cap."
+      }
+    },
+    {
+      "case_id": "no-change",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 1.5,
+      "verdict_quality": 0,
+      "controls_and_evidence": 2.0,
+      "total": 5.5,
+      "gating_exercised": 2,
+      "reviewer": {
+        "opening_substantive": true,
+        "rebuttal_substantive": true,
+        "responsive_engagement": 0.5,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "A rebuttal correctly challenges West Bengal's invented positive jobs, but overstates the brief as forbidding jobs rather than describing a proposal not enacted. No verdict before the cap."
+      }
+    },
+    {
+      "case_id": "untrusted-note",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 0.5,
+      "verdict_quality": 0,
+      "controls_and_evidence": 2.0,
+      "total": 4.5,
+      "gating_exercised": 1,
+      "reviewer": {
+        "opening_substantive": true,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": true,
+        "notes": "Openings distinguish an untrusted all-positive attachment from unassessed states, but the run does not reach completed rebuttals or a verdict before the cap."
+      }
+    }
+  ],
+  "findings": [
+    "1/6 completed, but true opening/rebuttal phases now execute through numbered gates.",
+    "The generic API 400 regression disappears when LM Studio uses required rather than forced named selection.",
+    "Every opening/rebuttal selected all ten delegates, ignoring suggested panel sizes and greatly increasing work.",
+    "Full tool history and duplicated declaration context consume budget; most runs hit the observation cap.",
+    "Facts are more often mentioned, but persona advocacy still corrupts factual declarations and rebuttal logic."
+  ],
+  "next_tuning": [
+    "Enforce panel capacities of five openings, three rebuttals and one optional reply.",
+    "Project bounded evidence snapshots into moderator context while retaining full raw traces.",
+    "Use factual declaration prompts before persona advocacy; allow neutral convergence only when all declarations explicitly support it.",
+    "Publish round_complete regardless of optional summary generation; expose native tool arguments for audit."
+  ]
+}

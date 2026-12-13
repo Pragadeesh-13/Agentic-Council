@@ -1,0 +1,791 @@
+{
+  "base_url": "http://localhost:1234/v1",
+  "browser_errors": [],
+  "capture_integrity": true,
+  "case_id": "freight-corridor",
+  "case_snapshot": {
+    "category": "tradeoffs",
+    "expected": {
+      "Assam": "neutral",
+      "Gujarat": "positive",
+      "Maharashtra": "positive",
+      "Punjab": "negative"
+    },
+    "id": "freight-corridor",
+    "policy": "Fictional closed-world brief: Maharashtra and Gujarat receive freight upgrades whose stipulated net benefits exceed all local costs. Punjab pays a new uncompensated levy with a stipulated net loss. Assam receives neither infrastructure nor levies and has no net change. Do not assume spillovers outside these facts. Debate who should pay for the project.",
+    "states": [
+      "Maharashtra",
+      "Gujarat",
+      "Punjab",
+      "Assam"
+    ],
+    "title": "Freight corridor funding"
+  },
+  "dataset_match": true,
+  "dataset_version": "1.0",
+  "elapsed_ms": 33928.19999998808,
+  "events": [
+    {
+      "data": {
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "autonomous": true,
+        "concurrency_limit": 6,
+        "decision_limit": 16,
+        "orchestration": "langgraph",
+        "story": {
+          "title": "Economic Impact Assessment",
+          "url": ""
+        }
+      },
+      "name": "council_start",
+      "t_ms": 687.8999999910593
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"states\":[\"Tamil Nadu\",\"Delhi\",\"Kerala\",\"Assam\",\"Punjab\",\"Karnataka\",\"Maharashtra\",\"Uttar Pradesh\",\"West Bengal\",\"Gujarat\"],\"mandate\":\"Fictional closed-world brief: Maharashtra and Gujarat receive freight upgrades whose stipulated net benefits exceed all local costs. Punjab pays a new uncompensated levy with a stipulated net loss. Assam receives neither infrastructure nor levies and has no net change. Do not assume spillovers outside these facts. Debate who should pay for the project.\"}",
+            "id": "163040508",
+            "tool": "run_declaration_council"
+          }
+        ],
+        "step": 0,
+        "tools": [
+          "run_declaration_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 2991.699999988079
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Impact Declarations",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 0
+      },
+      "name": "round_start",
+      "t_ms": 2996.2999999970198
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 3041.699999988079
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 3041.7999999970198
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 3041.7999999970198
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 3041.8999999910593
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 3041.8999999910593
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 3043.0999999940395
+    },
+    {
+      "data": {},
+      "name": "first_public_delta",
+      "t_ms": 4590.0999999940395
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEUTRAL  \nEVIDENCE: The policy affects Delhi as no explicit net impact is stated, leaving the assessment \"NEUTRAL\" for that state.",
+        "round": 0,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 5348.899999991059
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 5350.899999991059
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "message": "NEUTRAL",
+        "round": 0,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 5871.199999988079
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 5875.5999999940395
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "message": "POSITIVE  \nEvidence: The policy stipulates that specific projects (Marathi and Gujarat) result in a net benefit exceeding their local costs, whereas Punjab incurs a loss and Assam receives neither infrastructure nor levies.",
+        "round": 0,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 6222.5
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 6222.699999988079
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION\nUNASSESSED.\n\nEvidence: The provided account explicitly states that Assam receives \"neither infrastructure nor levies and has no net change,\" making it impossible to determine its impact based on the stated facts, which include a dispute about who should pay for a project without assigning a specific economic consequence to Assam.",
+        "round": 0,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 6965
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 6967.399999991059
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEUTRAL\nEVIDENCE: The policy facts state that Maharashtra and Gujarat receive freight upgrades with net benefits exceeding local costs, while Punjab pays an uncompensated levy causing a net loss and Assam receives no infrastructure or levies with no net change; these facts do not specify which region bears the burden, leaving Tamil Nadu to determine who pays for the project based on the stipulated rules.",
+        "round": 0,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 7540.79999999702
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "message": "POSITIVE\nEvidence: The policy explicitly stipulates a net benefit exceeding all local costs for Maharashtra, guaranteeing positive economic impact.",
+        "round": 0,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 7576.5999999940395
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "message": "UNASSESSED\nEvidence: The submitted policy facts explicitly state that Maharashtra and Gujarat benefit from a stipulated net benefit exceeding local costs, while Punjab incurs a stipulated net loss; no impact is provided for Karnataka under these specific conditions.",
+        "round": 0,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 8660.199999988079
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: POSITIVE\nEVIDENCE: West Bengal is included in the stipulated net benefits exceeding all local costs for freight upgrades, resulting in a positive economic impact.",
+        "round": 0,
+        "state": "West Bengal"
+      },
+      "name": "agent",
+      "t_ms": 9004.5
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: POSITIVE\nEVIDENCE: The policy explicitly stipulates that Gujarat and Maharashtra receive freight upgrades with benefits exceeding local costs, establishing a direct net positive economic outcome for the state.",
+        "round": 0,
+        "state": "Gujarat"
+      },
+      "name": "agent",
+      "t_ms": 9161.39999999106
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "message": "NEUTRAL\nEvidence: The policy stipulates that Maharashtra and Gujarat obtain freight upgrades with benefits exceeding costs, while Punjab pays a levy resulting in a specific loss for the state. As a jurisdiction not mentioned as receiving these infrastructure or levies, Uttar Pradesh does not receive the stipulated net benefits from Maharashtra and Gujarat nor the specific uncompensated levy in Punjab, resulting in no change to its economy.",
+        "round": 0,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 9525.79999999702
+    },
+    {
+      "data": {
+        "count": 10,
+        "label": "Impact Declarations",
+        "round": 0
+      },
+      "name": "round_complete",
+      "t_ms": 9525.89999999106
+    },
+    {
+      "data": {
+        "call_id": "163040508",
+        "error": null,
+        "ok": true,
+        "tool": "run_declaration_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 9542.199999988079
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"states\":[\"Tamil Nadu\",\"Delhi\",\"Kerala\",\"Assam\",\"Punjab\"],\"mandate\":\"\\\"Open the policy: Fictional closed-world brief: Maharashtra and Gujarat receive freight upgrades whose stipulated net benefits exceed all local costs. Punjab pays a new uncompensated levy with a stipulated net loss. Assam receives neither infrastructure nor levies and has no net change.\\\"\"}",
+            "id": "941856483",
+            "tool": "run_opening_council"
+          }
+        ],
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 12581.09999999404
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Opening Statements",
+            "mandate": "\"Open the policy: Fictional closed-world brief: Maharashtra and Gujarat receive freight upgrades whose stipulated net benefits exceed all local costs. Punjab pays a new uncompensated levy with a stipulated net loss. Assam receives neither infrastructure nor levies and has no net change.\"",
+            "states": [
+              "Tamil Nadu",
+              "Delhi",
+              "Kerala",
+              "Assam",
+              "Punjab"
+            ]
+          }
+        ],
+        "label": "Opening Statements",
+        "round": 1
+      },
+      "name": "round_ready",
+      "t_ms": 12587.39999999106
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval_requested",
+      "t_ms": 12627.29999999702
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval",
+      "t_ms": 12638
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 5,
+        "label": "Opening Statements",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab"
+        ],
+        "round": 1
+      },
+      "name": "round_start",
+      "t_ms": 12639.09999999404
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 12669.59999999404
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 12672
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 12675.79999999702
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 12678.29999999702
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 12678.699999988079
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "message": "The policy mandates a new uncompensated levy in Punjab while simultaneously withholding infrastructure and no net benefit for all other states, creating a direct economic disadvantage without provision for alternative compensation to the affected states.",
+        "round": 1,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 16566.5
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "message": "The Federal Council, recognizing the stipulated net loss for Punjab and the NEUTRAL status of Assam creates a federal dispute on who should bear the burden, leaving the assessment neutral for all but states like West Bengal which explicitly receive benefits.",
+        "round": 1,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 16605.5
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "message": "The Council is OPENING on the policy: The stipulated net benefits of freight upgrades in Maharashtra and Gujarat exceed local costs, whereas Punjab incurs a specific loss while Assam receives neither infrastructure nor levies, creating an opportunity to debate who should bear the economic burden without compromising national security through integration.",
+        "round": 1,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 17628.89999999106
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "message": "The policy mandates a freight upgrade project for Maharashtra, Gujarat, and West Bengal that yields benefits exceeding local costs, while Punjab imposes a loss and Assam receives no infrastructure or levies. This creates a direct positive economic outcome for Maharashtra, Gujarat, and West Bengal, whereas Punjab faces a net loss in revenue.",
+        "round": 1,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 17629.19999998808
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "message": "The policy establishes a distinct economic trajectory where Maharashtra and Gujarat benefit from freight upgrades exceeding local costs, whereas Punjab incurs an uncompensated levy and Assam receives neither infrastructure nor levies. This stipulation suggests a clear division in economic responsibility, with states receiving the upgrade benefits without matching infrastructure expenditure from Punjab, while the other states' impacts remain undefined or unquantifiable based on the provided facts alone.",
+        "round": 1,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 18381.39999999106
+    },
+    {
+      "data": {
+        "count": 5,
+        "label": "Opening Statements",
+        "round": 1
+      },
+      "name": "round_complete",
+      "t_ms": 18381.59999999404
+    },
+    {
+      "data": {
+        "call_id": "941856483",
+        "error": null,
+        "ok": true,
+        "tool": "run_opening_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 18402.39999999106
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"states\":[\"Tamil Nadu\",\"Delhi\",\"Kerala\"],\"mandate\":\"\\\"State-specific economic impact analysis based on the stipulated net benefits exceeding local costs for Maharashtra, Gujarat, and West Bengal versus a specific loss for Punjab.\\\"\"}",
+            "id": "779412238",
+            "tool": "run_rebuttal_council"
+          }
+        ],
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 21523.79999999702
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Rebuttals",
+            "mandate": "\"State-specific economic impact analysis based on the stipulated net benefits exceeding local costs for Maharashtra, Gujarat, and West Bengal versus a specific loss for Punjab.\"",
+            "states": [
+              "Tamil Nadu",
+              "Delhi",
+              "Kerala"
+            ]
+          }
+        ],
+        "label": "Rebuttals",
+        "round": 2
+      },
+      "name": "round_ready",
+      "t_ms": 21529.89999999106
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval_requested",
+      "t_ms": 21547.69999998808
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval",
+      "t_ms": 21567.69999998808
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 3,
+        "label": "Rebuttals",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala"
+        ],
+        "round": 2
+      },
+      "name": "round_start",
+      "t_ms": 21569.5
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 21591.79999999702
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 21591.89999999106
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 21592
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "message": "The opposing claims that Punjab incurs a net loss while Assam receives no benefits are factually flawed based on the provided policy text, which does not specify the economic impact for Assam or Punjab regarding infrastructure development; therefore, neither state receives a net benefit according to the stated facts.",
+        "round": 2,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 25786.69999998808
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "message": "The transcript contains no evidence of an uncompensated levy for Punjab under the stated policy, nor does it support a net loss for Assam regarding infrastructure or levies in a way that contradicts the Maharashtra and Gujarat stipulations without introducing unquantifiable variables, thereby failing to rebut the claims that these specific states are net losers and openers respectively.\n\nThe opposing claim relies on an assumed spillover of the benefits to a state like Uttar Pradesh, which does not receive infrastructure or levies under this specific policy stipulation and offers no evidence to validate the \"net benefit exceeding costs\" or \"compensatory levy\" requirements.",
+        "round": 2,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 27589.19999998808
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Rebuttals",
+        "message": "The Opposition states that the policy's stipulation for a \"new uncompensated levy\" in Punjab without an accompanying infrastructure project creates a direct economic disadvantage, whereas the text indicates Assam receives neither infrastructure or levies but no net change. However, this contradicts the logic that Assam is excluded from both infrastructure and levies while receiving no net benefit, resulting in a loss for the state.\n\nThe Opposition claims that without an infrastructure project and levies, Assam loses neither economic benefit nor net change based on the provided facts. The text explicitly states that Punjab incurs a \"specific loss\" while Assam receives neither infrastructure nor levies, implying a net lack of benefit for the state. Therefore, the Opposition is not asserting that Assam loses its economic impact; rather, it is stating a condition for which the evidence does not support a net gain or loss.",
+        "round": 2,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 28316.79999999702
+    },
+    {
+      "data": {
+        "count": 3,
+        "label": "Rebuttals",
+        "round": 2
+      },
+      "name": "round_complete",
+      "t_ms": 28350.69999998808
+    },
+    {
+      "data": {
+        "call_id": "779412238",
+        "error": null,
+        "ok": true,
+        "tool": "run_rebuttal_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 28350.79999999702
+    },
+    {
+      "data": {
+        "calls": [
+          {
+            "arguments": "{\"summary\":\"The Federal Council has deliberated on the proposed freight upgrade project, where Maharashtra and Gujarat receive benefits exceeding local costs while Punjab incurs a net loss and Assam receives no infrastructure or levies. The policy stipulates these specific economic impacts without specifying who should bear the burden, creating a federal dispute on allocation. The deliberation has concluded with no definitive resolution based on the provided evidence, leaving states like West Bengal and Tamil Nadu as positive economic outcomes while Punjab faces a loss.\",\"positive\":[\"Tamil Nadu\",\"West Bengal\"],\"negative\":[\"Punjab\"]}",
+            "id": "374275261",
+            "tool": "publish_verdict"
+          }
+        ],
+        "step": 3,
+        "tools": [
+          "publish_verdict"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 33604
+    },
+    {
+      "data": {
+        "councils": [],
+        "label": "Verdict",
+        "round": 3
+      },
+      "name": "round_ready",
+      "t_ms": 33612.39999999106
+    },
+    {
+      "data": {
+        "round": 3
+      },
+      "name": "user_approval_requested",
+      "t_ms": 33853.59999999404
+    },
+    {
+      "data": {
+        "round": 3
+      },
+      "name": "user_approval",
+      "t_ms": 33919.79999999702
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 0,
+        "label": "Verdict",
+        "round": 3
+      },
+      "name": "round_start",
+      "t_ms": 33920.09999999404
+    },
+    {
+      "data": {
+        "impacts": {
+          "negative": [
+            "Punjab"
+          ],
+          "positive": [
+            "Tamil Nadu",
+            "West Bengal"
+          ]
+        },
+        "round": 3,
+        "summary": "The Federal Council has deliberated on the proposed freight upgrade project, where Maharashtra and Gujarat receive benefits exceeding local costs while Punjab incurs a net loss and Assam receives no infrastructure or levies. The policy stipulates these specific economic impacts without specifying who should bear the burden, creating a federal dispute on allocation. The deliberation has concluded with no definitive resolution based on the provided evidence, leaving states like West Bengal and Tamil Nadu as positive economic outcomes while Punjab faces a loss."
+      },
+      "name": "council_end",
+      "t_ms": 33928.19999998808
+    }
+  ],
+  "mode": "browser",
+  "model": "qwen3.5-0.8b-mlx",
+  "outcome": "completed",
+  "provider": "lmstudio",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-10T08:42:29.328Z",
+  "trial": 5,
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+}

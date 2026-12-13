@@ -185,6 +185,9 @@ async def stream_events(request: Request):
         feed_payload["running"] = session.orchestrator.is_council_running()
         await q.put(f"event: feed\ndata: {json.dumps(feed_payload)}\n\n")
 
+    if session.orchestrator.pending_round:
+        await q.put(f"event: round_ready\ndata: {json.dumps(session.orchestrator.pending_round)}\n\n")
+
     async def event_generator():
         try:
             while True:

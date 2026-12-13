@@ -112,6 +112,51 @@ class AnthropicDriver(BaseLlmDriver):
                 return "".join(texts).strip()
             return ""
 
+    async def complete_tools(self, messages, tools, max_tokens=4096):
+        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        history = []
+        for message in messages:
+            role = message["role"]
+            if role == "system":
+                continue
+            if role == "tool":
+                blocks = [{"type": "tool_result", "tool_use_id": message["tool_call_id"],
+                           "content": message["content"]}]
+                role = "user"
+            elif role == "assistant":
+                blocks = ([{"type": "text", "text": message["content"]}]
+                          if message.get("content") else [])
+                blocks += [{"type": "tool_use", "id": call["id"],
+                            "name": call["function"]["name"],
+                            "input": json.loads(call["function"]["arguments"])}
+                           for call in message.get("tool_calls", [])]
+            else:
+                blocks = [{"type": "text", "text": message["content"]}]
+            if history and history[-1]["role"] == role:
+                history[-1]["content"].extend(blocks)
+            else:
+                history.append({"role": role, "content": blocks})
+        payload = {
+            "model": self.model, "max_tokens": max_tokens, "system": system,
+            "messages": history, "tool_choice": {"type": "any"},
+            "tools": [{"name": t["function"]["name"],
+                       "description": t["function"]["description"],
+                       "input_schema": t["function"]["parameters"]} for t in tools],
+        }
+        async with httpx.AsyncClient(timeout=self.timeout_sec) as client:
+            response = await client.post(
+                f"{self.base_url}/v1/messages", headers=self._build_headers(), json=payload,
+            )
+            response.raise_for_status()
+            blocks = response.json().get("content", [])
+        return {
+            "role": "assistant",
+            "content": "".join(b["text"] for b in blocks if b["type"] == "text"),
+            "tool_calls": [{"id": b["id"], "type": "function",
+                            "function": {"name": b["name"], "arguments": json.dumps(b["input"])}}
+                           for b in blocks if b["type"] == "tool_use"],
+        }
+
     async def stream(
         self,
         messages: List[Dict[str, str]],

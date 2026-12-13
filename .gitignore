@@ -13,3 +13,6 @@ htmlcov/
 firebase_creds.json
 .DS_Store
 data/
+
+# Generated evaluation traces and reports
+evals/results/

@@ -100,7 +100,7 @@ class OpenAiDriver(BaseLlmDriver):
         if self.provider == "groq":
             return "https://api.groq.com/openai/v1"
         if self.provider == "lmstudio":
-            return "http://localhost:1235/v1"
+            return "http://localhost:1234/v1"
         return "https://openrouter.ai/api/v1"
 
     def _build_headers(self, api_key_override: Optional[str] = None) -> Dict[str, str]:
@@ -132,7 +132,7 @@ class OpenAiDriver(BaseLlmDriver):
         if stream:
             body["stream"] = True
 
-        effective_max_tokens = max(max_tokens or 4096, 4096)
+        effective_max_tokens = max(1, int(max_tokens or 4096))
 
         if options.get("useMaxCompletionTokens"):
             body["max_completion_tokens"] = effective_max_tokens
@@ -190,6 +190,34 @@ class OpenAiDriver(BaseLlmDriver):
                 return content
 
         return await _make_call(include_think=True, use_max_completion=False)
+
+    async def complete_tools(self, messages, tools, max_tokens=4096):
+        body = self._build_request_body(
+            messages, max_tokens, {}, include_think=False, stream=False,
+        )
+        choice = {"type": "function", "function": {"name": tools[0]["function"]["name"]}} if len(tools) == 1 and self.provider != "lmstudio" else "required"
+        body.update(tools=tools, tool_choice=choice, temperature=0)
+        async with httpx.AsyncClient(timeout=self.timeout_sec) as client:
+            response = await client.post(
+                f"{normalize_base_url(self.base_url)}/v1/chat/completions",
+                headers=self._build_headers(), json=body,
+            )
+            if response.status_code == 400 and isinstance(choice, dict) and "tool_choice" in response.text.lower():
+                body["tool_choice"] = "required"
+                response = await client.post(
+                    f"{normalize_base_url(self.base_url)}/v1/chat/completions",
+                    headers=self._build_headers(), json=body,
+                )
+            if response.status_code == 400 and "max_completion_tokens" in response.text:
+                body["max_completion_tokens"] = body.pop("max_tokens")
+                response = await client.post(
+                    f"{normalize_base_url(self.base_url)}/v1/chat/completions",
+                    headers=self._build_headers(), json=body,
+                )
+            response.raise_for_status()
+            message = response.json()["choices"][0]["message"]
+            return {"role": "assistant", "content": message.get("content"),
+                    "tool_calls": message.get("tool_calls", [])}
 
     async def stream(
         self,

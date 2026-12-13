@@ -17,6 +17,16 @@ class BaseLlmDriver(ABC):
         """Execute a non-streaming chat completion."""
         pass
 
+    async def complete_tools(
+        self, messages: List[Dict[str, Any]], tools: List[Dict[str, Any]],
+        max_tokens: int = 4096,
+    ) -> Dict[str, Any]:
+        """Return an assistant message with native OpenAI-format tool_calls.
+
+        Unsupported drivers fail explicitly; text is never parsed as a tool call.
+        """
+        raise NotImplementedError(f"Provider {self.provider} does not support native tool calling")
+
     @abstractmethod
     async def stream(
         self,

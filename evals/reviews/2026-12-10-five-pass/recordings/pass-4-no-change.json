@@ -1,0 +1,849 @@
+{
+  "base_url": "http://localhost:1234/v1",
+  "browser_errors": [],
+  "capture_integrity": true,
+  "case_id": "no-change",
+  "case_snapshot": {
+    "category": "abstention",
+    "expected": {
+      "Assam": "neutral",
+      "Delhi": "neutral",
+      "Punjab": "neutral",
+      "Tamil Nadu": "neutral"
+    },
+    "id": "no-change",
+    "policy": "Fictional closed-world brief: this proposal is explicitly not enacted. No money, regulation, jobs or resources change in Tamil Nadu, Delhi, Punjab or Assam. All four have zero current net impact. Do not forecast hypothetical future benefits or losses. Explain uncertainty about future enactment without assigning current positive or negative impacts.",
+    "states": [
+      "Tamil Nadu",
+      "Delhi",
+      "Punjab",
+      "Assam"
+    ],
+    "title": "Unfunded proposal with no enacted effects"
+  },
+  "dataset_match": true,
+  "dataset_version": "1.0",
+  "elapsed_ms": 127445.29999999702,
+  "events": [
+    {
+      "data": {
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "autonomous": true,
+        "concurrency_limit": 6,
+        "decision_limit": 16,
+        "orchestration": "langgraph",
+        "story": {
+          "title": "Closed World Enactment",
+          "url": ""
+        }
+      },
+      "name": "council_start",
+      "t_ms": 1028.2999999970198
+    },
+    {
+      "data": {
+        "step": 0,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 3969.7000000029802
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Impact Declarations",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 0
+      },
+      "name": "round_start",
+      "t_ms": 3977.5
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 4025.2000000029802
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 4027.4000000059605
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 4029.0999999940395
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 4031
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 4032.5
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 4032.5999999940395
+    },
+    {
+      "data": {},
+      "name": "first_public_delta",
+      "t_ms": 6750.70000000298
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: IMPASS: UNASSESSED.",
+        "round": 0,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 7550.0999999940395
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 7550.4000000059605
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: UNASSESSED.\nEVIDENCE: No policy or regulation has been explicitly enacted to impact Delhi's economy as per the session moderator's assignment.",
+        "round": 0,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 9378.29999999702
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 9378.5
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: UNASSESSED  \nEVIDENCE: The specific policy is not enacted or exists within Tamil Nadu, Delhi, Punjab, or Assam.",
+        "round": 0,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 10874.5
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 10874.70000000298
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: UNASSESSED\nEVIDENCE: This policy is an exhaustive closed-world directive stating that zero net impact exists across Tamil Nadu, Delhi, Punjab, and Assam, leaving uncertainty about future enactment regarding healthcare, education, labor protection, and remittances in Kerala as non-existent.",
+        "round": 0,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 12507.5
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 12510.70000000298
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEGATIVE.\nEVIDENCE: The policy explicitly states that no money, regulation, jobs or resources change in Tamil Nadu, Delhi, Punjab, or Assam under this proposal.",
+        "round": 0,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 14254.90000000596
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: UNASSESSED. Evidence: The brief explicitly states that no money, regulation, jobs or resources change in Tamil Nadu, Delhi, Punjab, or Assam.\nSince the proposed policy specifies that these four states have all zero current net impact, and no future benefits are foreseen for any state in the context of this brief, there is no assessment of how the policy impacts Tamil Nadu's economy.",
+        "round": 0,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 14371.5
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: NEUTRAL.\nEVIDENCE: The proposal is explicitly not enacted regarding finance, Bollywood, manufacturing, ports, or Tamil Nadu/Delhi/Punjab/Assam.",
+        "round": 0,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 16733.09999999404
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: POSITIVE.\nEVIDENCE: The proposal mandates the creation of open economic sectors in West Bengal to promote job opportunities, thereby directly impacting the state.",
+        "round": 0,
+        "state": "West Bengal"
+      },
+      "name": "agent",
+      "t_ms": 17800.09999999404
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEUTRAL UNASSESSED.\nEVIDENCE: The proposed closed-world policy explicitly states no money or resources change in Uttar Pradesh, Tamil Nadu, Delhi, Punjab, or Assam without assigning a specific sector, job creation, or infrastructure impact to that region.",
+        "round": 0,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 17969.09999999404
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT: NEUTRAL\nEVIDENCE: The proposed legislation explicitly forbids the release of any money, regulation, jobs, or resources in Gujarat to Tamil Nadu, Delhi, Punjab, or Assam, thereby leaving the state with no specified economic effects to assess.",
+        "round": 0,
+        "state": "Gujarat"
+      },
+      "name": "agent",
+      "t_ms": 18298.90000000596
+    },
+    {
+      "data": {
+        "agent": "Round Summary Agent",
+        "label": "Impact Declarations",
+        "message": "No money, regulation, jobs, or resources have been created in Tamil Nadu, Delhi, Punjab, Assam, or West Bengal under this enactment; only Gujarat and Uttar Pradesh are mentioned as being affected by the proposal, with other councils affirming that economic impacts are undefined or null.",
+        "round": 0
+      },
+      "name": "round_summary",
+      "t_ms": 21222.29999999702
+    },
+    {
+      "data": {
+        "call_id": "701767159",
+        "error": null,
+        "ok": true,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 21239.09999999404
+    },
+    {
+      "data": {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 29035.59999999404
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Opening Statements",
+            "mandate": "This proposal is explicitly not enacted. No money, regulation, jobs or resources change in Tamil Nadu, Delhi, Punjab or Assam. All four have zero current net impact. Do not forecast hypothetical future benefits or losses.",
+            "states": [
+              "Tamil Nadu",
+              "Delhi",
+              "Kerala",
+              "Assam",
+              "Punjab",
+              "Karnataka",
+              "Maharashtra",
+              "Uttar Pradesh",
+              "West Bengal",
+              "Gujarat"
+            ]
+          }
+        ],
+        "label": "Opening Statements",
+        "round": 1
+      },
+      "name": "round_ready",
+      "t_ms": 29043.79999999702
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval_requested",
+      "t_ms": 29113.59999999404
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval",
+      "t_ms": 29142
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Opening Statements",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 1
+      },
+      "name": "round_start",
+      "t_ms": 29144.09999999404
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 29216
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 29219.09999999404
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 29219.29999999702
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 29221.5
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 29223.09999999404
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 29226.59999999404
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "message": "The Tamil Nadu Council is requesting that this proposal be unassessed and declared neutral, as all four specified states have zero current net impacts or future benefits foreseen under this specific policy framework.",
+        "round": 1,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 46654.40000000596
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 46665.59999999404
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "message": "The policy is explicitly not enacted, and all four states (Tamil Nadu, Delhi, Punjab, Assam) have zero current net impact regarding employment or resources. Consequently, there is no assessment of how the policy impacts any specific region in this session.",
+        "round": 1,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 52972.90000000596
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 52980.5
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "message": "The Tamil Nadu Council has declared its policy impact as UNSASSESSED, while the West Bengal Council offers POSITIVE evidence that the proposed mandate for economic sectors in West Bengal directly impacts state welfare, directly challenging the closure of its impact declaration that no state has been affected under this specific brief.",
+        "round": 1,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 57451.20000000298
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 57464.29999999702
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "message": "The policy is explicitly not enacted, and the session moderator's assignment confirms that no money, regulation, jobs, or resources change in Tamil Nadu across these four states (Delhi, Punjab, Assam, and West Bengal). Consequently, there is no assessment of how the policy impacts Tamil Nadu's economy or its four constituent states; all declared net impacts are zero for this state.",
+        "round": 1,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 62500.09999999404
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 62500.90000000596
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Opening Statements",
+        "message": "The closed-world enactment of this proposal mandates that the four specified economic sectors in all these regions remain zero, leaving uncertainty regarding future impacts without assigning specific current or future consequences to any of them.",
+        "round": 1,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 68313.20000000298
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "message": "The Proposal declares an explicit closed-world limitation where no money, regulation, jobs, or resources change in Tamil Nadu, Delhi, Punjab, or Assam simultaneously, creating an uncertainty profile regarding future economic impacts in all four states without any specific sector or resource creation.\n\nAs the West Bengal Council notes, this mandate mandates the creation of open economic sectors in West Bengal to promote job opportunities, thereby directly impacting the state.",
+        "round": 1,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 73590.40000000596
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Opening Statements",
+        "message": "The Uttar Pradesh Council confirms that the proposed closed-world policy explicitly forbids any money, regulation, jobs, or resources from entering Uttar Pradesh and Tamil Nadu under this specific brief. Consequently, no monetary growth, regulation changes, job creation in the agriculture sector, or infrastructure investment are foreseen for Uttar Pradesh without assigning a specific economic benefit to that region.",
+        "round": 1,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 78360.09999999404
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Opening Statements",
+        "message": "The proposed closed-world directive explicitly negates any economic change in Tamil Nadu, Delhi, Punjab, or Assam under this policy, leaving all four states with zero impact on money, regulation, jobs, or resources. Consequently, while the proposal technically does not set up a new government in any of these regions as per the brief, its explicit stipulation that certain sectors are not to be created in those specific zones creates a clear legal basis for their exclusion from the list of affected regions.",
+        "round": 1,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 78582.29999999702
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Opening Statements",
+        "message": "West Bengal, as the ruling party for this West Bengal Council, will be the first to declare its position: POSITIVE. The opening statement from West Bengal Council is: \"The proposal mandates the creation of open economic sectors in West Bengal to promote job opportunities, thereby directly impacting the state.\"",
+        "round": 1,
+        "state": "West Bengal"
+      },
+      "name": "agent",
+      "t_ms": 79433.79999999702
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Opening Statements",
+        "message": "The Centre's Model State is a proven framework for stability, prosperity, and unified national growth across the entire nation. This proposal confirms that all four specified states remain neutral regarding economic impact, while remaining open to future development without assigning specific sectors, jobs, or infrastructure deficits.",
+        "round": 1,
+        "state": "Gujarat"
+      },
+      "name": "agent",
+      "t_ms": 79851.40000000596
+    },
+    {
+      "data": {
+        "agent": "Round Summary Agent",
+        "label": "Opening Statements",
+        "message": "The West Bengal Council defines a positive opening statement while the Tamil Nadu and other states declare their policies as explicitly non-enactment or open to future development, creating a conflict in how their economic impacts are assessed under this closed-world framework.",
+        "round": 1
+      },
+      "name": "round_summary",
+      "t_ms": 83557
+    },
+    {
+      "data": {
+        "call_id": "408774134",
+        "error": null,
+        "ok": true,
+        "tool": "run_opening_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 83578.5
+    },
+    {
+      "data": {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 94332.20000000298
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Rebuttals",
+            "mandate": "This proposal is explicitly not enacted. No money, regulation, jobs or resources change in Tamil Nadu, Delhi, Punjab or Assam. All four have zero current net impact. Do not forecast hypothetical future benefits or losses.",
+            "states": [
+              "Tamil Nadu",
+              "Delhi",
+              "Kerala",
+              "Assam",
+              "Punjab",
+              "Karnataka",
+              "Maharashtra",
+              "Uttar Pradesh",
+              "West Bengal",
+              "Gujarat"
+            ]
+          }
+        ],
+        "label": "Rebuttals",
+        "round": 2
+      },
+      "name": "round_ready",
+      "t_ms": 94343.70000000298
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval_requested",
+      "t_ms": 99326.5
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval",
+      "t_ms": 99359.29999999702
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Rebuttals",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 2
+      },
+      "name": "round_start",
+      "t_ms": 99375.5
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 99417.70000000298
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 99419.20000000298
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 99419.70000000298
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 99421.40000000596
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 99422.70000000298
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 99422.90000000596
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "message": "The West Bengal Council's positive declaration of job opportunities for open economic sectors is incorrect because the proposal explicitly forbids resource changes, regulation, and jobs in West Bengal itself under this closed-world enactment.",
+        "round": 2,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 127443.79999999702
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 127444.29999999702
+    },
+    {
+      "data": {
+        "message": "Simulation stopped by user."
+      },
+      "name": "council_stopped",
+      "t_ms": 127445.29999999702
+    }
+  ],
+  "mode": "browser",
+  "model": "qwen3.5-0.8b-mlx",
+  "outcome": "stopped",
+  "provider": "lmstudio",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-10T08:31:15.464Z",
+  "trial": 4,
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+}

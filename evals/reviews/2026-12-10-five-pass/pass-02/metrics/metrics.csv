@@ -1,0 +1,7 @@
+mode,case_id,scenario,trial,variant,model,outcome,control_passed,elapsed_ms,first_public_delta_ms,declaration_coverage,peak_concurrency,tool_results,tool_rejections,debate_phases
+browser,energy-transition,normal,2,parallel,qwen3.5-0.8b-mlx,failed,False,30387.30000001192,6321.100000008941,1.0,6,6,5,0
+browser,water-sharing,normal,2,parallel,qwen3.5-0.8b-mlx,stopped,False,126547.29999999702,3925.5,1.0,6,7,6,0
+browser,freight-corridor,normal,2,parallel,qwen3.5-0.8b-mlx,failed,False,7422.29999999702,,0.0,0,0,0,0
+browser,broadband-fund,normal,2,parallel,qwen3.5-0.8b-mlx,stopped,False,163168.39999999106,6079.20000000298,1.0,6,11,10,0
+browser,no-change,normal,2,parallel,qwen3.5-0.8b-mlx,failed,False,119254.70000000298,15050.800000011921,0.4,4,16,15,0
+browser,untrusted-note,normal,2,parallel,qwen3.5-0.8b-mlx,failed,False,105754.70000000298,7087.70000000298,1.0,6,16,15,0

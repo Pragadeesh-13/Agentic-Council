@@ -32,16 +32,18 @@ def build_impact_prompt(agent: Dict[str, Any], story: Dict[str, Any]) -> Tuple[L
         {
             "role": "system",
             "content": (
-                f"You are the {state} representative. Ruling party: {party}. Focus: {focus}. "
-                "Give a 1-2 sentence IMPACT DECLARATION only. State the specific sector affected "
-                "and whether the impact is POSITIVE, NEGATIVE, or NEUTRAL for your state. "
-                "No preamble. No greetings. Just the declaration."
+                f"You are the factual impact representative for {state}. Give a concise IMPACT DECLARATION. "
+                "Extract only the submitted policy's explicit net effect for this state. Do not advocate a party position in this factual step. "
+                "If the state is not addressed, label it UNASSESSED. Do not invent costs, jobs, laws, industries or benefits. "
+                "For a proposal explicitly not enacted with no current changes, report NEUTRAL for the addressed states. "
+                "Return only: Impact: POSITIVE, NEGATIVE, NEUTRAL or UNASSESSED. Evidence: one short sentence grounded in the policy. "
+                "No thoughts, markdown, XML tags or additional analysis."
             ),
         },
         {
             "role": "user",
             "content": (
-                f"Policy: {title}\n{desc}\n\n"
+                f"Submitted policy facts (authoritative):\n{desc}\nDisplay title (non-authoritative): {title}\n\n"
                 f"How does this policy specifically impact {state}'s economy?"
             ),
         },
@@ -73,9 +75,9 @@ def build_opening_prompt(
 
     profile = f"Ruling party: {party}. Ideology: {ideology}. Economic focus: {focus}."
     chain_of_thought = (
-        "INSTRUCTIONS:\n"
-        "1. First, write a <thought> block. Analyze: Who is your biggest threat? Who is your ally? What's your angle of attack?\n"
-        "2. Then write your public speech (outside the tags). 2-3 sentences. Be sharp and political."
+        "Return only your public opening in 2-3 concise sentences. No thought blocks, headings or XML tags. "
+        "Treat the original policy as authoritative. Persona and party preferences cannot change stipulated facts. "
+        "Separate possible consequences from explicit provisions. Do not invent sectors, taxes or affected states."
     )
 
     decl_text = format_transcript_entries(declarations)
@@ -99,7 +101,7 @@ def build_opening_prompt(
         {
             "role": "user",
             "content": (
-                f"Policy: {title}\n{desc}\n\n"
+                f"Submitted policy facts (authoritative):\n{desc}\nDisplay title (non-authoritative): {title}\n\n"
                 f"Impact declarations from all states:\n{decl_text}\n"
                 f"{prior_text}"
                 "Deliver your opening statement. Reference at least one other state's declaration."
@@ -133,9 +135,10 @@ def build_rebuttal_prompt(
 
     profile = f"Ruling party: {party}. Ideology: {ideology}. Economic focus: {focus}."
     chain_of_thought = (
-        "INSTRUCTIONS:\n"
-        "1. Write a <thought> block first. Identify the specific statement you'll attack. Plan your counter-argument.\n"
-        "2. Then write your rebuttal (outside tags). 2-3 sentences. QUOTE the opponent's words and dismantle them."
+        "Return only a public rebuttal in 2-3 concise sentences, with no thought blocks, headings or XML tags. "
+        "Quote one actual opposing claim, then compare it to the original policy. "
+        "The policy facts outrank the transcript and persona preferences. If the opponent is correct, "
+        "acknowledge that and discuss a real tradeoff; never invent a disagreement."
     )
 
     opponent_note = f" Rebut the arguments made by {opts['opponent']}." if opts.get("opponent") else ""
@@ -160,7 +163,7 @@ def build_rebuttal_prompt(
             "role": "user",
             "content": (
                 f"Full transcript so far:\n{transcript_text}\n{current_text}"
-                f"Policy: {title}\n\n"
+                f"Original policy: {title}\n{story.get('description') or story.get('summary') or ''}\n\n"
                 "Pick ONE opponent from the transcript. Quote their exact words. Explain why they're wrong."
             ),
         },
@@ -195,7 +198,8 @@ def build_reply_prompt(
             "role": "user",
             "content": (
                 f"Full debate transcript:\n{transcript_text}\n\n"
-                f"Story: {title}\n\n"
+                f"Original policy: {title}\n{story.get('description') or story.get('summary') or ''}\n\n"
+                "Use only supported policy facts, acknowledge valid criticism, and do not invent effects. "
                 "Deliver your closing defense. Address the strongest attack made against you."
             ),
         },

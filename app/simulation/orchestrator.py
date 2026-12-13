@@ -42,9 +42,10 @@ class CouncilOrchestrator:
         self.state = state if state is not None else SimulationState()
         self.barrier = (barrier or RoundBarrier()) if enable_barrier else None
 
-        self.step_delay = step_delay
-        self.speech_delay = speech_delay
-        self.verdict_delay = verdict_delay
+        # Legacy constructor options are accepted but never control execution.
+        self.last_graph_state = None
+        self.pending_round = None
+        self._round_start_event = None
         self._run_driver: Optional[BaseLlmDriver] = None
         self._cancelled = False
         self._active_run_token = 0
@@ -53,6 +54,8 @@ class CouncilOrchestrator:
     def cancel(self):
         self._cancelled = True
         self._cancelled_up_to_token = max(self._cancelled_up_to_token, self._active_run_token)
+        if self._round_start_event:
+            self._round_start_event.set()
 
     def reset_cancel(self):
         self._cancelled = False
@@ -82,7 +85,31 @@ class CouncilOrchestrator:
     def set_story(self, story: Optional[Dict[str, Any]]):
         self.state.set_story(story)
 
+    async def wait_for_user_round(self, round_num: int, label: str, councils=None):
+        """Pause a model-selected phase until this session's user starts it."""
+        if round_num == 0 or not self.barrier or not getattr(self.config, "user_round_control", True):
+            return
+        self._raise_if_cancelled()
+        event = asyncio.Event()
+        self._round_start_event = event
+        self.pending_round = {"round": round_num, "label": label, "councils": councils or []}
+        self.sse.broadcast("round_ready", self.pending_round)
+        try:
+            await event.wait()
+            self._raise_if_cancelled()
+        finally:
+            if self._round_start_event is event:
+                self.pending_round = None
+                self._round_start_event = None
+
     def mark_round_begun(self, round_num: Any) -> Dict[str, Any]:
+        if self.is_council_running():
+            round_id = normalize_round_number(round_num)
+            if (self.is_cancelled or not self.pending_round or
+                    round_id != self.pending_round["round"] or not self._round_start_event):
+                return {"ok": False, "round": round_id}
+            self._round_start_event.set()
+            return {"ok": True, "round": round_id}
         if not self.barrier:
             round_id = normalize_round_number(round_num)
             if round_id is None:
@@ -100,7 +127,7 @@ class CouncilOrchestrator:
     async def _complete(self, messages: List[Dict[str, str]], max_tokens: int, driver: Optional[BaseLlmDriver] = None) -> str:
         self._raise_if_cancelled()
         d = driver or self._active_driver()
-        res = await d.complete(messages, max_tokens)
+        res = await d.complete(messages, min(max_tokens, 1024))
         self._raise_if_cancelled()
         return res
 
@@ -143,6 +170,7 @@ class CouncilOrchestrator:
         if self.barrier:
             self.barrier.reset()
         self._run_driver = driver
+        self.last_graph_state = None
         self._cancelled = False
 
         try:
@@ -152,180 +180,26 @@ class CouncilOrchestrator:
             logger.info("Council deliberation task was cancelled.")
             raise
         except Exception as e:
+            # LangGraph can wrap a node's CancelledError; preserve run ownership
+            # and suppress stale-run errors after a stop or replacement.
+            self._raise_if_cancelled()
             logger.error(f"Council deliberation encountered an error: {e}", exc_info=True)
-            self.sse.broadcast("council_error", {"message": "Council deliberation encountered an error. Check settings and retry."})
+            self.sse.broadcast("council_error", {
+                "message": getattr(e, "public_message", "Council orchestration failed. Verify model tool-call support and provider settings."),
+                "code": getattr(e, "code", "provider_or_execution_error"),
+            })
             return False
         finally:
             _current_run_token_var.reset(ctx_tok)
             if self._active_run_token == my_token:
                 self._run_driver = None
+                self.pending_round = None
+                self._round_start_event = None
                 self.state.release()
 
     async def _run_pipeline(self, story: Dict[str, Any]):
-        council_states = getattr(self.config, "council_states", None) or DEFAULT_COUNCIL_STATES
-        all_agents = build_agent_roster(council_states)
-        all_states = [a["state"] for a in all_agents]
-        panel_size = getattr(self.config, "panel_size", 5)
-        rebuttal_size = getattr(self.config, "rebuttal_size", 3)
-        transcript = []
-
-        self.sse.broadcast(
-            "council_start",
-            {
-                "story": {"title": story.get("title", ""), "url": story.get("url", "")},
-                "agents": [{"name": a["name"], "state": a["state"]} for a in all_agents],
-            },
-        )
-
-        # ── Round 0: Impact Declarations ──────────────────────────────────────────
-        logger.info("Round 0: impact declarations")
-        self.sse.broadcast("round_start", {"round": 0, "label": "Impact Declarations", "count": len(all_agents)})
-        self.sse.broadcast(
-            "system",
-            {
-                "round": 0,
-                "message": f"Round 0: IMPACT DECLARATIONS\nAll {len(all_agents)} states declare how this policy affects them.",
-            },
-        )
-        await self._wait_for_round(0)
-
-        declarations = []
-        for agent in all_agents:
-            messages, max_tokens = prompts.build_impact_prompt(agent, story)
-            msg = await self._agent_speak(agent, messages, max_tokens, 0, "Declaration")
-            entry = {"agent": agent["name"], "state": agent["state"], "message": msg, "round": 0, "label": "Declaration"}
-            transcript.append(entry)
-            declarations.append(entry)
-            if self.step_delay:
-                await asyncio.sleep(self.step_delay)
-
-        await self._emit_round_summary(story, 0, "Impact Declarations", declarations)
-
-        # ── Moderator Panel Selection ────────────────────────────────────────────
-        logger.info("Selecting panel from declarations")
-        self.sse.broadcast(
-            "system",
-            {
-                "round": 0,
-                "loading": True,
-                "stream": True,
-                "message": "Moderator is now analysing all arguments and choosing which states move to round 1...",
-            },
-        )
-        selected_states, benched_states = await self._select_panel(declarations, all_states, panel_size)
-        self.sse.broadcast("panel_selected", {"round": 1, "selected": selected_states, "benched": benched_states})
-
-        # ── Round 1: Opening Statements ──────────────────────────────────────────
-        panel_agents = [a for a in all_agents if a["state"] in selected_states]
-        shuffled_panel = list(panel_agents)
-        random.shuffle(shuffled_panel)
-
-        order_states = [a["state"] for a in shuffled_panel]
-        self.sse.broadcast("round_start", {"round": 1, "label": "Opening Statements", "count": len(shuffled_panel), "order": order_states})
-        self.sse.broadcast(
-            "system",
-            {
-                "round": 1,
-                "message": (
-                    f"Round 1: OPENING STATEMENTS\n"
-                    f"PANEL SELECTED: {', '.join(selected_states)}\n"
-                    f"Benched: {', '.join(benched_states)}\n"
-                    f"Speaking order: {' → '.join(order_states)}"
-                ),
-            },
-        )
-        await self._wait_for_round(1)
-
-        round1_speeches = []
-        for agent in shuffled_panel:
-            messages, max_tokens = prompts.build_opening_prompt(agent, story, declarations, round1_speeches)
-            msg = await self._agent_speak(agent, messages, max_tokens, 1, "Opening")
-            entry = {"agent": agent["name"], "state": agent["state"], "message": msg, "round": 1, "label": "Opening"}
-            transcript.append(entry)
-            round1_speeches.append(entry)
-            if self.speech_delay:
-                await asyncio.sleep(self.speech_delay)
-
-        await self._emit_round_summary(story, 1, "Opening Statements", round1_speeches)
-
-        # ── Moderator Rebuttal Selection ─────────────────────────────────────────
-        logger.info("Round 2: selecting rebuttals")
-        self.sse.broadcast(
-            "system",
-            {
-                "round": 1,
-                "loading": True,
-                "stream": True,
-                "message": "Moderator is now analysing all arguments and choosing which states move to round 2...",
-            },
-        )
-        rebuttal_states = await self._select_rebuttal_panel(story, transcript, selected_states, rebuttal_size)
-        rebuttal_agents = [a for a in all_agents if a["state"] in rebuttal_states]
-        random.shuffle(rebuttal_agents)
-        rebuttal_order = [a["state"] for a in rebuttal_agents]
-
-        self.sse.broadcast("rebuttal_selected", {"round": 2, "rebuttal_panel": rebuttal_states})
-        self.sse.broadcast("round_start", {"round": 2, "label": "Rebuttals", "count": len(rebuttal_agents), "order": rebuttal_order})
-        self.sse.broadcast("system", {"round": 2, "message": f"Round 2: REBUTTALS\n{' → '.join(rebuttal_order)} will debate."})
-        await self._wait_for_round(2)
-
-        round2_speeches = []
-        for agent in rebuttal_agents:
-            messages, max_tokens = prompts.build_rebuttal_prompt(agent, story, transcript, round2_speeches)
-            msg = await self._agent_speak(agent, messages, max_tokens, 2, "Rebuttal")
-            entry = {"agent": agent["name"], "state": agent["state"], "message": msg, "round": 2, "label": "Rebuttal"}
-            transcript.append(entry)
-            round2_speeches.append(entry)
-            if self.speech_delay:
-                await asyncio.sleep(self.speech_delay)
-
-        await self._emit_round_summary(story, 2, "Rebuttals", round2_speeches)
-
-        # ── Round 3: Right of Reply ──────────────────────────────────────────────
-        logger.info("Round 3: selecting right of reply")
-        self.sse.broadcast(
-            "system",
-            {
-                "round": 2,
-                "loading": True,
-                "stream": True,
-                "message": "Moderator is identifying the most attacked state for Right of Reply...",
-            },
-        )
-        reply_state_name = await self._select_reply_state(story, transcript, rebuttal_states, selected_states or all_states)
-        reply_agent = next((a for a in all_agents if a["state"] == reply_state_name), None)
-
-        if reply_agent:
-            self.sse.broadcast("reply_selected", {"round": 3, "reply_state": reply_state_name})
-            self.sse.broadcast("round_start", {"round": 3, "label": "Right of Reply", "count": 1, "order": [reply_state_name]})
-            self.sse.broadcast(
-                "system",
-                {
-                    "round": 3,
-                    "message": f"Round 3: RIGHT OF REPLY\nRight of Reply granted to: {reply_state_name}\n{reply_state_name} has the final word.",
-                },
-            )
-            await self._wait_for_round(3)
-
-            messages, max_tokens = prompts.build_reply_prompt(reply_agent, story, transcript)
-            msg = await self._agent_speak(reply_agent, messages, max_tokens, 3, "Right of Reply")
-            round3_entry = {"agent": reply_agent["name"], "state": reply_agent["state"], "message": msg, "round": 3, "label": "Right of Reply"}
-            transcript.append(round3_entry)
-            if self.speech_delay:
-                await asyncio.sleep(self.speech_delay)
-            await self._emit_round_summary(story, 3, "Right of Reply", [round3_entry])
-
-        # ── Round 4: Summary, Verdict & State Map Assessment ─────────────────────
-        logger.info("Round 4: summary and verdict")
-        self.sse.broadcast("round_start", {"round": 4, "label": "Verdict", "count": 0, "order": []})
-        if self.verdict_delay:
-            await asyncio.sleep(self.verdict_delay)
-
-        summary = await self._get_council_summary(story, transcript)
-        impacts = await self._get_impact_assessment(story, transcript, all_states)
-
-        self.sse.broadcast("council_end", {"round": 4, "summary": summary, "impacts": impacts})
-        logger.info(f"Deliberation complete. Positive impacts: {impacts.get('positive')}, Negative: {impacts.get('negative')}")
+        from app.simulation.moderator_graph import ModeratorGraph
+        self.last_graph_state = await ModeratorGraph(self).run(story)
 
     async def _agent_speak(self, agent: Dict[str, Any], messages: List[Dict[str, str]], max_tokens: int, round_num: int, label: str) -> str:
         self._raise_if_cancelled()
@@ -367,7 +241,7 @@ class CouncilOrchestrator:
                     self._raise_if_cancelled()
                     cleaned = sanitize_model_output(res)
                 if not cleaned:
-                    cleaned = "No response received from model provider. Verify the model is loaded and reachable."
+                    raise ValueError("Delegate returned no public evidence")
                 self.sse.broadcast("agent", {
                     **payload_base,
                     "message": cleaned,
@@ -379,14 +253,15 @@ class CouncilOrchestrator:
             except Exception as e:
                 self._raise_if_cancelled()
                 logger.error(f"Agent streaming failed for {agent['state']}: {e}")
-                fallback = "Signal lost. Unable to reach model provider."
-                self.sse.broadcast("agent", {**payload_base, "message": fallback})
-                return fallback
+                self.sse.broadcast("agent_error", {**payload_base, "message": "Council delegate failed."})
+                raise RuntimeError(f"Council delegate failed: {agent['state']}") from e
         else:
             try:
                 res = await d.complete(messages, max_tokens)
                 self._raise_if_cancelled()
                 cleaned = sanitize_model_output(res)
+                if not cleaned:
+                    raise ValueError("Delegate returned no public evidence")
                 thought_match = re.search(r"<(?:thought|think)\b[^>]*>([\s\S]*?)<\/(?:thought|think)>", res, re.IGNORECASE)
                 extracted_reasoning = thought_match.group(1).strip() if thought_match else ""
                 self.sse.broadcast("agent", {
@@ -400,9 +275,8 @@ class CouncilOrchestrator:
             except Exception as e:
                 self._raise_if_cancelled()
                 logger.error(f"Agent completion failed for {agent['state']}: {e}")
-                fallback = "Signal lost. Unable to reach model provider."
-                self.sse.broadcast("agent", {**payload_base, "message": fallback})
-                return fallback
+                self.sse.broadcast("agent_error", {**payload_base, "message": "Council delegate failed."})
+                raise RuntimeError(f"Council delegate failed: {agent['state']}") from e
 
     async def _select_panel(self, declarations: List[Dict[str, Any]], all_states: List[str], panel_size: int) -> tuple[List[str], List[str]]:
         messages, max_tokens = prompts.build_selection_prompt(declarations, all_states, panel_size)
@@ -570,13 +444,3 @@ class CouncilOrchestrator:
         if len(plain) > 160:
             plain = plain[:157].rsplit(" ", 1)[0] + "..."
         return f"The policy is about {plain}." if plain else "Policy summary unavailable."
-
-    async def _wait_for_round(self, round_num: int):
-        self._raise_if_cancelled()
-        if not self.barrier:
-            return
-        await self.barrier.wait_for_round_begin(
-            round_num,
-            on_waiting=lambda r: None if self.is_cancelled else self.sse.notify_status(f"Waiting for user to begin round {r}."),
-        )
-        self._raise_if_cancelled()

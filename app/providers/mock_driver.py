@@ -68,6 +68,42 @@ class MockDriver(BaseLlmDriver):
     ) -> str:
         return self._determine_response(messages)
 
+    async def complete_tools(self, messages, tools, max_tokens=4096):
+        """Deterministic offline moderator; production drivers use native APIs."""
+        import re
+        states = json.loads(re.search(r"Available states: (\[.*?\])", messages[0]["content"]).group(1))
+        prior = [c for m in messages if m["role"] == "assistant" for c in m.get("tool_calls", [])]
+        step = len(prior)
+        for message in messages:
+            if message.get("role") != "user":
+                continue
+            try:
+                snapshot = json.loads(message["content"])
+                if isinstance(snapshot, dict) and "completed_phases" in snapshot:
+                    step = len(snapshot["completed_phases"])
+            except (ValueError, TypeError):
+                pass
+        panel_size = int(re.search(r"opening panel size: (\d+)", messages[0]["content"]).group(1))
+        rebuttal_size = int(re.search(r"rebuttal size: (\d+)", messages[0]["content"]).group(1))
+        panel = states[:max(1, panel_size)]
+        rebuttal = panel[:max(1, rebuttal_size)]
+        phases = [("declaration", states), ("opening", panel),
+                  ("rebuttal", rebuttal), ("reply", rebuttal[:1])]
+        if step < len(phases):
+            kind, participants = phases[step]
+            name = "run_council"
+            arguments = {"kind": kind, "states": participants,
+                         "mandate": f"Evaluate the policy through {kind} evidence and regional tradeoffs."}
+        else:
+            name = "publish_verdict"
+            arguments = {"summary": "The council examined regional benefits and transition costs. "
+                         "Targeted support and phased implementation address the disputed burdens.",
+                         "positive": states[:len(states)//2], "negative": states[len(states)//2:]}
+        return {"role": "assistant", "content": None, "tool_calls": [{
+            "id": f"mock_{step}", "type": "function",
+            "function": {"name": name, "arguments": json.dumps(arguments)},
+        }]}
+
     async def stream(
         self,
         messages: List[Dict[str, str]],

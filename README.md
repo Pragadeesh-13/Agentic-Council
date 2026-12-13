@@ -3,19 +3,21 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://agentic-council.onrender.com)
 [![Watch Full Demo Video](https://img.shields.io/badge/YouTube-Watch%20Demo%20Video-red?style=for-the-badge&logo=youtube)](https://youtu.be/eq6kSK9gmZo)
 
-Agentic Council is an asynchronous simulation platform built with Python (FastAPI, AsyncIO, Uvicorn) that models multi-agent federal council deliberations on national public policy proposals. The system orchestrates autonomous state delegates with distinct economic profiles, regional interests, and political alignments across structured debate rounds, producing real-time streamed arguments, interactive visual maps, and quantitative economic verdicts.
+Agentic Council is an asynchronous simulation platform built with Python (FastAPI, LangGraph, AsyncIO, Uvicorn) that models multi-agent federal council deliberations on national public policy proposals. The system orchestrates autonomous state delegates with distinct economic profiles, regional interests, and political alignments through moderator-directed council tool calls, producing real-time streamed arguments, interactive visual maps, and quantitative economic verdicts.
 
 > 🌐 **Live Demo**: [https://agentic-council.onrender.com](https://agentic-council.onrender.com)  
 > 📺 **Full Video Walkthrough**: [Watch the complete 7-minute deliberation simulation on YouTube (https://youtu.be/eq6kSK9gmZo)](https://youtu.be/eq6kSK9gmZo)
 
 ---
 
-## Engineering Impact & Key Metrics
+## Engineering and evaluation
 
-- **Eliminated single-LLM bias and skipped regional viewpoints** by replacing monolithic one-shot prompts with **10 isolated state council personas** across **5 structured parliamentary debate rounds** (Impact Declarations, 5-State Opening Chamber, 3-State Rebuttals, Right of Reply, and Final Verdict), verified by **625/625 passing automated test scenarios**, giving each delegation distinct economic priorities and ruling-party alliances.
-- **Prevented context overloading and indistinguishable generic summaries** by scoping each delegate's prompt to its **own role, round transcript slice, and targeted rebuttal opponent**, as measured by **zero dropped turn verdicts and live token-level thought/speech separation**, enabling transparent cross-examination and an automated Right of Reply for the most challenged state.
-- **Turned conflicting state arguments into an actionable federal verdict** across **36+ Indian state and union territory jurisdictions** on an interactive map, as measured by **automated positive/negative impact classification and real-time active-speaker highlighting**, by synthesizing floor transcripts into winner/loser economic heatmaps.
-- **Enabled reproducible multi-perspective policy debates across 6 cloud and local AI providers** (`OpenRouter`, `OpenAI`, `Anthropic`, `Groq`, `LM Studio / Ollama`, and `Mock`) with **up to 100 replayable council transcripts per user**, by persisting full round-by-round arguments, moderator rulings, and verdicts across desktop and mobile views.
+- LangGraph moderator chooses council tasks and participants through native tool calls; delegates execute concurrently with bounded concurrency.
+- Users approve later phases through round-start controls. Sessions retain separate state, credentials and streamed transcripts.
+- A visible browser recorder measures live completion, participation, tool results, latency and impact-label accuracy on fictional policy briefs.
+- Controlled offline experiments measure fault handling and paired serial/parallel scheduling. Scripted outputs are excluded from model-quality scores.
+
+Evaluation results are generated from recorded runs rather than inferred from test counts. See [the evaluation protocol](evals/README.md) for dataset definitions, reproducible commands, artifact formats and limits on resume claims.
 
 ---
 
@@ -24,7 +26,7 @@ Agentic Council is an asynchronous simulation platform built with Python (FastAP
 > 🌐 **Live Application**: [https://agentic-council.onrender.com](https://agentic-council.onrender.com)  
 > 🎬 **Watch the full run**: [YouTube Full Video Demo](https://youtu.be/eq6kSK9gmZo)
 
-Agentic Council simulates a multi-agent deliberation process across structured sequential rounds:
+Agentic Council uses a moderator to direct deliberation. The walkthrough below illustrates a typical set of stages; the moderator chooses the actual tasks and follow-ups.
 
 ### 1. Policy Ingestion & Configuration
 ![Policy Configuration & Ingestion](assets/demo/01-policy-setup.gif)
@@ -40,7 +42,7 @@ Agentic Council simulates a multi-agent deliberation process across structured s
 
 ### 3. Round 1: Opening Statements & Moderator Selection
 ![Round 1 Opening Statements](assets/demo/03-round1-opening-statements.gif)
-> **Chamber Selection**: The AI moderator reviews all state declarations, selects the top 5 most affected states for the primary deliberation chamber (benching lower-impact states), and delegates present formal opening positions in randomized speaking order.
+> **Chamber Selection**: The AI moderator reviews all state declarations, selects the top 5 most affected states for the primary deliberation chamber (benching lower-impact states), and delegates present formal opening positions in parallel.
 
 ---
 
@@ -62,6 +64,29 @@ Agentic Council simulates a multi-agent deliberation process across structured s
 
 ---
 
+## Moderator orchestration
+
+Each policy run creates a fresh LangGraph supervisor. The latest [five-pass evaluation](EVALUATION.md) records all 30 browser runs, tuning history, scores and remaining factuality defects. The session moderator uses native model tool calls to choose the next work, participants, and assignment:
+
+- Phase-specific native tools (`run_declaration_council`, `run_opening_council`, `run_rebuttal_council`, `run_reply_council`) launch council subgraphs. LangGraph `Send` dispatches state delegates concurrently, and joins their completed evidence before returning a tool result.
+- `publish_verdict(summary, positive, negative)` ends the graph with the moderator's synthesis. Every configured state must have contributed an impact declaration, and impact lists must contain valid, unique, nonoverlapping states.
+
+The graph loops from moderator to tools and back to moderator until a verdict is published. The moderator chooses participants and assignments within phase and panel limits. Mixed-impact deliberations require openings and rebuttals; one reply is optional. Explicitly neutral/unassessed declarations can permit a short verdict, with a remaining formatter/detector mismatch documented in EVALUATION.md. Completed phases cannot repeat. Independent council calls in one model response run concurrently against the same evidence snapshot, within aggregate participant limits. Model-visible context uses bounded excerpts; complete public traces remain available for audit. Round-completion events are independent of optional standalone model summaries (`ROUND_SUMMARIES=false` by default). Dependent work waits for the next moderator decision. The familiar rounds below illustrate a typical debate, rather than a prescribed sequence.
+
+The first council phase starts with Begin Simulation. Later moderator-selected phases emit `round_ready` and wait for the user to click **Begin next round**, including before the verdict. Independent councils selected together share one phase approval and then execute in parallel. There are no speech delays, verdict timers, or artificial assessment holds. FastAPI, policy intake, session credentials, history, stop controls, and SSE remain in place. Council IDs are allocated dynamically; clients should use event labels rather than assume that verdict is always round 4. `POST /api/round/begin` releases only the currently pending phase in that session. Wrong or future round IDs cannot pre-approve work. Pending phase controls are replayed when SSE reconnects. Set `USER_ROUND_CONTROL=false` for unattended execution.
+
+OpenAI-compatible providers and Anthropic use their native tool protocols through the existing driver layer. The selected model must support tool calling; unsupported responses fail explicitly. The mock provider supplies a deterministic offline moderator for tests. Delegates keep their existing persona prompts and streamed public responses.
+
+Each moderator decision receives current coverage and remaining-budget feedback. While declarations are missing, only declaration tasks are offered; missing state names are returned in validation errors. Invalid tool arguments return errors to the moderator for correction. Decision limits and a shared worker concurrency limit bound execution; delegate failures fail the run instead of becoming invented evidence. Stopping a run cancels the graph and its workers. Graph state is held in memory for each run and is isolated by session; process restart recovery and durable graph checkpoints are not implemented.
+
+| Setting | Default | Purpose |
+|---|---|---|
+| `USER_ROUND_CONTROL` | `true` | Wait for a user click before each phase after the first |
+| `MODERATOR_MAX_STEPS` | `16` | Maximum moderator decisions, including corrections and verdict |
+| `COUNCIL_CONCURRENCY` | `6` | Maximum active delegates across all council calls in a run |
+| `PANEL_SIZE` | `5` | Suggested opening panel size for the moderator |
+| `REBUTTAL_SIZE` | `3` | Suggested rebuttal panel size for the moderator |
+
 ## System Architecture
 
 ```
@@ -72,12 +97,13 @@ Agentic-Council/
 │   ├── personas/       # State persona profiles, geopolitical interests, and alliances
 │   ├── prompts/        # Deliberation, cross-examination, and verdict prompt templates
 │   ├── providers/      # OpenRouter, OpenAI, Anthropic, Groq, LM Studio/Ollama, and Mock drivers
-│   ├── simulation/     # Orchestrator, round barriers, keyword analysis, and state machines
+│   ├── simulation/     # LangGraph moderator, parallel council subgraphs, and session state
 │   ├── utils/          # Thought buffer parsing, content sanitization, and JSON extraction
 │   ├── config.py       # Pydantic settings schema and environment parsing
 │   └── main.py         # FastAPI application exposing REST and SSE streaming endpoints
 ├── public/             # Responsive web UI (desktop + mobile), auth pages, themes, and India GeoJSON map
-├── tests/              # Pytest unit, integration, adversarial, and regression tests
+├── evals/              # Evaluation runner, scoring, fault injection and reports
+├── tests/              # Small evaluator correctness checks
 ├── run.py              # Application launch entry point
 ├── requirements.txt    # Project runtime dependencies
 └── .env.example        # Environment variable configuration template
@@ -168,22 +194,18 @@ Once running, navigate to [http://localhost:3000](http://localhost:3000) in your
 
 ---
 
-## Testing
+## Evaluation
 
-Execute the test suite using `pytest` (625 automated tests):
+Open the application with `?evaluate=1` to record live debates in the integrated browser. The recording panel exposes current metrics and exports public event traces for scoring. Live evaluations always use the user interface; the CLI does not run live-model debates.
+
 ```bash
-python -m pytest tests/ -v
+python -m pip install -r requirements-dev.txt
+python -m pytest
+python -m evals.run offline --trials 3 --compare-serial
+python -m evals.run browser-report --recordings /absolute/path/to/recording.json
 ```
 
-The test suite covers:
-- Thought buffer token streaming and tag extraction
-- JSON response extraction and markdown code block parsing
-- Persona profile construction and alliance mapping
-- Round barrier concurrency and execution synchronization
-- Keyword analysis and sentiment aggregation
-- Session security and credential encryption
-- REST API and Server-Sent Event endpoints
-- End-to-end deliberation pipeline execution
+The old regression/adversarial suite and its test-count claims have been removed. The remaining small checks verify metric calculations and controlled orchestration outcomes. For the six-case dataset, quality definitions, human review rubric and how to use measured results in a resume, see [evals/README.md](evals/README.md).
 
 ---
 

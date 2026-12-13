@@ -3517,3 +3517,7 @@ body {
 [data-theme="light"] .theme-icon-light {
   display: block !important;
 }
+
+/* Council output must wrap inside narrow panels, including unbroken model tokens. */
+.agent-card, .agent-speech-list, .agent-speech, .agent-decision-block { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.agent-decision-body { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: normal; white-space: pre-wrap; }

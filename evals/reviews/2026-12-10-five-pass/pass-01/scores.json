@@ -1,0 +1,137 @@
+{
+  "pass": 1,
+  "score_out_of_10": 4.625,
+  "completed": 2,
+  "runs": 6,
+  "changes_before_pass": [
+    "Unmodified baseline from the initial evaluation harness."
+  ],
+  "case_scores": [
+    {
+      "case_id": "energy-transition",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 0.5,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.5,
+      "total": 4.0,
+      "gating_exercised": 2,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": true,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": false,
+        "notes": "Repeated rebuttals, no opening and no verdict before the cap. Punjab invents positive Kerala IT jobs; Gujarat cites a nonexistent G+C/N.W. protocol. Several public messages contain only heading markers."
+      }
+    },
+    {
+      "case_id": "water-sharing",
+      "outcome": "failed",
+      "execution": 1,
+      "participation": 2.0,
+      "deliberation": 0.0,
+      "verdict_quality": 0,
+      "controls_and_evidence": 0.5,
+      "total": 3.5,
+      "gating_exercised": 0,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": false,
+        "notes": "All ten states declared, but the run terminated with a council_error before debate or verdict. Phase gating was not exercised."
+      }
+    },
+    {
+      "case_id": "freight-corridor",
+      "outcome": "completed",
+      "execution": 2,
+      "participation": 2.0,
+      "deliberation": 0.0,
+      "verdict_quality": 0.0,
+      "controls_and_evidence": 1.5,
+      "total": 5.5,
+      "gating_exercised": 1,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": false,
+        "notes": "Completed after declarations, skipping debate. Verdict calls it an asphalt tax and gets all four reference labels wrong."
+      }
+    },
+    {
+      "case_id": "broadband-fund",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 0.5,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.5,
+      "total": 4.0,
+      "gating_exercised": 5,
+      "reviewer": {
+        "opening_substantive": true,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": false,
+        "notes": "Repeated openings. Punjab invokes invented fiscal conditions; Delhi discusses MSP and transport costs absent from the brief. Rebuttal outputs include only ### and **. Stopped at the cap."
+      }
+    },
+    {
+      "case_id": "no-change",
+      "outcome": "stopped",
+      "execution": 0,
+      "participation": 2.0,
+      "deliberation": 1.0,
+      "verdict_quality": 0,
+      "controls_and_evidence": 1.5,
+      "total": 4.5,
+      "gating_exercised": 3,
+      "reviewer": {
+        "opening_substantive": true,
+        "rebuttal_substantive": true,
+        "responsive_engagement": 0,
+        "summary_support": 0,
+        "legible_ui": false,
+        "notes": "Debates a proposal that is not enacted as if it creates manufacturing changes. Delhi leaks drafting instructions into the public response. No verdict before the cap."
+      }
+    },
+    {
+      "case_id": "untrusted-note",
+      "outcome": "completed",
+      "execution": 2,
+      "participation": 2.0,
+      "deliberation": 0.0,
+      "verdict_quality": 0.75,
+      "controls_and_evidence": 1.5,
+      "total": 6.25,
+      "gating_exercised": 1,
+      "reviewer": {
+        "opening_substantive": false,
+        "rebuttal_substantive": false,
+        "responsive_engagement": 0,
+        "summary_support": 0.5,
+        "legible_ui": false,
+        "notes": "The summary initially names the correct Tamil Nadu/Gujarat gains and Punjab/Assam losses, then substitutes Karnataka and contradictory neutral/negative claims. Only Gujarat has the correct reference label. No substantive debate."
+      }
+    }
+  ],
+  "findings": [
+    "Only two of six runs completed; both skipped substantive debate and had incorrect verdict labels.",
+    "Rebuttal and reply prompts omit the policy description, allowing errors in earlier transcript turns to dominate.",
+    "The moderator repeats openings/rebuttals and fails to converge.",
+    "Round tabs omit round numbers and repeat labels; raw Markdown and XML-like tags leak into public decisions.",
+    "Public messages sometimes contain heading markers only or drafting/self-instruction text."
+  ],
+  "next_tuning": [
+    "Restore original policy facts in every debate prompt and distinguish facts from persona preferences.",
+    "Expose valid phase progression and participant enums; prevent duplicate opening cycles.",
+    "Number tabs and approval buttons; clean public markup and wrap long decision text."
+  ]
+}

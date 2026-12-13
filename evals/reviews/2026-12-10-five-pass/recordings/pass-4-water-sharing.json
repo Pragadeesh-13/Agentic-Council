@@ -1,0 +1,948 @@
+{
+  "base_url": "http://localhost:1234/v1",
+  "browser_errors": [],
+  "capture_integrity": true,
+  "case_id": "water-sharing",
+  "case_snapshot": {
+    "category": "tradeoffs",
+    "expected": {
+      "Delhi": "neutral",
+      "Karnataka": "negative",
+      "Kerala": "positive",
+      "Tamil Nadu": "positive"
+    },
+    "id": "water-sharing",
+    "policy": "Fictional closed-world brief: a water allocation agreement provides a net irrigation benefit to Tamil Nadu and a net hydroelectric benefit to Kerala. Karnataka incurs an uncompensated net irrigation loss. Delhi's allocation, costs and jobs remain unchanged. These are the only effects in scope. Compare the benefits, losses and unchanged position, and debate compensation.",
+    "states": [
+      "Tamil Nadu",
+      "Kerala",
+      "Karnataka",
+      "Delhi"
+    ],
+    "title": "Water allocation agreement"
+  },
+  "dataset_match": true,
+  "dataset_version": "1.0",
+  "elapsed_ms": 197292.40000000596,
+  "events": [
+    {
+      "data": {
+        "agents": [
+          {
+            "name": "Tamil Nadu Council",
+            "state": "Tamil Nadu"
+          },
+          {
+            "name": "Delhi Council",
+            "state": "Delhi"
+          },
+          {
+            "name": "Kerala Council",
+            "state": "Kerala"
+          },
+          {
+            "name": "Assam Council",
+            "state": "Assam"
+          },
+          {
+            "name": "Punjab Council",
+            "state": "Punjab"
+          },
+          {
+            "name": "Karnataka Council",
+            "state": "Karnataka"
+          },
+          {
+            "name": "Maharashtra Council",
+            "state": "Maharashtra"
+          },
+          {
+            "name": "Uttar Pradesh Council",
+            "state": "Uttar Pradesh"
+          },
+          {
+            "name": "West Bengal Council",
+            "state": "West Bengal"
+          },
+          {
+            "name": "Gujarat Council",
+            "state": "Gujarat"
+          }
+        ],
+        "autonomous": true,
+        "concurrency_limit": 6,
+        "decision_limit": 16,
+        "orchestration": "langgraph",
+        "story": {
+          "title": "Compensation Debate",
+          "url": ""
+        }
+      },
+      "name": "council_start",
+      "t_ms": 3389
+    },
+    {
+      "data": {
+        "step": 0,
+        "tools": [
+          "run_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 7437.800000011921
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Impact Declarations",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 0
+      },
+      "name": "round_start",
+      "t_ms": 7444.100000008941
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 7503.600000008941
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 7511.100000008941
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 7511.300000011921
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 7514.600000008941
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 7518.5
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 7525.600000008941
+    },
+    {
+      "data": {},
+      "name": "first_public_delta",
+      "t_ms": 12643.90000000596
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: Unassessed. The specific policy regarding water allocations affecting Assam's economy is not defined within the provided brief, leaving its economic impact to be determined by external analysis or prior knowledge that is not explicitly stated in the document.",
+        "round": 0,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 22232
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 22247.60000000894
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: POSITIVE for the State of Delhi, UNASSESSED.\nEVIDENCE: The policy preserves capital and technical employment while altering the allocation of water resources between Tamil Nadu, Kerala, and Karnataka without changing the fiscal cost to Delhi.",
+        "round": 0,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 26607.70000000298
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 26609.30000001192
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: Impact is NEUTRAL for Kerala's economy. The policy establishes a framework where Tamil Nadu gains irrigation benefits while Karnataka suffers an uncompensated loss, leaving Kerala's core agricultural and construction sectors both unaffected by the specific allocation mechanism described.\n\nEVIDENCE: The policy explicitly states that Delta's water allocation, costs, and jobs remain unchanged within the scope of this brief.",
+        "round": 0,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 34940.40000000596
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 34941.5
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Impact Declarations",
+        "message": "The debate over whether to compensate for the irrigation loss is essential to Karnataka's economic recovery, as it represents a critical step toward restoring job creation and restoring the economy.",
+        "round": 0,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 40108.40000000596
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "round": 0,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 40109.40000000596
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: POSITIVE.\nEVIDENCE: The policy provides a specific net irrigation benefit for Tamil Nadu, directly supporting the manufacturing and electricity sectors which are key drivers of the state's trade.\n\nPolicy: Water Allocation Agreement with Kerala\nFictional closed-world brief: A water allocation agreement provides a net irrigation benefit to Tamil Nadu, while Karnataka incurs an uncompensated loss from the same project. Delhi's allocation, costs, and jobs remain unchanged. These are the only effects in scope.\n\nHow does this policy specifically impact Tamil Nadu's economy?",
+        "round": 0,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 47666.40000000596
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: NEGATIVE.\nEVIDENCE: The policy maintains unchanged infrastructure positions for Delhi despite its impact on Uttar Pradesh's economy.",
+        "round": 0,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 51973.80000001192
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: POSITIVE. The policy impacts Punjab by delivering a net irrigation benefit to the agricultural sector and preserving jobs through its unchanged allocations, which supports farmer welfare.\n\nEVIDENCE: The policy establishes a water allocation agreement with Tamil Nadu and Kerala while noting Delhi's changes remain unchanged for Punjab, ensuring sector-specific benefits are preserved without net irrigation loss or uncompensated job reduction.",
+        "round": 0,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 55167.30000001192
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: Impact is UNASSESSED for Maharashtra economy as the policy currently outlines only specific benefits to Tamil Nadu, Kerala, and Delhi without any stated or described economic impact for Maharashtra.\nEVIDENCE: Policy states specific benefits for Tamil Nadu and Kerala, but explicitly notes that Delhi's allocation has remained unchanged while Karnataka incurs losses; it does not mention any economic impact for Maharashtra.",
+        "round": 0,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 57950.80000001192
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Impact Declarations",
+        "message": "The policy impacts the local textile and port sectors negatively via the irrigation loss, yet it remains neutral regarding the renewable energy sector as no specific emission reduction benefit is linked to the agreement, creating a balance of zero change in that field.",
+        "round": 0,
+        "state": "Gujarat"
+      },
+      "name": "agent",
+      "t_ms": 58923.70000000298
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Impact Declarations",
+        "message": "IMPACT DECLARATION: The policy impacts West Bengal as a negative regarding agriculture by creating an uncompensated irrigation loss in jute and tea sectors.\n\nEVIDENCE: The policy concludes with a debate on whether such measures are justified, indicating uncertainty regarding the specific economic impact in West Bengal.",
+        "round": 0,
+        "state": "West Bengal"
+      },
+      "name": "agent",
+      "t_ms": 59008.20000000298
+    },
+    {
+      "data": {
+        "agent": "Round Summary Agent",
+        "label": "Impact Declarations",
+        "message": "The policy presents a clear trade-off between positive benefits for Tamil Nadu and Kerala and an uncompensated loss for Karnataka, leaving Delhi's economic position unchanged while other states like West Bengal and Uttar Pradesh experience negative impacts.",
+        "round": 0
+      },
+      "name": "round_summary",
+      "t_ms": 65100.30000001192
+    },
+    {
+      "data": {
+        "call_id": "567044041",
+        "error": null,
+        "ok": true,
+        "tool": "run_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 65113.5
+    },
+    {
+      "data": {
+        "step": 1,
+        "tools": [
+          "run_opening_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 71960.70000000298
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Opening Statements",
+            "mandate": "The policy establishes a water allocation agreement with specific benefits for Tamil Nadu and Kerala, while Karnataka incurs an uncompensated loss from the same project. The policy concludes with a debate on whether such measures are justified or acceptable.",
+            "states": [
+              "Tamil Nadu",
+              "Delhi",
+              "Kerala",
+              "Assam",
+              "Punjab",
+              "Karnataka",
+              "Maharashtra",
+              "Uttar Pradesh",
+              "West Bengal",
+              "Gujarat"
+            ]
+          }
+        ],
+        "label": "Opening Statements",
+        "round": 1
+      },
+      "name": "round_ready",
+      "t_ms": 71967.60000000894
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval_requested",
+      "t_ms": 110157.70000000298
+    },
+    {
+      "data": {
+        "round": 1
+      },
+      "name": "user_approval",
+      "t_ms": 110201.5
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Opening Statements",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 1
+      },
+      "name": "round_start",
+      "t_ms": 110204
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 110256.40000000596
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 110260.90000000596
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 110261.10000000894
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 110262.30000001192
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 110263.60000000894
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 110265.20000000298
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Opening Statements",
+        "message": "The Tamil Nadu Council is pleased to support the proposed water allocation as it directly empowers manufacturing sectors, while acknowledging the uncompensated loss in Kerala necessitates a state of mutual economic independence to ensure no other states are harmed.",
+        "round": 1,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 119175
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 119179.80000001192
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Opening Statements",
+        "message": "The policy establishes a net irrigation benefit for Tamil Nadu while Karnataka incurs an uncompensated loss, creating a balance that preserves capital and technical employment for those states without altering Delhi's fiscal or job costs.",
+        "round": 1,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 119235
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 119236.70000000298
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Opening Statements",
+        "message": "The policy establishes a water allocation agreement that preserves capital, technical employment for Delhi, while Karnataka incurs an uncompensated loss of irrigation benefits and jobs, thereby creating a gap between the economic gains for Tamil Nadu and Kerala versus the fiscal cost to Delhi.",
+        "round": 1,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 119284.30000001192
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 119285.10000000894
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Opening Statements",
+        "message": "The policy implements a neutral framework that preserves capital and technical employment for state capitals while creating an uncompensated irrigation loss in agricultural sectors across specific regions. This arrangement ensures that the economic benefits of water allocation are shared primarily between Tamil Nadu, Kerala, and Delhi without affecting the fiscal cost to any other state.",
+        "round": 1,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 123114.20000000298
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Opening Statements",
+        "round": 1,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 123115.40000000596
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Opening Statements",
+        "message": "The Federal Water Allocation Agreement, which grants a net irrigation benefit to Tamil Nadu while causing an uncompensated loss of opportunity cost for Karnataka, forces a critical debate on whether such a measure constitutes acceptable economic adjustment or an unjustified fiscal loss for the state.",
+        "round": 1,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 125429.60000000894
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Opening Statements",
+        "message": "The Bihar Council declares the policy has an assessed negative impact on the agricultural sector in West Bengal due to the uncompensated irrigation loss in jute and tea, creating a direct net economic loss for that state.",
+        "round": 1,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 125512.90000000596
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Opening Statements",
+        "message": "The policy forces a tension between preserving capital in Delhi while eliminating economic security for farmers across Tamil Nadu, Kerala, and Karnataka. While the Delhi Council asserts that fiscal costs remain unchanged, the consensus among other states indicates a fundamental trade-off between state employment preservation and direct rural economic loss.",
+        "round": 1,
+        "state": "Punjab"
+      },
+      "name": "agent",
+      "t_ms": 126909.60000000894
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Opening Statements",
+        "message": "The policy establishes a water allocation agreement that provides benefits to Tamil Nadu and Kerala while imposing an uncompensated loss on Karnataka. It also explicitly notes that Delhi's allocation, costs, and jobs remain unchanged under this specific framework, leaving no further economic impact to Maharashtra economy.\n\nI am open to propose a trade-off where the benefits for Tamil Nadu and Kerala are preserved while Karnataka acknowledges its financial loss from the same project, acknowledging Delhi's unchanged fiscal position.",
+        "round": 1,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 129917.30000001192
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Opening Statements",
+        "message": "The ruling party will defend the water-sharing framework as a foundational pillar of national economic growth, arguing that the shared benefit for Tamil Nadu underscores the necessity for hydro-electric sector expansion to generate new employment and secure job creation across the nation.",
+        "round": 1,
+        "state": "Gujarat"
+      },
+      "name": "agent",
+      "t_ms": 130178
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Opening Statements",
+        "message": "The policy establishes a water allocation agreement with Kerala, creating an uncompensated irrigation loss for Karnataka while preserving capital and jobs in Delhi. To resolve the debate, if West Bengal is selected to represent regional interests that contradict this framework, it risks severe economic repercussions in the agricultural sector, specifically jute and tea exports.",
+        "round": 1,
+        "state": "West Bengal"
+      },
+      "name": "agent",
+      "t_ms": 130353.90000000596
+    },
+    {
+      "data": {
+        "agent": "Round Summary Agent",
+        "label": "Opening Statements",
+        "message": "The debate centers on whether an uncompensated water allocation agreement preserves capital and jobs in a multi-state economic model, with key differences between those states regarding fiscal costs versus irrigation benefits.",
+        "round": 1
+      },
+      "name": "round_summary",
+      "t_ms": 131777.5
+    },
+    {
+      "data": {
+        "call_id": "578045494",
+        "error": null,
+        "ok": true,
+        "tool": "run_opening_council"
+      },
+      "name": "moderator_tool_result",
+      "t_ms": 131784.40000000596
+    },
+    {
+      "data": {
+        "step": 2,
+        "tools": [
+          "run_rebuttal_council"
+        ]
+      },
+      "name": "moderator_action",
+      "t_ms": 137877.40000000596
+    },
+    {
+      "data": {
+        "councils": [
+          {
+            "label": "Rebuttals",
+            "mandate": "The policy establishes a water allocation agreement with specific benefits for Tamil Nadu and Kerala, while Karnataka incurs an uncompensated loss from the same project. The policy concludes with a debate on whether such measures are justified or acceptable.",
+            "states": [
+              "Tamil Nadu",
+              "Delhi",
+              "Kerala",
+              "Assam",
+              "Punjab",
+              "Karnataka",
+              "Maharashtra",
+              "Uttar Pradesh",
+              "West Bengal",
+              "Gujarat"
+            ]
+          }
+        ],
+        "label": "Rebuttals",
+        "round": 2
+      },
+      "name": "round_ready",
+      "t_ms": 137884.70000000298
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval_requested",
+      "t_ms": 138342.5
+    },
+    {
+      "data": {
+        "round": 2
+      },
+      "name": "user_approval",
+      "t_ms": 138360.60000000894
+    },
+    {
+      "data": {
+        "autonomous": true,
+        "count": 10,
+        "label": "Rebuttals",
+        "order": [
+          "Tamil Nadu",
+          "Delhi",
+          "Kerala",
+          "Assam",
+          "Punjab",
+          "Karnataka",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "West Bengal",
+          "Gujarat"
+        ],
+        "round": 2
+      },
+      "name": "round_start",
+      "t_ms": 138360.70000000298
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent_start",
+      "t_ms": 138389.5
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Delhi"
+      },
+      "name": "agent_start",
+      "t_ms": 138391.40000000596
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Kerala"
+      },
+      "name": "agent_start",
+      "t_ms": 138393
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Assam"
+      },
+      "name": "agent_start",
+      "t_ms": 138394.70000000298
+    },
+    {
+      "data": {
+        "agent": "Punjab Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Punjab"
+      },
+      "name": "agent_start",
+      "t_ms": 138395.80000001192
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Karnataka"
+      },
+      "name": "agent_start",
+      "t_ms": 138396.80000001192
+    },
+    {
+      "data": {
+        "agent": "Assam Council",
+        "label": "Rebuttals",
+        "message": "The opposing claim that the policy creates an uncompensated loss for West Bengal in agriculture is incorrect, as the brief explicitly states there are no impacts on West Bengal; therefore, a real tradeoff regarding regional economic security exists.",
+        "round": 2,
+        "state": "Assam"
+      },
+      "name": "agent",
+      "t_ms": 162179.5
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Maharashtra"
+      },
+      "name": "agent_start",
+      "t_ms": 162232.60000000894
+    },
+    {
+      "data": {
+        "agent": "Delhi Council",
+        "label": "Rebuttals",
+        "message": "The opposing argument that the policy creates a net irrigation benefit for Tamil Nadu and an uncompensated loss for Karnataka is factually incorrect; the brief explicitly states that the fiscal costs to Delhi remain unchanged while simultaneously detailing an uncompensated loss for Karnataka, whereas no economic impact is noted for Maharashtra or West Bengal.",
+        "round": 2,
+        "state": "Delhi"
+      },
+      "name": "agent",
+      "t_ms": 163828
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent_start",
+      "t_ms": 163832.10000000894
+    },
+    {
+      "data": {
+        "agent": "Kerala Council",
+        "label": "Rebuttals",
+        "message": "The UNASSESSED claim by the Delhi Council that preserving capital and technical employment while altering water allocation preserves fiscal costs for state capitals without altering the economic cost to Delhi is factually erroneous; the policy explicitly states that capital and technical employment are preserved, yet this preservation comes at the expense of an uncompensated loss in irrigation benefits for Tamil Nadu and Kerala, which contradicts the Delhi Council's assertion of fiscal unchanged position.",
+        "round": 2,
+        "state": "Kerala"
+      },
+      "name": "agent",
+      "t_ms": 169365
+    },
+    {
+      "data": {
+        "agent": "West Bengal Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "West Bengal"
+      },
+      "name": "agent_start",
+      "t_ms": 169365.20000000298
+    },
+    {
+      "data": {
+        "agent": "Karnataka Council",
+        "label": "Rebuttals",
+        "message": "The Tamil Nadu Council's assertion that the policy creates a specific net irrigation benefit for manufacturing sectors is incorrect because, under the open-ended Federal Water Allocation Agreement mentioned in the brief, no specific state's economic benefits are defined as a net benefit; Tamil Nadu holds only the irrigation benefit while Karnataka incurs an uncompensated loss, leaving its core agricultural and construction sectors both unaffected.",
+        "round": 2,
+        "state": "Karnataka"
+      },
+      "name": "agent",
+      "t_ms": 176236.80000001192
+    },
+    {
+      "data": {
+        "agent": "Gujarat Council",
+        "label": "Rebuttals",
+        "round": 2,
+        "show_reasoning": true,
+        "state": "Gujarat"
+      },
+      "name": "agent_start",
+      "t_ms": 176280.10000000894
+    },
+    {
+      "data": {
+        "agent": "Tamil Nadu Council",
+        "label": "Rebuttals",
+        "message": "The transcript presents the Kerala Council as an \"Impact Declaration\" and explicitly notes a \"compensation debate,\" indicating that their position is not neutral but is the subject of a formal policy debate. However, the text does not define an \"economic security\" for farmers across Tamil Nadu or Kerala as a specific aspect of the policy's impact, nor does it establish an uncompensated loss of irrigation benefits for those state capitals as a key economic outcome. Without defining the specific conditions of compensation, it is impossible to determine if an \"economic security\" for farmers constitutes a valid economic security or a net irrigation benefit, as per the provided brief. Therefore, the transcript does not support the claim that the policy creates an uncompensated loss for farmers across Tamil Nadu and Kerala as a definitive economic security measure.",
+        "round": 2,
+        "state": "Tamil Nadu"
+      },
+      "name": "agent",
+      "t_ms": 181423.30000001192
+    },
+    {
+      "data": {
+        "agent": "Uttar Pradesh Council",
+        "label": "Rebuttals",
+        "message": "The opposing policy from the transcript, which states it preserves capital and technical employment for state capitals while introducing an uncompensated loss to Karnataka, contradicts the original Uttar Pradesh Council's definitive negative assessment that the measures create an economic loss for West Bengal.",
+        "round": 2,
+        "state": "Uttar Pradesh"
+      },
+      "name": "agent",
+      "t_ms": 187126.20000000298
+    },
+    {
+      "data": {
+        "agent": "Maharashtra Council",
+        "label": "Rebuttals",
+        "message": "\"The policy creates an uncompensated loss for Uttar Pradesh by altering water allocation, which undermines the state's balance of economic security and job creation in agriculture.\nReasoning: The transcript explicitly identifies a trade-off where the policy preserves capital and technical employment for state capitals (Uttarakhand) while an uncompensated irrigation loss occurs in the agricultural sectors of Tamil Nadu, Kerala, and Karnataka. The transcript does not define an impact for Uttar Pradesh's economy under this specific framework, so they are left to determine the economic effect based on external factors.\nQuote: \"The policy maintains unchanged infrastructure positions for Delhi despite its impact on Uttar Pradesh's economy.\"",
+        "round": 2,
+        "state": "Maharashtra"
+      },
+      "name": "agent",
+      "t_ms": 193989.70000000298
+    },
+    {
+      "data": {
+        "message": "Simulation stopped by user."
+      },
+      "name": "council_stopped",
+      "t_ms": 197292.20000000298
+    }
+  ],
+  "mode": "browser",
+  "model": "qwen3.5-0.8b-mlx",
+  "outcome": "stopped",
+  "provider": "lmstudio",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-10T08:21:31.739Z",
+  "trial": 4,
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
+}
