@@ -667,8 +667,8 @@
       }
     },
     "protocol_score": 1.0,
-    "cleanliness_score": 1.0,
-    "auto_score_10": 5.5,
+    "cleanliness_score": 0.9636,
+    "auto_score_10": 5.45,
     "phases_completed": [
       "declaration",
       "opening",
@@ -682,6 +682,7 @@
     "protocol_errors": 0,
     "speeches_count": 11,
     "empty_speeches": 0,
+    "truncated_speeches": 2,
     "leaked_tags": 0,
     "markdown_junk": 0,
     "decl_format_rate": 1.0,

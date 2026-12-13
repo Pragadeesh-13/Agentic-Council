@@ -200,8 +200,8 @@ The [evals/](evals/) harness runs a 6-case closed-world policy benchmark (mixed 
 python -m pip install -r requirements-dev.txt
 python -m pytest -v
 
-# Run a live evaluation pass against a local LM Studio model
-python -m evals.runner --pass-name pass-01-baseline --base-url http://localhost:1234/v1 --model google/gemma-4-e4b
+# Choose a new pass name each time. Existing results are protected.
+python -m evals.runner --pass-name pass-04-local --base-url http://localhost:1234/v1 --model google/gemma-4-e4b
 
 # Regenerate cross-pass comparison table and chart
 python -m evals.report

@@ -590,6 +590,7 @@
     "protocol_errors": 0,
     "speeches_count": 8,
     "empty_speeches": 0,
+    "truncated_speeches": 0,
     "leaked_tags": 0,
     "markdown_junk": 0,
     "decl_format_rate": 1.0,

@@ -144,3 +144,72 @@ def test_neutral_convergence_with_sanitized_impact_declaration():
         {"state": "Gujarat", "kind": "declaration", "message": cleaned},
     ]
     assert mg._neutral_convergence(transcript) is True
+
+@pytest.mark.asyncio
+async def test_parallel_calls_share_limit_and_keep_separate_results(monkeypatch):
+    import json
+
+    sse = RecordingSse()
+    owner = CouncilOrchestrator(_make_config(council_concurrency=1), create_driver("mock"), sse)
+    graph = ModeratorGraph(owner)
+    graph.story = {"title": "Test", "description": "Test policy"}
+    active = peak = 0
+
+    async def speak(agent, *args):
+        nonlocal active, peak
+        active += 1
+        peak = max(peak, active)
+        await asyncio.sleep(0.01)
+        active -= 1
+        return agent["state"]
+
+    monkeypatch.setattr(owner, "_agent_speak", speak)
+    declarations = [{"state": s, "kind": "declaration", "message": "POSITIVE."} for s in graph.by_state]
+
+    async def batch(states):
+        calls = [{"id": str(i), "function": {"name": "run_opening_council",
+                  "arguments": json.dumps({"states": [s], "mandate": "Discuss."})}}
+                 for i, s in enumerate(states)]
+        return await graph._tools({"messages": [{"tool_calls": calls}], "transcript": declarations})
+
+    rejected = await batch(["Punjab", "Punjab"])
+    assert all("error" in json.loads(m["content"]) for m in rejected["messages"])
+    assert peak == graph.next_round == 0
+    result = await batch(["Punjab", "Assam"])
+    assert peak == 1
+    assert [json.loads(m["content"])["entries"] for m in result["messages"]] == [
+        [entry] for entry in result["transcript"]
+    ]
+    assert [(e["state"], e["round"]) for e in result["transcript"]] == [("Punjab", 0), ("Assam", 1)]
+
+
+@pytest.mark.asyncio
+async def test_eval_pass_protects_recordings(tmp_path, monkeypatch):
+    from evals.runner import run_pass
+
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(ValueError, match="Unknown evaluation cases"):
+        await run_pass("new", "", "", case_ids=["missing"])
+    assert not (tmp_path / "evals").exists()
+    existing = tmp_path / "evals" / "results" / "baseline"
+    existing.mkdir(parents=True)
+    with pytest.raises(FileExistsError):
+        await run_pass("baseline", "", "")
+    assert not list(existing.iterdir())
+
+
+def test_recorded_pass_metrics_match_traces():
+    import json
+    from pathlib import Path
+    from evals.metrics import aggregate_pass_metrics, score_trace
+
+    root = Path(__file__).resolve().parents[1] / "evals" / "results"
+    for name in ("pass-01-baseline", "pass-02-tuned", "pass-03-refined"):
+        directory = root / name
+        report = json.loads((directory / "metrics.json").read_text(encoding="utf-8"))
+        assert len(report["cases"]) == 6
+        for case in report["cases"]:
+            path = directory / "traces" / (case["case_id"] + ".json")
+            trace = json.loads(path.read_text(encoding="utf-8"))
+            assert score_trace(trace["case"], trace) == trace["metrics"] == case
+        assert aggregate_pass_metrics(report["cases"]) == report["aggregate"]

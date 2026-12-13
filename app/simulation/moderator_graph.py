@@ -3,7 +3,6 @@
 Only native model tool calls schedule work. Worker completions (not clocks or
 browser acknowledgements) return control to the moderator.
 """
-import asyncio
 import json
 import operator
 import re
@@ -309,36 +308,43 @@ class ModeratorGraph:
             if self.invalid_batches >= 3:
                 raise CouncilExecutionError("invalid_tool_loop", "Moderator repeated invalid tool requests three times; debate stopped.")
             return {"messages": messages}
-        for kind in {task.kind for _, task in prepared}:
-            if sum(len(task.states) for _, task in prepared if task.kind == kind) > self._panel_limit(kind):
-                messages = [self._result(call, {"error": f"Combined {kind} council participants exceed the limit of {self._panel_limit(kind)}; submit a smaller batch."}) for call, _ in prepared]
-                self.invalid_batches += 1
-                if self.invalid_batches >= 3:
-                    raise CouncilExecutionError("invalid_tool_loop", "Moderator repeated oversized council requests; debate stopped.")
-                return {"messages": messages}
+        participants = [name for _, task in prepared for name in task.states]
+        kind = prepared[0][1].kind
+        if len(participants) != len(set(participants)) or len(participants) > self._panel_limit(kind):
+            error = f"Select at most {self._panel_limit(kind)} distinct states across all {kind} calls. Do not repeat participants."
+            messages = [self._result(call, {"error": error}) for call, _ in prepared]
+            self.invalid_batches += 1
+            if self.invalid_batches >= 3:
+                raise CouncilExecutionError("invalid_tool_loop", "Moderator repeated invalid council requests.")
+            return {"messages": messages}
         self.invalid_batches = 0
-
-        async def execute(call, task, round_id):
-            entries = await self._run_council(task, round_id, state["transcript"])
-            return call, entries
 
         plan = [{"label": LABELS[task.kind], "states": task.states, "mandate": task.mandate}
                 for _, task in prepared]
         await self.owner.wait_for_user_round(
             self.next_round, " / ".join(dict.fromkeys(item["label"] for item in plan)), plan,
         )
-        async with asyncio.TaskGroup() as group:
-            tasks = []
-            for call, task in prepared:
-                round_id = self.next_round
-                self.next_round += 1
-                tasks.append(group.create_task(execute(call, task, round_id)))
-        entries, messages = [], []
-        for task in tasks:
-            call, council_entries = task.result()
-            entries.extend(council_entries)
-            messages.append(self._result(call, {"entries": council_entries}))
-        return {"messages": messages, "transcript": entries}
+        # Share one LangGraph concurrency budget across all calls in this phase.
+        rounds = list(enumerate(prepared, start=self.next_round))
+        self.next_round += len(rounds)
+        jobs = []
+        for round_id, (_, task) in rounds:
+            jobs.extend(self._prepare_jobs(task, round_id, state["transcript"]))
+        result = await self.council.ainvoke(
+            {"jobs": jobs, "entries": []},
+            config={"max_concurrency": self.concurrency},
+        )
+        self.owner._raise_if_cancelled()
+        messages = []
+        for round_id, (call, task) in rounds:
+            entries = [e for e in result["entries"] if e["round"] == round_id]
+            label = LABELS[task.kind]
+            self.owner.sse.broadcast("round_complete", {"round": round_id, "label": label, "count": len(entries)})
+            if getattr(self.owner.config, "round_summaries", False):
+                await self.owner._emit_round_summary(self.story, round_id, label, entries)
+                self.owner._raise_if_cancelled()
+            messages.append(self._result(call, {"entries": entries}))
+        return {"messages": messages, "transcript": result["entries"]}
 
     def _result(self, call, result):
         self.owner.sse.broadcast("moderator_tool_result", {
@@ -347,7 +353,7 @@ class ModeratorGraph:
         })
         return {"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result)}
 
-    async def _run_council(self, task, round_id, transcript):
+    def _prepare_jobs(self, task, round_id, transcript):
         owner = self.owner
         owner._raise_if_cancelled()
         if task.kind == "opening":
@@ -360,20 +366,9 @@ class ModeratorGraph:
         owner.sse.broadcast("round_start", {"round": round_id, "label": LABELS[task.kind],
                             "count": len(task.states), "order": task.states, "autonomous": True})
         owner.sse.broadcast("system", {"round": round_id, "message": task.mandate})
-        jobs = [{"agent": self.by_state[s], "kind": task.kind, "story": self.story,
+        return [{"agent": self.by_state[s], "kind": task.kind, "story": self.story,
                  "transcript": transcript, "mandate": task.mandate, "round": round_id}
                 for s in task.states]
-        result = await self.council.ainvoke(
-            {"jobs": jobs, "entries": []},
-            config={"max_concurrency": self.concurrency},
-        )
-        owner._raise_if_cancelled()
-        entries = result["entries"]
-        owner.sse.broadcast("round_complete", {"round": round_id, "label": LABELS[task.kind], "count": len(entries)})
-        if getattr(owner.config, "round_summaries", False):
-            await owner._emit_round_summary(self.story, round_id, LABELS[task.kind], entries)
-        owner._raise_if_cancelled()
-        return entries
 
     async def run(self, story):
         self.story = story

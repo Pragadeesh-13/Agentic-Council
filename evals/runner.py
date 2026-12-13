@@ -11,6 +11,7 @@ from typing import Dict, Any, List, Optional
 
 from app.http.sse_manager import SseManager
 from app.providers import create_driver
+from app.simulation.moderator_graph import LABELS
 from app.simulation.orchestrator import CouncilOrchestrator
 from evals.cases import EVAL_CASES
 from evals.metrics import score_trace, aggregate_pass_metrics
@@ -81,6 +82,7 @@ async def run_single_case(
         transcript = orch.last_graph_state.get("transcript") or []
     else:
         # Fallback: reconstruct from agent SSE events if graph errored mid-run
+        kinds = {label: kind for kind, label in LABELS.items()}
         for name, data in sse.events:
             if name == "agent":
                 transcript.append({
@@ -89,6 +91,7 @@ async def run_single_case(
                     "message": data.get("message"),
                     "round": data.get("round"),
                     "label": data.get("label"),
+                    "kind": kinds.get(data.get("label")),
                 })
 
     verdict = next((d for n, d in sse.events if n == "council_end"), None)
@@ -119,9 +122,15 @@ async def run_pass(
     concurrency: int = 4,
     notes: str = "",
 ) -> Path:
+    if not pass_name or Path(pass_name).name != pass_name or pass_name == "..":
+        raise ValueError("Use a single directory name for the evaluation pass")
+    unknown = set(case_ids or []) - {case["id"] for case in EVAL_CASES}
+    if unknown:
+        raise ValueError(f"Unknown evaluation cases: {sorted(unknown)}")
     out_dir = Path("evals") / "results" / pass_name
     traces_dir = out_dir / "traces"
-    traces_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=False)
+    traces_dir.mkdir()
 
     selected = [c for c in EVAL_CASES if not case_ids or c["id"] in case_ids]
     all_metrics: List[Dict[str, Any]] = []
@@ -176,12 +185,12 @@ async def run_pass(
 
 def main():
     parser = argparse.ArgumentParser(description="Run an Agentic Council evaluation pass")
-    parser.add_argument("--pass-name", required=True, help="e.g. pass-01-baseline")
+    parser.add_argument("--pass-name", required=True, help="New pass directory name, e.g. pass-04-local")
     parser.add_argument("--base-url", default="http://localhost:1234/v1")
     parser.add_argument("--model", default="google/gemma-4-e4b")
     parser.add_argument("--provider", default="lmstudio")
     parser.add_argument("--concurrency", type=int, default=4)
-    parser.add_argument("--cases", nargs="*", default=None)
+    parser.add_argument("--cases", nargs="+", default=None)
     parser.add_argument("--notes", default="")
     args = parser.parse_args()
     asyncio.run(run_pass(
