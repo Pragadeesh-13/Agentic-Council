@@ -90,6 +90,7 @@ Agentic-Council/
 ├── app/
 │   ├── auth/           # Credential vault, HMAC-signed cookies, and session guard
 │   ├── http/           # Server-Sent Events (SSE) broadcast engine and client registry
+│   ├── knowledge/      # 10 state Markdown dossiers, ChromaDB vector store, and hybrid RAG retriever
 │   ├── personas/       # State persona profiles, geopolitical interests, and alliances
 │   ├── prompts/        # Deliberation, cross-examination, and verdict prompt templates
 │   ├── providers/      # OpenRouter, OpenAI, Anthropic, Groq, LM Studio/Ollama, and Mock drivers
@@ -97,9 +98,9 @@ Agentic-Council/
 │   ├── utils/          # Thought buffer parsing and content sanitization
 │   ├── config.py       # Pydantic settings schema and environment parsing
 │   └── main.py         # FastAPI application exposing REST and SSE streaming endpoints
-├── public/             # Responsive web UI (desktop + mobile), auth pages, themes, and India GeoJSON map
-├── evals/              # 6-case closed-world evaluation harness, metrics, and pass reports
-├── tests/              # FastAPI + LangGraph migration verification tests
+├── public/             # Responsive web UI (desktop + mobile), Material UI RAG badges, and India GeoJSON map
+├── evals/              # Closed-world + realistic Policy-Depth & Moderator-Selection eval harnesses
+├── tests/              # FastAPI + LangGraph migration and ChromaDB RAG test suite
 ├── run.py              # Application launch entry point
 ├── requirements.txt    # Project runtime dependencies
 └── .env.example        # Environment variable configuration template
@@ -109,9 +110,10 @@ Agentic-Council/
 
 ## Key Features
 
-- **LangGraph Deliberation Pipeline**: Built on FastAPI and LangGraph supervisor/subgraph orchestration with user-controlled phase gates and per-run cancellation tokens ensuring deterministic progression and clean `/api/stop` teardown across concurrent agents.
+- **LangGraph Deliberation Pipeline**: Built on FastAPI and LangGraph supervisor/subgraph orchestration with shared concurrency bounds, user-controlled phase gates, and per-run cancellation tokens ensuring clean `/api/stop` teardown across concurrent agents.
+- **State Dossier RAG (ChromaDB + Hybrid Embeddings)**: Each state council is backed by a structured 6-section Markdown dossier (`app/knowledge/states/*.md`) indexed into persistent ChromaDB (`text-embedding-nomic-embed-text-v1.5` via `/v1/embeddings`, with automatic TF-IDF lexical fallback). Delegates dynamically retrieve top-2 state-filtered chunks per round (displaying a Material UI tool-call badge on each card), and the moderator retrieves top-5 cross-state chunks before opening-panel selection.
 - **Multi-Provider LLM Integration**: Pluggable provider architecture supporting OpenRouter, OpenAI, Anthropic, Groq, local inference engines (LM Studio and Ollama via OpenAI-compatible APIs or Cloudflare tunnels), and deterministic mock drivers.
-- **Real-Time Streaming**: Server-Sent Events (SSE) engine broadcasting live agent thoughts, argument tokens, and consensus updates directly to the client interface, with automatic non-streaming fallback if a stream returns empty.
+- **Real-Time Streaming & Concurrent Map Highlighting**: Server-Sent Events (SSE) engine broadcasting live agent thoughts, argument tokens, streaming Session Moderator messages, and concurrent white map highlights for all states speaking in parallel, transitioning to a positive/negative verdict heatmap at completion.
 - **Simulation Replay & Lifecycle Controls**: Supports instant simulation stop, fresh **New Sim** reset, and up to 100 saved policy runs per user (synced across local storage and Firestore) with full stage-by-stage restoration.
 - **Secure Key Management**: Client-provided API credentials are protected via per-session isolation (`KeyVault`) and HMAC-SHA256 signed cookies.
 - **Flexible Authentication**: Configurable authentication supporting standard credentials, `optional` / `open` guest modes, and Firebase / Google OAuth integration.
@@ -168,6 +170,9 @@ Configure the relevant environment variables:
 | `PUBLIC_URL` | Base public URL for the server instance | `http://localhost:3000` |
 | `PANEL_SIZE` | Number of state delegates selected for detailed debate rounds | `5` |
 | `REBUTTAL_SIZE` | Number of state delegates selected for direct rebuttal rounds | `3` |
+| `RAG_ENABLED` | Enable ChromaDB state-dossier RAG retrieval for delegates & moderator | `true` |
+| `EMBEDDING_BASE_URL` | OpenAI-compatible `/v1` base URL for embeddings | `http://localhost:1234/v1` |
+| `EMBEDDING_MODEL` | Embedding model ID for ChromaDB queries & indexing | `text-embedding-nomic-embed-text-v1.5` |
 | `AUTH_DB_PATH` | SQLite file containing local accounts and revocable sessions | `data/auth.sqlite3` |
 
 Password sign-in requires an account created through the signup page. Passwords are stored as salted scrypt hashes. Google sign-in validates Firebase tokens on the server and uses the verified account profile. Application sessions expire after seven days and are revoked on logout.
@@ -222,7 +227,11 @@ See [evals/results/COMPARISON.md](evals/results/COMPARISON.md) for the closed-wo
 To evaluate realistic national policy bills (which do not name states explicitly), [evals/policy_runner.py](evals/policy_runner.py) measures both **State Agent quality** (policy-clause grounding, sector specificity, clear stand without `UNASSESSED` cop-outs, cross-engagement) and **Moderator quality** (deep declaration analysis to advance directly affected states, policy- & state-specific mandates, and grounded verdicts):
 
 ```bash
-python -m evals.policy_runner --pass-name pass-04-local --base-url http://localhost:1234/v1 --model google/gemma-4-e4b
+# Rebuild ChromaDB index after editing app/knowledge/states/*.md
+python -m app.knowledge.build_index --base-url http://localhost:1234/v1 --model text-embedding-nomic-embed-text-v1.5
+
+# Run a live Policy-Depth & Moderator-Selection pass (use a new pass name)
+python -m evals.policy_runner --pass-name pass-05-local --base-url http://localhost:1234/v1 --model google/gemma-4-e4b
 python -m evals.policy_report
 ```
 

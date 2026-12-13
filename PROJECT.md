@@ -3,10 +3,11 @@
 ## Architecture
 
 - FastAPI and Uvicorn expose REST, session controls, history and SSE in `app/main.py`.
-- `app/simulation/moderator_graph.py` implements the LangGraph moderator/tool loop and parallel council subgraphs. The moderator selects participants and assignments through native tool calls.
+- `app/simulation/moderator_graph.py` implements the LangGraph moderator/tool loop and parallel council subgraphs with shared concurrency limits and native tool calls.
+- `app/knowledge/` provides 10 structured state Markdown dossiers (`states/*.md`), section-aware chunking (`chunker.py`), persistent ChromaDB indexing (`build_index.py`), and hybrid embedding + lexical retrieval (`retriever.py`) wired into both delegates and the moderator.
 - `app/simulation/orchestrator.py` owns run lifecycle, cancellation, public streaming and user approval gates. No timer drives debate progression.
 - Provider drivers in `app/providers/` implement native OpenAI-compatible and Anthropic tools plus public token streams.
-- `public/` contains the browser interface.
+- `public/` contains the browser interface with live Session Moderator streaming, concurrent multi-state map highlighting, and Material UI RAG tool-call badges.
 
 ## Interface Contracts
 ### `app.providers.create_driver(provider: str, **options) -> BaseLlmDriver`
